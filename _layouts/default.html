@@ -15,7 +15,7 @@
   <link rel="preload" href="{{ '/assets/fonts/inter.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {%- if jekyll.environment == "production" and site.goatcounter %}
-  <script data-goatcounter="{{ site.goatcounter }}" async src="https://gc.zgo.at/count.js"></script>
+  <script data-goatcounter="{{ site.goatcounter }}" defer src="https://gc.zgo.at/count.js"></script>
   {%- endif %}
 </head>
 <body>
