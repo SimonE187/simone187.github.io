@@ -1,7 +1,142 @@
-<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Simon Eldridge</title></head>
-<script data-goatcounter="https://simon-eldridge.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-<body><h1>Simon Eldridge</h1><p>.....</p></body>
-</html>
+---
+layout: default
+---
+{%- comment -%}
+  This page fills itself in:
+    Top panel       name, role, sentence and LinkedIn from _config.yml
+    Projects        one row per file in _projects/
+    Recent updates  the newest files in _posts/
+    Skills          _data/skills.yml
+  See README.md for how to change each one.
+{%- endcomment -%}
+{%- assign projects = site.projects | sort: "order", "last" -%}
+{%- assign project_pages = site.collections | where: "label", "projects" | map: "output" | first -%}
+{%- comment -%} Top picture: the project named in "featured" in _config.yml. Uses its "feature" image, or else its first photo. {%- endcomment -%}
+{%- assign featured = site.projects | where: "slug", site.featured | first -%}
+{%- assign folder = "/images/" | append: site.featured | append: "/" -%}
+{%- assign picture = featured.feature.image | default: featured.photos.first.file -%}
+{%- assign picture_dark = featured.feature.image_dark -%}
+{%- unless featured.feature -%}{%- assign picture_dark = featured.photos.first.file_dark -%}{%- endunless -%}
+{%- assign picture_alt = featured.feature.alt | default: featured.photos.first.alt -%}
+<section class="hero{% unless picture %} hero-plain{% endunless %}">
+  <div class="hero-text">
+    <h1>{{ site.title }}</h1>
+    <p class="hero-role">{{ site.role }}</p>
+    {%- if site.intro %}
+    <p class="lead">{{ site.intro }}</p>
+    {%- endif %}
+    <div class="actions">
+      {%- if projects.size > 0 %}
+      <a class="button button-primary" href="#projects" data-goatcounter-click="explore-projects" data-goatcounter-title="Explore projects">Explore projects{% include arrow.html to="down" %}</a>
+      {%- endif %}
+      <a class="button" href="{{ site.linkedin }}" target="_blank" rel="noopener" data-goatcounter-click="linkedin" data-goatcounter-title="LinkedIn (home page)">LinkedIn{% include arrow.html to="out" %}</a>
+      <a class="button" href="{{ '/contact/' | relative_url }}">Contact{% include arrow.html to="page" %}</a>
+    </div>
+  </div>
+  {%- if picture %}
+  {%- comment -%} Links to the project's row for now, and to its own page once project pages exist {%- endcomment -%}
+  {%- capture target -%}{% if project_pages %}{{ featured.url | relative_url }}{% else %}#{{ featured.slug }}{% endif %}{%- endcapture %}
+  <a class="feature{% unless featured.feature %} feature-photo{% endunless %}" href="{{ target }}" data-goatcounter-click="featured-project" data-goatcounter-title="Featured project picture">
+    <img{% if picture_dark %} class="only-light"{% endif %} src="{{ folder | append: picture | relative_url }}" alt="{{ picture_alt | default: featured.title | escape }}">
+    {%- if picture_dark %}
+    <img class="only-dark" src="{{ folder | append: picture_dark | relative_url }}" alt="{{ picture_alt | default: featured.title | escape }}" loading="lazy">
+    {%- endif %}
+    <span class="feature-caption">{{ featured.title | escape }}{% if featured.feature.caption %} · {{ featured.feature.caption | escape }}{% endif %}{% if project_pages %}{% include arrow.html to="page" %}{% else %}{% include arrow.html to="down" %}{% endif %}</span>
+  </a>
+  {%- endif %}
+</section>
+
+<section aria-labelledby="projects">
+  <div class="section-head">
+    <h2 id="projects">Projects</h2>
+    {%- if projects.size > 0 %}{% unless project_pages %}
+    <p>Write-ups are on the way.</p>
+    {%- endunless %}{% endif %}
+  </div>
+  {%- if projects.size > 0 %}
+  <ul class="rows">
+    {%- for project in projects %}
+    {%- assign log = site.posts | where: "project", project.slug %}
+    {%- assign updated = log.first.date | default: project.updated %}
+    <li class="project-row" id="{{ project.slug }}">
+      <div class="project-text">
+        {%- if project.kind %}
+        <p class="kicker">{{ project.kind | escape }}</p>
+        {%- endif %}
+        <h3>{{ project.title | escape }}</h3>
+        {%- if project.description %}
+        <p>{{ project.description | escape }}</p>
+        {%- endif %}
+        {%- if project.status or updated %}
+        <ul class="tags">
+          {%- if project.status %}
+          <li class="tag">status <b>{{ project.status | replace: "-", " " | escape }}</b></li>
+          {%- endif %}
+          {%- if updated %}
+          <li class="tag">updated <b><time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%-d %b %Y" }}</time></b></li>
+          {%- endif %}
+        </ul>
+        {%- endif %}
+      </div>
+      {%- comment -%} Photos: only those listed in the project's file that really exist in images/<project>/ {%- endcomment -%}
+      {%- capture slides -%}
+        {%- for photo in project.photos -%}
+          {%- capture src -%}/images/{{ project.slug }}/{{ photo.file }}{%- endcapture -%}
+          {%- assign found = site.static_files | where: "path", src -%}
+          {%- if found.size > 0 -%}
+            <div class="slide{% if photo.fill %} slide-fill{% endif %}"><img{% if photo.file_dark %} class="only-light"{% endif %} src="{{ src | relative_url }}" alt="{{ photo.alt | default: project.title | escape }}" loading="lazy">
+            {%- if photo.file_dark -%}<img class="only-dark" src="{{ '/images/' | append: project.slug | append: '/' | append: photo.file_dark | relative_url }}" alt="{{ photo.alt | default: project.title | escape }}" loading="lazy">{%- endif -%}</div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- assign slide_count = slides | split: 'class="slide' | size | minus: 1 %}
+      {%- if slide_count > 0 %}
+      <div class="slides" data-slides role="group" aria-label="Photos: {{ project.title | escape }}">
+        <div class="slides-track" tabindex="0">{{ slides }}</div>
+        {%- if slide_count > 1 %}
+        <div class="slides-bar" hidden>
+          <button type="button" data-step="-1" aria-label="Previous photo"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+          <span data-count></span>
+          <button type="button" data-step="1" aria-label="Next photo"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+        </div>
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <script src="{{ '/assets/slideshow.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {%- endif %}
+</section>
+
+{%- if site.posts.size > 0 %}
+
+<section aria-labelledby="updates">
+  <div class="section-head"><h2 id="updates">Recent updates</h2></div>
+  <ul class="rows">
+    {%- for entry in site.posts limit: site.recent_updates %}
+    {%- assign project = site.projects | where: "slug", entry.project | first %}
+    <li class="update-row">
+      <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%-d %b %Y" }}</time>
+      <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+      <span class="update-project">{{ project.title | default: entry.project | escape }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+{%- if site.data.skills.size > 0 %}
+
+<section class="skills" aria-labelledby="skills">
+  <div class="section-head"><h2 id="skills">Skills</h2></div>
+  {%- for skill in site.data.skills %}
+  <h3 class="kicker">{{ skill.group | escape }}</h3>
+  <ul>
+    {%- for item in skill.items %}
+    <li>{{ item | escape }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+</section>
+{%- endif %}

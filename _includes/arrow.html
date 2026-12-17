@@ -1,0 +1,2 @@
+{%- comment -%} Arrow shown on links. to="out": another website. to="page": another page here. to="down": further down this page. {%- endcomment -%}
+<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="{% case include.to %}{% when 'out' %}M4.5 11.5l7-7M5.5 4.5h6v6{% when 'down' %}M8 3v10M3.8 8.8L8 13l4.2-4.2{% else %}M3 8h10M8.8 3.8L13 8l-4.2 4.2{% endcase %}"/></svg>

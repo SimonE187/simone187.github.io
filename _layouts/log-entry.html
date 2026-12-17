@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- assign project = site.projects | where: "slug", page.project | first -%}
+<article>
+  <p class="eyebrow">Log · {{ project.title | default: page.project | escape }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <ul class="tags">
+    <li class="tag"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time></li>
+  </ul>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>
+<p class="back"><a href="{{ '/' | relative_url }}">Back to the home page</a></p>

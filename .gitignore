@@ -1,0 +1,10 @@
+# Made by Jekyll and Bundler; never commit these
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.bundle/
+vendor/
+
+# Files the Claude app saves here
+Claude outputs/

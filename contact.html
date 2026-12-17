@@ -1,0 +1,32 @@
+---
+layout: default
+title: Contact
+description: Send Simon Eldridge a message.
+permalink: /contact/
+---
+<h1 class="page-title">Contact</h1>
+<p class="lead">Send a message and I’ll reply by email.</p>
+
+<form class="contact-form" action="https://api.web3forms.com/submit" method="post" data-contact-form>
+  <input type="hidden" name="access_key" value="{{ site.web3forms_key }}">
+  <input type="hidden" name="subject" value="New message from simoneldridge.net">
+  <input type="hidden" name="from_name" value="simoneldridge.net">
+  <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <div class="field">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required>
+  </div>
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+  </div>
+  <div class="field">
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="7" required></textarea>
+  </div>
+
+  <button class="button button-primary" type="submit">Send message</button>
+  <p class="form-status" role="status" data-form-status></p>
+</form>
+<script src="{{ '/assets/contact-form.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

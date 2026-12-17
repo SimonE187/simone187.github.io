@@ -1,0 +1,43 @@
+# Site settings. Restart the preview after changing this file.
+
+title: Simon Eldridge
+role: Electronics Engineer
+intro: My PCB and chip design projects, finished and in progress.
+description: Electronics projects by Simon Eldridge.
+url: https://simoneldridge.net
+lang: en
+timezone: Europe/Stockholm
+
+linkedin: https://www.linkedin.com/in/simon-eldridge
+
+# The project pictured at the top of the home page: its file name in _projects/ without .md.
+# Leave it empty for no picture.
+featured: neuron-chip
+
+# Contact form (Web3Forms). This key only identifies the form, so it can be public.
+web3forms_key: 0f1c3714-b42a-4d55-bf56-a97dccdf8f7e
+
+# Visitor counter. Only loaded on the live site, not in the preview.
+goatcounter: https://simon-eldridge.goatcounter.com/count
+
+# How many log entries the home page shows under "Recent updates".
+recent_updates: 5
+
+# ---- How the site is built. You shouldn't need to change anything below. ----
+
+permalink: /log/:year-:month-:day-:title/
+
+collections:
+  projects:
+    output: false   # becomes true when the project pages are built
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: log-entry
+
+exclude:
+  - README.md
+  - Claude outputs
