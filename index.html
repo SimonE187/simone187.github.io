@@ -59,13 +59,13 @@ layout: default
     {%- for project in projects %}
     {%- assign log = site.posts | where: "project", project.slug %}
     {%- assign updated = log.first.date | default: project.updated %}
-    <li class="project-row" id="{{ project.slug }}">
+    <li class="project-row{% if project.page %} has-page{% endif %}" id="{{ project.slug }}">
       <div class="project-text">
         {%- if project.kind %}
         <p class="kicker">{{ project.kind | escape }}</p>
         {%- endif %}
         {%- if project.page %}
-        <h3><a class="project-link" href="{{ project.url | relative_url }}">{{ project.title | escape }}{% include arrow.html to="page" %}</a></h3>
+        <h3><a class="project-link" href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h3>
         {%- else %}
         <h3>{{ project.title | escape }}</h3>
         {%- endif %}
@@ -81,6 +81,9 @@ layout: default
           <li class="tag">updated <b><time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%-d %b %Y" }}</time></b></li>
           {%- endif %}
         </ul>
+        {%- endif %}
+        {%- if project.page %}
+        <p class="project-more" aria-hidden="true">Project page{% include arrow.html to="page" %}</p>
         {%- endif %}
       </div>
       {%- comment -%} Photos: only those listed in the project's file that really exist in images/<project>/ {%- endcomment -%}

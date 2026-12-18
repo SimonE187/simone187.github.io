@@ -14,4 +14,9 @@
     track.addEventListener('scroll', show, { passive: true });
     bar.hidden = false; show();
   });
+  // In a row with its own page, a click on a photo opens the page, like the rest of the row
+  document.querySelectorAll('.project-row.has-page').forEach(function (row) {
+    var link = row.querySelector('.project-link'), track = row.querySelector('.slides-track');
+    if (link && track) track.addEventListener('click', function () { location.href = link.href; });
+  });
 })();

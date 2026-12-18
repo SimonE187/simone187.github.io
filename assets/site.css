@@ -189,9 +189,22 @@ button { font: inherit; color: inherit; }
 .project-text { margin-top: 3.5rem; }
 .project-text > h2:first-child { margin-top: 0; }
 .rows > .log-row { grid-template-columns: 7.5rem minmax(0, 1fr); }
+/* A project row with its own page opens it from anywhere in the row: the title's link is stretched over the whole
+   row. The slideshow sits above it so its arrows and swiping still work, and a click on a photo follows the link
+   (slideshow.js). Hover only tints the row a little and turns the title teal. */
+.project-row.has-page { position: relative; }
 .project-link { color: inherit; text-decoration: none; }
-.project-link .arrow { width: 16px; height: 16px; vertical-align: -1px; color: var(--accent); }
-.project-link:hover { color: var(--accent); }
+.project-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.project-link:focus-visible { outline: none; }
+.project-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+.project-row.has-page .slides { position: relative; z-index: 1; }
+.project-row.has-page .slides-track { cursor: pointer; }
+.project-row.has-page:hover { background: color-mix(in srgb, var(--accent-tint) 55%, var(--surface)); }
+.project-row.has-page:hover .project-link { color: var(--accent); }
+.project-row p.project-more { margin: 14px 0 0; font-size: 15px; color: var(--accent); }
+.project-more .arrow { width: 15px; height: 15px; margin-left: 4px; vertical-align: -2px; }
+.rows > li:first-child { border-top-left-radius: calc(var(--radius) - 1px); border-top-right-radius: calc(var(--radius) - 1px); }
+.rows > li:last-child { border-bottom-left-radius: calc(var(--radius) - 1px); border-bottom-right-radius: calc(var(--radius) - 1px); }
 
 /* ---- Pictures with separate light and dark versions ---- */
 img.only-dark { display: none; }
