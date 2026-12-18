@@ -8,7 +8,7 @@ layout: default
     Design     the interactive viewer, if the file has "design:" (the folder with the viewer's data)
     Photos     the "photos" list, except those marked home_only
     Log        the project's entries from _posts/, newest first
-  See README.md.
+  See docs/site-guide.md.
 {%- endcomment -%}
 {%- assign log = site.posts | where: "project", page.slug -%}
 {%- assign updated = log.first.date | default: page.updated -%}

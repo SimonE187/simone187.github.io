@@ -47,5 +47,6 @@ defaults:
 
 exclude:
   - README.md
+  - docs
   - Claude outputs
   - tools
