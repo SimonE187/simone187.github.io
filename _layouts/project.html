@@ -1,0 +1,102 @@
+---
+layout: default
+---
+{%- comment -%}
+  A project's own page, filled in from its file in _projects/:
+    header     kind, title, status, updated date and description
+    text       whatever is written below the front matter
+    Design     the interactive viewer, if the file has "design:" (the folder with the viewer's data)
+    Photos     the "photos" list, except those marked home_only
+    Log        the project's entries from _posts/, newest first
+  See README.md.
+{%- endcomment -%}
+{%- assign log = site.posts | where: "project", page.slug -%}
+{%- assign updated = log.first.date | default: page.updated -%}
+{%- capture photo_list -%}
+  {%- for photo in page.photos -%}
+    {%- if photo.home_only -%}{%- continue -%}{%- endif -%}
+    {%- capture src -%}/images/{{ page.slug }}/{{ photo.file }}{%- endcapture -%}
+    {%- assign found = site.static_files | where: "path", src -%}
+    {%- if found.size > 0 -%}
+      {{ sep }}{"src": {{ photo.file | jsonify }}
+      {%- if photo.file_dark %}, "src_dark": {{ photo.file_dark | jsonify }}{% endif -%}
+      , "alt": {{ photo.alt | default: page.title | jsonify }}
+      {%- if photo.caption %}, "caption": {{ photo.caption | jsonify }}{% endif -%}
+      {%- if photo.tag %}, "tag": {{ photo.tag | jsonify }}{% endif -%}
+      {%- if photo.date %}, "date": {{ photo.date | jsonify }}{% endif -%}
+      {%- if photo.fill %}, "fill": true{% endif %}}
+      {%- assign sep = "," -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign has_photos = photo_list | strip | size -%}
+{%- assign text = content | strip -%}
+<article class="project-page">
+  <header class="project-head">
+    {%- if page.kind %}
+    <p class="eyebrow">{{ page.kind | escape }}</p>
+    {%- endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {%- if page.status or updated %}
+    <ul class="tags">
+      {%- if page.status %}
+      <li class="tag">status <b>{{ page.status | replace: "-", " " | escape }}</b></li>
+      {%- endif %}
+      {%- if updated %}
+      <li class="tag">updated <b><time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%-d %b %Y" }}</time></b></li>
+      {%- endif %}
+    </ul>
+    {%- endif %}
+    {%- if page.description %}
+    <p class="lead">{{ page.description | escape }}</p>
+    {%- endif %}
+  </header>
+  {%- if text != "" %}
+
+  <section class="prose project-text">
+    {{ content }}
+  </section>
+  {%- endif %}
+
+  {%- if page.design %}
+
+  <section aria-labelledby="design">
+    <div class="section-head"><h2 id="design">Design</h2></div>
+    {%- if page.design_intro %}
+    <p>{{ page.design_intro | escape }}</p>
+    {%- endif %}
+    <div class="design-viewer" data-src="{{ page.design | relative_url }}"{% if page.design_views %} data-views="{{ page.design_views | escape }}"{% endif %}></div>
+  </section>
+  {%- endif %}
+
+  {%- if has_photos > 0 %}
+
+  <section aria-labelledby="photos">
+    <div class="section-head"><h2 id="photos">Photos</h2></div>
+    <div class="photo-gallery" data-base="{{ '/images/' | append: page.slug | append: '/' | relative_url }}"><script type="application/json">[{{ photo_list }}]</script></div>
+  </section>
+  {%- endif %}
+
+
+  {%- if log.size > 0 %}
+
+  <section aria-labelledby="log">
+    <div class="section-head"><h2 id="log">Log</h2></div>
+    <ul class="rows">
+      {%- for entry in log %}
+      <li class="update-row log-row">
+        <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%-d %b %Y" }}</time>
+        <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</article>
+<p class="back"><a href="{{ '/#' | append: page.slug | relative_url }}">All projects</a></p>
+{%- if page.design %}
+<script src="{{ '/assets/design-viewer/design-viewer.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif %}
+{%- if has_photos > 0 %}
+<script src="{{ '/assets/photo-gallery/photo-gallery.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif %}

@@ -29,9 +29,16 @@ permalink: /log/:year-:month-:day-:title/
 
 collections:
   projects:
-    output: false   # becomes true when the project pages are built
+    output: true                 # each project gets a page at /projects/<file name>/
+    permalink: /projects/:name/  # linked from the home page only once its file has "page: true"
 
 defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
   - scope:
       path: ""
       type: posts
@@ -41,3 +48,4 @@ defaults:
 exclude:
   - README.md
   - Claude outputs
+  - tools

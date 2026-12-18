@@ -179,6 +179,20 @@ button { font: inherit; color: inherit; }
 .prose th, .prose td { padding: 8px 18px 8px 0; text-align: left; border-bottom: 1px solid var(--line); }
 .prose th { font-weight: 600; color: var(--ink); }
 
+/* ---- Project pages ---- */
+.project-head { margin-top: 3.5rem; }
+.project-head .eyebrow { margin-top: 0; }
+.project-head h1 { font-size: clamp(36px, 6vw, 52px); letter-spacing: -0.03em; }
+.project-head .tags { margin-top: 1.25rem; }
+.project-head .lead { margin: 1.25rem 0 0; max-width: 60ch; }
+.project-page .section-head { margin-top: 3.5rem; }
+.project-text { margin-top: 3.5rem; }
+.project-text > h2:first-child { margin-top: 0; }
+.rows > .log-row { grid-template-columns: 7.5rem minmax(0, 1fr); }
+.project-link { color: inherit; text-decoration: none; }
+.project-link .arrow { width: 16px; height: 16px; vertical-align: -1px; color: var(--accent); }
+.project-link:hover { color: var(--accent); }
+
 /* ---- Pictures with separate light and dark versions ---- */
 img.only-dark { display: none; }
 :root[data-scheme="dark"] img.only-dark { display: block; }
@@ -197,6 +211,7 @@ img.only-dark { display: none; }
   .slides { width: 100%; }
   .update-row { grid-template-columns: minmax(0, 1fr) auto; }
   .update-row a { grid-column: 1 / -1; grid-row: 2; }
+  .rows > .log-row { grid-template-columns: minmax(0, 1fr); }
   .rows > li { padding-inline: 18px; }
 }
 @media (max-width: 480px) {

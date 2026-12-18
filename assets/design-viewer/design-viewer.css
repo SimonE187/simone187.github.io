@@ -1,0 +1,223 @@
+/* design-viewer.css - uses the site tokens from assets/site.css, with fallbacks so it also works on its own */
+.dv {
+  --dv-surface: var(--surface, #fff);
+  --dv-surface-2: var(--surface-2, #f3f3f0);
+  --dv-line: var(--line, #e2e2de);
+  --dv-ink: var(--ink, #17181a);
+  --dv-muted: var(--muted, #6b6e70);
+  --dv-accent: var(--accent, #1a7268);
+  --dv-accent-tint: var(--accent-tint, #e8f1f0);
+  --dv-hl: var(--highlight, #f2801f);
+  --dv-on-hl: var(--on-highlight, #1d1405);
+  --dv-mono: var(--font-mono, ui-monospace, monospace);
+  margin: 1.25rem 0 2rem;
+  font-size: 15px;
+}
+.dv-status { color: var(--dv-muted); }
+.dv [hidden] { display: none !important; }
+.dv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.dv-facts { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.dv-facts li { font: 13px/1 var(--dv-mono); color: var(--dv-muted); border: 1px solid var(--dv-line); border-radius: 999px; padding: 7px 11px; }
+.dv-facts b { color: var(--dv-ink); font-weight: 500; }
+
+.dv-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+.dv-seg { display: inline-flex; }
+.dv-seg button, .dv-edit button {
+  font: inherit; font-size: 14px; color: var(--dv-ink); background: var(--dv-surface); cursor: pointer;
+  border: 1px solid var(--dv-line); min-height: 40px; padding: 0 14px;
+}
+.dv-seg button + button { margin-left: -1px; }
+.dv-seg button:first-child { border-radius: 8px 0 0 8px; }
+.dv-seg button:last-child { border-radius: 0 8px 8px 0; }
+.dv-seg button:only-child { border-radius: 8px; }
+.dv-seg button[aria-pressed="true"] {
+  background: var(--dv-accent-tint); color: var(--dv-accent); border-color: var(--dv-accent); position: relative; z-index: 1; font-weight: 500;
+}
+.dv-zoom { margin-left: auto; }
+.dv-zoom button { min-width: 44px; padding: 0 10px; font-family: var(--dv-mono); }
+.dv button:focus-visible, .dv input:focus-visible { outline: 2px solid var(--dv-accent); outline-offset: 2px; }
+
+.dv-layers { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 10px; }
+.dv-toggle { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; min-height: 32px; color: var(--dv-ink); font-size: 14px; }
+.dv-toggle input { width: 16px; height: 16px; accent-color: var(--dv-accent); margin: 0; }
+.dv-swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, 0.25); }
+
+/* part search */
+.dv-search { position: relative; margin: 0 0 10px; max-width: 360px; }
+.dv-search input {
+  width: 100%; min-height: 40px; padding: 0 12px; font: 16px/1 var(--dv-mono); color: var(--dv-ink);
+  background: var(--dv-surface); border: 1px solid var(--dv-line); border-radius: 8px;
+}
+.dv-search input::placeholder { color: var(--dv-muted); font-size: 14px; }
+.dv-results {
+  position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+  background: var(--dv-surface); border: 1px solid var(--dv-line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.dv-results li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 14px; color: var(--dv-ink); }
+.dv-results li:hover, .dv-results li.is-active { background: var(--dv-accent-tint); }
+.dv-results b { font: 500 13px var(--dv-mono); color: var(--dv-accent); }
+.dv-results span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dv-results em { font: 12px var(--dv-mono); color: var(--dv-muted); font-style: normal; }
+.dv-results .dv-noresult { display: block; color: var(--dv-muted); cursor: default; }
+
+/* schematic breadcrumb */
+.dv-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 10px; font: 13px/1 var(--dv-mono); }
+.dv-crumb { font: inherit; color: var(--dv-accent); background: none; border: 0; padding: 8px 2px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.dv-crumb.is-current { color: var(--dv-ink); text-decoration: none; cursor: default; }
+.dv-crumb-sep { color: var(--dv-muted); }
+
+/* stage */
+.dv-stage {
+  position: relative; background: var(--dv-surface); border: 1px solid var(--dv-line); border-radius: 12px;
+  padding: clamp(10px, 3%, 24px); overflow: hidden;
+  /* never taller than the screen leaves room for (the controls above take about 240 px); a tall board then sits
+     centred with space at its sides, so the whole of it is always in view */
+  max-height: max(320px, calc(100vh - 240px));
+  width: 100%; box-sizing: border-box; /* stay full width when the height is capped */
+}
+.dv-svg { display: block; width: 100%; height: 100%; cursor: grab; user-select: none; -webkit-user-select: none; }
+.dv-svg:active { cursor: grabbing; }
+.dv-svg.is-pointing { cursor: pointer; }
+.dv-edge { stroke: rgba(0, 0, 0, 0.3); stroke-width: 1; }
+.dv-paper { fill: var(--dv-surface); }
+
+/* blocks: nothing drawn until hover or selection */
+.dv-shape { fill: none; stroke-width: 1.5; }
+.dv-shape.is-hover.k-board { fill: rgba(255, 255, 255, 0.1); stroke: #fff; stroke-dasharray: 5 4; }
+.dv-shape.is-hover.k-sheet { fill: var(--dv-accent); fill-opacity: 0.1; stroke: var(--dv-accent); }
+.dv-shape.is-hover.k-group, .dv-shape.is-hover.k-shape { fill: var(--dv-accent); fill-opacity: 0.06; stroke: var(--dv-accent); stroke-dasharray: 5 4; }
+.dv-shape.is-on { fill: var(--dv-hl); fill-opacity: 0.14; stroke: var(--dv-hl); stroke-width: 2.5; stroke-dasharray: none; }
+.dv-sch .dv-shape.is-on { fill: none; } /* keep the inside of a selected sheet or area readable */
+.dv-dim { fill: var(--dv-surface); fill-opacity: 0.6; pointer-events: none; }
+.dv-dim.is-sch { fill-opacity: 0.45; }
+.dv-ghost { fill: var(--dv-hl); fill-opacity: 0.06; stroke: var(--dv-hl); stroke-width: 1.75; stroke-dasharray: 3 4; }
+.dv-ghost-label { fill: var(--dv-hl); font-family: var(--dv-mono); font-weight: 600; paint-order: stroke; stroke: var(--dv-surface); stroke-width: 500; stroke-linejoin: round; }
+.dv-badge { fill: rgba(255, 255, 255, 0.85); stroke: rgba(0, 0, 0, 0.2); stroke-width: 0.5; vector-effect: non-scaling-stroke; }
+.dv-sch .dv-badge { fill: var(--dv-accent-tint); stroke: var(--dv-accent); }
+.dv-badge.is-hover { fill: #fff; }
+.dv-sch .dv-badge.is-hover { fill: var(--dv-accent); }
+.dv-badge.is-on, .dv-sch .dv-badge.is-on { fill: var(--dv-hl); stroke: none; }
+.dv-badge-text { fill: #17181a; font-family: var(--dv-mono); font-weight: 600; pointer-events: none; }
+.dv-sch .dv-badge-text { fill: var(--dv-accent); }
+.dv-sch .dv-badge-text.is-hover { fill: var(--dv-surface); }
+.dv-badge-text.is-on, .dv-sch .dv-badge-text.is-on { fill: var(--dv-on-hl); }
+
+/* parts: nothing shows until a part is hovered (a ringed dot) or selected (orange); a hidden area picks it up */
+.dv-dot { fill: #fff; stroke: none; pointer-events: none; }
+.dv-dot.is-edit { fill: none; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.dv-dot-halo { fill: none; stroke: rgba(0, 0, 0, 0.55); stroke-width: 3.5; vector-effect: non-scaling-stroke; pointer-events: none; }
+.dv-dot.is-block, .dv-dot.is-on { fill: var(--dv-hl); }
+.dv-sch .dv-dot { fill: var(--dv-accent); }
+.dv-sch .dv-dot.is-edit { fill: none; stroke: var(--dv-accent); }
+.dv-sch .dv-dot.is-on { fill: var(--dv-hl); }
+.dv-ring { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
+.dv-ring.is-hover { stroke: #fff; }
+.dv-sch .dv-ring.is-hover { stroke: var(--dv-accent); }
+.dv-ring.is-on, .dv-sch .dv-ring.is-on { stroke: var(--dv-hl); stroke-width: 2.5; }
+.dv-ring-halo { fill: none; stroke: rgba(0, 0, 0, 0.5); stroke-width: 5; vector-effect: non-scaling-stroke; pointer-events: none; }
+.dv-sch .dv-ring-halo { stroke: var(--dv-surface); }
+.dv-ghost-dot { fill: none; stroke: var(--dv-hl); stroke-width: 1.5; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
+/* ?edit only: the hidden areas */
+.dv-area { fill: rgba(255, 255, 255, 0.05); stroke: #fff; stroke-opacity: 0.75; stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+.dv-area.is-manual { fill: rgba(92, 195, 180, 0.15); stroke: #5cc3b4; stroke-opacity: 1; stroke-dasharray: none; stroke-width: 1.5; }
+.dv-sch .dv-area { fill: none; stroke: var(--dv-accent); stroke-opacity: 0.6; }
+.dv-area.is-on, .dv-sch .dv-area.is-on { stroke: var(--dv-hl); stroke-opacity: 1; stroke-width: 2; }
+
+/* ?edit: handles on the selected part's area */
+.dv-handle { fill: #fff; stroke: var(--dv-hl); stroke-width: 1.5; }
+.dv-handle.is-add { fill: rgba(255, 255, 255, 0.6); stroke-dasharray: 2 2; }
+.dv-handle.is-rot { fill: var(--dv-hl); stroke: #fff; }
+.dv-handle-line { stroke: var(--dv-hl); stroke-width: 1.5; stroke-dasharray: 3 3; pointer-events: none; }
+/* ?edit: a shape being drawn */
+.dv-draft { fill: var(--dv-hl); fill-opacity: 0.12; stroke: var(--dv-hl); stroke-width: 2; stroke-dasharray: 6 4; pointer-events: none; }
+.dv-draft-pt { fill: var(--dv-hl); pointer-events: none; }
+
+/* the card that stays next to a selected part */
+.dv-card {
+  position: absolute; z-index: 3; width: max-content; max-width: min(300px, calc(100% - 16px)); padding: 9px 12px 10px;
+  background: var(--dv-surface); color: var(--dv-ink); border: 1.5px solid var(--dv-hl); border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14); font-size: 14px; line-height: 1.35;
+}
+.dv-card-head { display: flex; align-items: baseline; gap: 10px; padding-right: 22px; }
+.dv-card-value { color: var(--dv-ink); overflow-wrap: anywhere; }
+.dv-card-title { font-weight: 600; color: var(--dv-ink); }
+.dv-card-head .dv-num { width: 24px; height: 24px; font-size: 11px; align-self: center; }
+.dv-card .dv-link.is-open { color: var(--dv-surface); }
+.dv-card-close {
+  position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border: 0; border-radius: 6px; padding: 0;
+  background: none; color: var(--dv-muted); font: 18px/1 var(--dv-mono, monospace); cursor: pointer;
+}
+.dv-card-close:hover { color: var(--dv-ink); background: var(--dv-accent-tint); }
+.dv-card-rows { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 6px 0 0; }
+.dv-card-rows dt { font: 11px/1.6 var(--dv-mono); color: var(--dv-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.dv-card-rows dd { margin: 0; font: 13px/1.5 var(--dv-mono); color: var(--dv-ink); overflow-wrap: anywhere; }
+.dv-card-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dv-card-links .dv-link { padding: 7px 10px; min-height: 30px; }
+.dv-card.is-docked { border-style: dashed; }
+.dv-ref { font: 600 15px var(--dv-mono); color: var(--dv-ink); }
+.dv-small { font-size: 13px; }
+
+/* tooltip and toast inside the stage */
+.dv-tip {
+  position: absolute; z-index: 4; pointer-events: none; max-width: 260px; padding: 6px 9px; border-radius: 6px;
+  background: var(--dv-ink); color: var(--dv-surface); font: 12px/1.35 var(--dv-mono); white-space: pre-line;
+}
+.dv-toast {
+  position: absolute; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  padding: 10px 16px; border-radius: 8px; background: rgba(23, 24, 26, 0.85); color: #fff; font-size: 14px;
+  opacity: 0; transition: opacity 0.2s;
+}
+.dv-toast.is-on { opacity: 1; }
+
+.dv-hint { margin: 8px 0 14px; font-size: 13px; color: var(--dv-muted); }
+.dv-blocks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.dv-chip {
+  font: inherit; font-size: 14px; color: var(--dv-ink); background: var(--dv-surface); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+  border: 1px solid var(--dv-line); border-radius: 999px; padding: 4px 14px 4px 5px;
+}
+.dv-chip:hover { border-color: var(--dv-accent); }
+.dv-chip.is-elsewhere { color: var(--dv-muted); }
+.dv-chip[aria-pressed="true"] { border-color: var(--dv-hl); box-shadow: inset 0 0 0 0.5px var(--dv-hl); color: var(--dv-ink); }
+.dv-num {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; flex: none;
+  font: 600 12px/1 var(--dv-mono); background: var(--dv-accent-tint); color: var(--dv-accent);
+}
+.dv-chip[aria-pressed="true"] .dv-num, .dv-num.is-on { background: var(--dv-hl); color: var(--dv-on-hl); }
+.dv-chip.is-context { border-color: var(--dv-accent); box-shadow: inset 0 0 0 0.5px var(--dv-accent); }
+.dv-chip.is-context .dv-num { background: var(--dv-accent); color: var(--dv-surface); }
+
+.dv-info { background: var(--dv-surface); border: 1px solid var(--dv-line); border-radius: 12px; padding: 14px 18px; }
+.dv-info p { margin: 0 0 6px; }
+.dv-info-title { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--dv-ink); font-size: 16px; }
+.dv-muted { color: var(--dv-muted); }
+.dv-info-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dv-link {
+  font: 12px/1 var(--dv-mono); color: var(--dv-accent); background: transparent; cursor: pointer;
+  border: 1px solid var(--dv-line); border-radius: 999px; padding: 9px 12px; min-height: 34px;
+}
+.dv-link.is-current { background: var(--dv-accent-tint); border-color: var(--dv-accent); }
+.dv-link.is-open { background: var(--dv-accent); border-color: var(--dv-accent); color: var(--dv-surface); }
+.dv-more { display: inline-block; margin-top: 8px; font-size: 14px; }
+
+.dv-edit { margin-top: 14px; padding: 14px 16px; border: 1px dashed var(--dv-hl); border-radius: 12px; background: var(--dv-surface); }
+.dv-edit p { margin: 0 0 6px; }
+.dv-edit-title { font-weight: 600; color: var(--dv-ink); }
+.dv-readout { font: 13px/1.4 var(--dv-mono); color: var(--dv-ink); }
+.dv-edit-hint { font-size: 13px; color: var(--dv-muted); }
+.dv-edit-label { font-size: 13px; color: var(--dv-ink); margin-top: 12px !important; }
+.dv-edit-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.dv-edit button { border-radius: 8px; }
+.dv-snippet {
+  width: 100%; font: 12px/1.5 var(--dv-mono); margin: 6px 0; padding: 8px; border-radius: 8px;
+  border: 1px solid var(--dv-line); background: var(--dv-surface-2); color: var(--dv-ink); resize: vertical;
+}
+
+@media (max-width: 560px) {
+  .dv-card { max-width: min(230px, calc(100% - 16px)); padding: 7px 10px 8px; font-size: 13px; }
+  .dv-card .dv-ref { font-size: 14px; }
+  .dv-card-rows dd { font-size: 12px; }
+  .dv-card-rows dt { font-size: 10px; }
+  .dv-card-links .dv-link { padding: 6px 9px; min-height: 30px; font-size: 11px; }
+}

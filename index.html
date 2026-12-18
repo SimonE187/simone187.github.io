@@ -10,7 +10,8 @@ layout: default
   See README.md for how to change each one.
 {%- endcomment -%}
 {%- assign projects = site.projects | sort: "order", "last" -%}
-{%- assign project_pages = site.collections | where: "label", "projects" | map: "output" | first -%}
+{%- comment -%} A project links to its own page once its file has "page: true" {%- endcomment -%}
+{%- assign without_page = site.projects | where_exp: "p", "p.page != true" -%}
 {%- comment -%} Top picture: the project named in "featured" in _config.yml. Uses its "feature" image, or else its first photo. {%- endcomment -%}
 {%- assign featured = site.projects | where: "slug", site.featured | first -%}
 {%- assign folder = "/images/" | append: site.featured | append: "/" -%}
@@ -35,13 +36,13 @@ layout: default
   </div>
   {%- if picture %}
   {%- comment -%} Links to the project's row for now, and to its own page once project pages exist {%- endcomment -%}
-  {%- capture target -%}{% if project_pages %}{{ featured.url | relative_url }}{% else %}#{{ featured.slug }}{% endif %}{%- endcapture %}
+  {%- capture target -%}{% if featured.page %}{{ featured.url | relative_url }}{% else %}#{{ featured.slug }}{% endif %}{%- endcapture %}
   <a class="feature{% unless featured.feature %} feature-photo{% endunless %}" href="{{ target }}" data-goatcounter-click="featured-project" data-goatcounter-title="Featured project picture">
     <img{% if picture_dark %} class="only-light"{% endif %} src="{{ folder | append: picture | relative_url }}" alt="{{ picture_alt | default: featured.title | escape }}">
     {%- if picture_dark %}
     <img class="only-dark" src="{{ folder | append: picture_dark | relative_url }}" alt="{{ picture_alt | default: featured.title | escape }}" loading="lazy">
     {%- endif %}
-    <span class="feature-caption">{{ featured.title | escape }}{% if featured.feature.caption %} · {{ featured.feature.caption | escape }}{% endif %}{% if project_pages %}{% include arrow.html to="page" %}{% else %}{% include arrow.html to="down" %}{% endif %}</span>
+    <span class="feature-caption">{{ featured.title | escape }}{% if featured.feature.caption %} · {{ featured.feature.caption | escape }}{% endif %}{% if featured.page %}{% include arrow.html to="page" %}{% else %}{% include arrow.html to="down" %}{% endif %}</span>
   </a>
   {%- endif %}
 </section>
@@ -49,9 +50,9 @@ layout: default
 <section aria-labelledby="projects">
   <div class="section-head">
     <h2 id="projects">Projects</h2>
-    {%- if projects.size > 0 %}{% unless project_pages %}
+    {%- if projects.size > 0 and without_page.size > 0 %}
     <p>Write-ups are on the way.</p>
-    {%- endunless %}{% endif %}
+    {%- endif %}
   </div>
   {%- if projects.size > 0 %}
   <ul class="rows">
@@ -63,7 +64,11 @@ layout: default
         {%- if project.kind %}
         <p class="kicker">{{ project.kind | escape }}</p>
         {%- endif %}
+        {%- if project.page %}
+        <h3><a class="project-link" href="{{ project.url | relative_url }}">{{ project.title | escape }}{% include arrow.html to="page" %}</a></h3>
+        {%- else %}
         <h3>{{ project.title | escape }}</h3>
+        {%- endif %}
         {%- if project.description %}
         <p>{{ project.description | escape }}</p>
         {%- endif %}
@@ -81,6 +86,7 @@ layout: default
       {%- comment -%} Photos: only those listed in the project's file that really exist in images/<project>/ {%- endcomment -%}
       {%- capture slides -%}
         {%- for photo in project.photos -%}
+          {%- if photo.page_only -%}{%- continue -%}{%- endif -%}
           {%- capture src -%}/images/{{ project.slug }}/{{ photo.file }}{%- endcapture -%}
           {%- assign found = site.static_files | where: "path", src -%}
           {%- if found.size > 0 -%}

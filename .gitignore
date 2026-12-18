@@ -8,3 +8,6 @@ vendor/
 
 # Files the Claude app saves here
 Claude outputs/
+
+# Python leaves these next to the tools
+__pycache__/

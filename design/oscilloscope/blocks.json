@@ -1,0 +1,92 @@
+[
+  {
+    "id": "power-input",
+    "title": "Power Input",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "power_input"
+      }
+    ]
+  },
+  {
+    "id": "power-rails",
+    "title": "Power Rails",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "power_rails"
+      }
+    ]
+  },
+  {
+    "id": "digital-fe",
+    "title": "Digital FE",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "digital_fe"
+      }
+    ]
+  },
+  {
+    "id": "expansion",
+    "title": "Expansion",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "expansion"
+      }
+    ]
+  },
+  {
+    "id": "mcu",
+    "title": "MCU",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "mcu"
+      }
+    ]
+  },
+  {
+    "id": "usb",
+    "title": "USB",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "usb"
+      }
+    ]
+  },
+  {
+    "id": "analog-fe-cha",
+    "title": "Analog FE CHA",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "analog_fe_cha"
+      }
+    ]
+  },
+  {
+    "id": "analog-fe-chb",
+    "title": "Analog FE CHB",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "analog_fe_chb"
+      }
+    ]
+  },
+  {
+    "id": "references",
+    "title": "References",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "references"
+      }
+    ]
+  }
+]

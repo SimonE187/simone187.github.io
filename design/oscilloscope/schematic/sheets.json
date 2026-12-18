@@ -1,0 +1,10141 @@
+{
+ "root": "osc1000_rev_b",
+ "sheets": [
+  {
+   "id": "osc1000_rev_b",
+   "title": "Top level",
+   "page_mm": [
+    297,
+    210
+   ],
+   "fit": [
+    75.28,
+    20.67,
+    154.24,
+    136.46
+   ],
+   "children": [
+    {
+     "id": "references",
+     "name": "References",
+     "rect": [
+      203.2,
+      119.38,
+      20.32,
+      27.94
+     ]
+    },
+    {
+     "id": "usb",
+     "name": "USB",
+     "rect": [
+      203.2,
+      27.94,
+      20.32,
+      20.32
+     ]
+    },
+    {
+     "id": "analog_fe_chb",
+     "name": "Analog_FE_CHB",
+     "rect": [
+      203.2,
+      87.63,
+      20.32,
+      24.13
+     ]
+    },
+    {
+     "id": "mcu",
+     "name": "MCU",
+     "rect": [
+      120.65,
+      26.67,
+      63.5,
+      124.46
+     ]
+    },
+    {
+     "id": "expansion",
+     "name": "Expansion",
+     "rect": [
+      81.28,
+      106.68,
+      20.32,
+      43.18
+     ]
+    },
+    {
+     "id": "digital_fe",
+     "name": "Digital_FE",
+     "rect": [
+      81.28,
+      57.15,
+      20.32,
+      43.18
+     ]
+    },
+    {
+     "id": "power_rails",
+     "name": "Power_Rails",
+     "rect": [
+      81.28,
+      44.45,
+      20.32,
+      5.08
+     ]
+    },
+    {
+     "id": "analog_fe_cha",
+     "name": "Analog_FE_CHA",
+     "rect": [
+      203.2,
+      55.88,
+      20.32,
+      24.13
+     ]
+    },
+    {
+     "id": "power_input",
+     "name": "Power_Input",
+     "rect": [
+      81.28,
+      27.94,
+      20.32,
+      8.89
+     ]
+    }
+   ],
+   "groups": [],
+   "parts": [],
+   "file": "osc1000_rev_b.svg",
+   "file_dark": "osc1000_rev_b.dark.svg"
+  },
+  {
+   "id": "references",
+   "title": "References",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "osc1000_rev_b",
+   "fit": [
+    4.97,
+    6.24,
+    213.12,
+    68.34
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "SIGNAL OUTPUT",
+     "rect": [
+      109.22,
+      12.7,
+      102.87,
+      55.88
+     ]
+    },
+    {
+     "title": "BIAS & TRIGGER LEVEL DAC",
+     "rect": [
+      12.7,
+      12.7,
+      95.25,
+      55.88
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "R1401",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      20.32,
+      38.1
+     ],
+     "rect": [
+      18.03,
+      33.02,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C1402",
+     "value": "10u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      95.25,
+      30.48
+     ],
+     "rect": [
+      91.95,
+      25.4,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "R1402",
+     "value": "2.2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      30.48,
+      38.1
+     ],
+     "rect": [
+      28.19,
+      33.02,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW06032K20FKEA"
+    },
+    {
+     "ref": "R1404",
+     "value": "4.7k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      153.67,
+      43.18
+     ],
+     "rect": [
+      148.59,
+      40.89,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06034K70FKEA"
+    },
+    {
+     "ref": "D1401",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      164.47,
+      43.18
+     ],
+     "rect": [
+      158.75,
+      34.29,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "U1402",
+     "value": "OPA365AIDBVR",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      132.08,
+      43.18
+     ],
+     "rect": [
+      123.19,
+      34.29,
+      17.78,
+      17.78
+     ],
+     "mfr": "OPA365AIDBVR"
+    },
+    {
+     "ref": "J1401",
+     "value": "Conn_Coaxial",
+     "footprint": "Connector_Coaxial:SMA_Molex_73251-1153_EdgeMount_Horizontal",
+     "dot": [
+      191.39,
+      43.55
+     ],
+     "rect": [
+      185.42,
+      40.1,
+      9.4,
+      9.43
+     ],
+     "mfr": "73251-1150"
+    },
+    {
+     "ref": "U1401",
+     "value": "MCP4728-E/UN",
+     "footprint": "Package_SO:MSOP-10_3x3mm_P0.5mm",
+     "dot": [
+      64.77,
+      48.26
+     ],
+     "rect": [
+      48.26,
+      38.1,
+      33.02,
+      20.32
+     ],
+     "mfr": "MCP4728-E/UN"
+    },
+    {
+     "ref": "R1403",
+     "value": "2.2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      40.64,
+      38.1
+     ],
+     "rect": [
+      38.35,
+      33.02,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW06032K20FKEA"
+    },
+    {
+     "ref": "C1403",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      138.43,
+      31.75
+     ],
+     "rect": [
+      133.35,
+      28.45,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "TPH1401",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      61.47,
+      58.42
+     ],
+     "rect": [
+      59.44,
+      56.39,
+      6.6,
+      4.06
+     ]
+    },
+    {
+     "ref": "R1405",
+     "value": "5.6k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+     "dot": [
+      180.34,
+      43.18
+     ],
+     "rect": [
+      175.26,
+      40.89,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW12065K60FKEA"
+    },
+    {
+     "ref": "C1401",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      82.55,
+      30.48
+     ],
+     "rect": [
+      79.25,
+      25.4,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    }
+   ],
+   "file": "references.svg",
+   "file_dark": "references.dark.svg"
+  },
+  {
+   "id": "usb",
+   "title": "USB",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "osc1000_rev_b",
+   "fit": [
+    4.97,
+    6.24,
+    238.52,
+    128.03
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "PHY",
+     "rect": [
+      107.95,
+      12.7,
+      129.54,
+      115.57
+     ]
+    },
+    {
+     "title": "USB-C Input & Protection",
+     "rect": [
+      12.7,
+      12.7,
+      93.98,
+      77.47
+     ]
+    },
+    {
+     "title": "CC SENSE DIVIDERS",
+     "rect": [
+      12.7,
+      91.44,
+      93.98,
+      36.83
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "R906",
+     "value": "20k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      142.24,
+      62.23
+     ],
+     "rect": [
+      137.16,
+      59.94,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060320K0FKEA"
+    },
+    {
+     "ref": "R902",
+     "value": "5k1",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      43.18
+     ],
+     "rect": [
+      58.42,
+      40.89,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06035K10FKEA"
+    },
+    {
+     "ref": "C904",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      90.17,
+      38.1
+     ],
+     "rect": [
+      85.09,
+      34.8,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C906",
+     "value": "4.7u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      125.73,
+      44.45
+     ],
+     "rect": [
+      122.43,
+      39.37,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C475K4RACTU"
+    },
+    {
+     "ref": "C907",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      137.16,
+      44.45
+     ],
+     "rect": [
+      133.86,
+      39.37,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "J901",
+     "value": "USB4105-GF-A",
+     "footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+     "dot": [
+      36.83,
+      53.34
+     ],
+     "rect": [
+      25.4,
+      34.29,
+      27.94,
+      43.18
+     ],
+     "mfr": "USB4105-GF-A"
+    },
+    {
+     "ref": "C905",
+     "value": "33p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      123.19,
+      95.25
+     ],
+     "rect": [
+      119.89,
+      90.17,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C330F5GACTU"
+    },
+    {
+     "ref": "C914",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      223.52,
+      50.8
+     ],
+     "rect": [
+      220.22,
+      45.72,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C902",
+     "value": "4.7u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      63.5,
+      31.75
+     ],
+     "rect": [
+      58.42,
+      28.45,
+      10.16,
+      6.6
+     ],
+     "mfr": "C1206C475K3RACTU"
+    },
+    {
+     "ref": "R907",
+     "value": "12k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      157.48,
+      104.14
+     ],
+     "rect": [
+      155.19,
+      99.06,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060312K0FKEA"
+    },
+    {
+     "ref": "C901",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      40.64,
+      114.3
+     ],
+     "rect": [
+      37.34,
+      109.22,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "U902",
+     "value": "USB3300-EZK",
+     "footprint": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm",
+     "dot": [
+      179.07,
+      80.01
+     ],
+     "rect": [
+      157.48,
+      50.8,
+      43.18,
+      58.42
+     ],
+     "mfr": "USB3300-EZK"
+    },
+    {
+     "ref": "C911",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      171.45,
+      44.45
+     ],
+     "rect": [
+      168.15,
+      39.37,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C910",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      160.02,
+      44.45
+     ],
+     "rect": [
+      156.72,
+      39.37,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C912",
+     "value": "4.7u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      210.82,
+      50.8
+     ],
+     "rect": [
+      207.52,
+      45.72,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C475K4RACTU"
+    },
+    {
+     "ref": "C909",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      148.59,
+      44.45
+     ],
+     "rect": [
+      145.29,
+      39.37,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "Y901",
+     "value": "24 MHz",
+     "footprint": "MyLibrary:Crystal_SMD_ECS-240-20-5PX-TR",
+     "dot": [
+      132.08,
+      80.01
+     ],
+     "rect": [
+      127.0,
+      76.2,
+      10.16,
+      7.62
+     ],
+     "mfr": "ECS-240-20-5PX-TR"
+    },
+    {
+     "ref": "C913",
+     "value": "4.7u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      210.82,
+      69.85
+     ],
+     "rect": [
+      207.52,
+      64.77,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C475K4RACTU"
+    },
+    {
+     "ref": "U901",
+     "value": "USBLC6-2SC6",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "dot": [
+      82.55,
+      54.61
+     ],
+     "rect": [
+      76.2,
+      46.99,
+      12.7,
+      15.24
+     ],
+     "mfr": "USBLC6-2SC6"
+    },
+    {
+     "ref": "R905",
+     "value": "1M",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      132.08,
+      91.44
+     ],
+     "rect": [
+      127.0,
+      89.15,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031M00FKEA"
+    },
+    {
+     "ref": "C903",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      72.39,
+      114.3
+     ],
+     "rect": [
+      69.09,
+      109.22,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "C908",
+     "value": "33p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      140.97,
+      95.25
+     ],
+     "rect": [
+      137.67,
+      90.17,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C330F5GACTU"
+    },
+    {
+     "ref": "C915",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      223.52,
+      69.85
+     ],
+     "rect": [
+      220.22,
+      64.77,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R903",
+     "value": "5k1",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      45.72
+     ],
+     "rect": [
+      58.42,
+      43.43,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06035K10FKEA"
+    },
+    {
+     "ref": "R904",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      66.04,
+      107.95
+     ],
+     "rect": [
+      60.96,
+      105.66,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "R901",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      34.29,
+      107.95
+     ],
+     "rect": [
+      29.21,
+      105.66,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    }
+   ],
+   "file": "usb.svg",
+   "file_dark": "usb.dark.svg"
+  },
+  {
+   "id": "analog_fe_chb",
+   "title": "Analog FE CHB",
+   "page_mm": [
+    420,
+    297
+   ],
+   "parent": "osc1000_rev_b",
+   "fit": [
+    4.97,
+    6.24,
+    407.43,
+    280.43
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "INPUT & AC/DC COUPLING",
+     "rect": [
+      12.7,
+      96.52,
+      105.41,
+      92.71
+     ]
+    },
+    {
+     "title": "ATTENUATOR, BUFFER & POSITION SUMMER",
+     "rect": [
+      119.38,
+      96.52,
+      158.75,
+      92.71
+     ]
+    },
+    {
+     "title": "RELAY DRIVER",
+     "rect": [
+      104.14,
+      12.7,
+      82.55,
+      82.55
+     ]
+    },
+    {
+     "title": "TRIGGER COMPARATOR",
+     "rect": [
+      191.77,
+      190.5,
+      69.85,
+      90.17
+     ]
+    },
+    {
+     "title": "GAIN STAGE ×2 / ×4 / ×8 / ×20",
+     "rect": [
+      279.4,
+      96.52,
+      127.0,
+      92.71
+     ]
+    },
+    {
+     "title": "1.65V REFERENCE",
+     "rect": [
+      187.96,
+      12.7,
+      67.31,
+      82.55
+     ]
+    },
+    {
+     "title": "ANTI-ALIAS FILTER & ADC DRIVER",
+     "rect": [
+      12.7,
+      190.5,
+      177.8,
+      90.17
+     ]
+    },
+    {
+     "title": "I2C I/O EXPANDER",
+     "rect": [
+      12.7,
+      12.7,
+      90.17,
+      82.55
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "C235",
+     "value": "47p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      346.71,
+      127.0
+     ],
+     "rect": [
+      343.41,
+      121.92,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C470F5GACTU"
+    },
+    {
+     "ref": "R207",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      54.61
+     ],
+     "rect": [
+      83.82,
+      52.32,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "U204",
+     "value": "TMUX1109",
+     "footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
+     "dot": [
+      160.02,
+      235.59
+     ],
+     "rect": [
+      147.32,
+      212.09,
+      25.4,
+      46.99
+     ],
+     "mfr": "TMUX1109PWR"
+    },
+    {
+     "ref": "C244",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      168.91
+     ],
+     "rect": [
+      391.16,
+      165.61,
+      10.16,
+      6.6
+     ],
+     "dnp": true
+    },
+    {
+     "ref": "R206",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      46.99
+     ],
+     "rect": [
+      83.82,
+      44.7,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C240",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      168.91
+     ],
+     "rect": [
+      370.84,
+      165.61,
+      10.16,
+      6.6
+     ],
+     "dnp": true
+    },
+    {
+     "ref": "C230",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      236.22,
+      45.72
+     ],
+     "rect": [
+      231.14,
+      42.42,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R215",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+     "dot": [
+      138.43,
+      172.72
+     ],
+     "rect": [
+      136.14,
+      167.64,
+      4.57,
+      10.16
+     ],
+     "mfr": "TNPW1206100KBEEA"
+    },
+    {
+     "ref": "U208",
+     "value": "OPA365AIDBVR",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      252.73,
+      124.46
+     ],
+     "rect": [
+      243.84,
+      115.57,
+      17.78,
+      17.78
+     ],
+     "mfr": "OPA365AIDBVR"
+    },
+    {
+     "ref": "C220",
+     "value": "47n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      156.21,
+      135.89
+     ],
+     "rect": [
+      152.91,
+      130.81,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C473K5RACTU"
+    },
+    {
+     "ref": "R236",
+     "value": "6.2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      114.3
+     ],
+     "rect": [
+      370.84,
+      112.01,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW06036K20BEEA"
+    },
+    {
+     "ref": "C217",
+     "value": "JR200",
+     "footprint": "Capacitor_SMD:C_Trimmer_Voltronics_JR",
+     "dot": [
+      133.29,
+      172.47
+     ],
+     "rect": [
+      129.92,
+      167.64,
+      6.73,
+      10.16
+     ],
+     "mfr": "JR200"
+    },
+    {
+     "ref": "R224",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      213.36,
+      59.69
+     ],
+     "rect": [
+      211.07,
+      54.61,
+      4.57,
+      10.16
+     ],
+     "mfr": "TNPW060310K0BEEA"
+    },
+    {
+     "ref": "R233",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      302.26,
+      166.37
+     ],
+     "rect": [
+      299.97,
+      161.29,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "R223",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      213.36,
+      49.53
+     ],
+     "rect": [
+      211.07,
+      44.45,
+      4.57,
+      10.16
+     ],
+     "mfr": "TNPW060310K0BEEA"
+    },
+    {
+     "ref": "C215",
+     "value": "10u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      116.84,
+      40.64
+     ],
+     "rect": [
+      113.54,
+      35.56,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "C237",
+     "value": "22p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      119.38
+     ],
+     "rect": [
+      370.84,
+      116.08,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C220F5GACTU"
+    },
+    {
+     "ref": "C229",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      229.87,
+      171.45
+     ],
+     "rect": [
+      224.79,
+      168.15,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "R217",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      149.86,
+      129.54
+     ],
+     "rect": [
+      144.78,
+      127.25,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "U209",
+     "value": "OPA365AIDBVR",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      328.93,
+      121.92
+     ],
+     "rect": [
+      320.04,
+      113.03,
+      17.78,
+      17.78
+     ],
+     "mfr": "OPA365AIDBVR"
+    },
+    {
+     "ref": "R231",
+     "value": "3k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      266.7,
+      168.91
+     ],
+     "rect": [
+      261.62,
+      166.62,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW06033K00BEEA"
+    },
+    {
+     "ref": "C204",
+     "value": "47n",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      48.26,
+      135.89
+     ],
+     "rect": [
+      44.96,
+      130.81,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C473J1GACTU"
+    },
+    {
+     "ref": "R211",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      100.33,
+      125.73
+     ],
+     "rect": [
+      95.25,
+      123.44,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C233",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      259.08,
+      113.03
+     ],
+     "rect": [
+      254.0,
+      109.73,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C224",
+     "value": "2.2u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      195.58,
+      115.57
+     ],
+     "rect": [
+      192.28,
+      110.49,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K4RACTU"
+    },
+    {
+     "ref": "R238",
+     "value": "2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      114.3
+     ],
+     "rect": [
+      391.16,
+      112.01,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW06032K00BEEA"
+    },
+    {
+     "ref": "U206",
+     "value": "OPA365AIDBVR",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      229.87,
+      57.15
+     ],
+     "rect": [
+      220.98,
+      48.26,
+      17.78,
+      17.78
+     ],
+     "mfr": "OPA365AIDBVR"
+    },
+    {
+     "ref": "U207",
+     "value": "TLV3501AIDBV",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "dot": [
+      231.14,
+      237.49
+     ],
+     "rect": [
+      222.25,
+      228.6,
+      17.78,
+      17.78
+     ],
+     "mfr": "TLV3501AIDBVR"
+    },
+    {
+     "ref": "C208",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      68.58,
+      207.01
+     ],
+     "rect": [
+      63.5,
+      203.71,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "U205",
+     "value": "OPA810IDBVR",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      223.52,
+      162.56
+     ],
+     "rect": [
+      214.63,
+      153.67,
+      17.78,
+      17.78
+     ],
+     "mfr": "OPA810IDBVR"
+    },
+    {
+     "ref": "J201",
+     "value": "Conn_Coaxial",
+     "footprint": "Connector_Coaxial:SMA_Molex_73251-1153_EdgeMount_Horizontal",
+     "dot": [
+      34.67,
+      142.61
+     ],
+     "rect": [
+      31.24,
+      139.16,
+      9.4,
+      9.43
+     ],
+     "mfr": "73251-1150"
+    },
+    {
+     "ref": "R202",
+     "value": "240",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      38.1,
+      215.9
+     ],
+     "rect": [
+      33.02,
+      213.61,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW0603240RBEEA"
+    },
+    {
+     "ref": "R229",
+     "value": "0",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      248.92,
+      168.91
+     ],
+     "rect": [
+      243.84,
+      166.62,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06030000Z0EA"
+    },
+    {
+     "ref": "R218",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      156.21,
+      124.46
+     ],
+     "rect": [
+      153.92,
+      119.38,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "TPH206",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      317.5,
+      114.81
+     ],
+     "rect": [
+      315.47,
+      112.78,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "R219",
+     "value": "2.2k",
+     "footprint": "Resistor_SMD:R_2512_6332Metric",
+     "dot": [
+      160.02,
+      157.48
+     ],
+     "rect": [
+      154.94,
+      155.19,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW25122K20FKEGHP"
+    },
+    {
+     "ref": "C232",
+     "value": "1u",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      247.65,
+      217.17
+     ],
+     "rect": [
+      244.35,
+      212.09,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C105K4RACTU"
+    },
+    {
+     "ref": "C228",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      229.87,
+      151.13
+     ],
+     "rect": [
+      224.79,
+      147.83,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "C213",
+     "value": "33p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      96.52,
+      261.62
+     ],
+     "rect": [
+      91.44,
+      258.32,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C330F5GACTU"
+    },
+    {
+     "ref": "C212",
+     "value": "110p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      96.52,
+      248.92
+     ],
+     "rect": [
+      91.44,
+      245.62,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C111F5GACTU"
+    },
+    {
+     "ref": "C241",
+     "value": "120p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      119.38
+     ],
+     "rect": [
+      391.16,
+      116.08,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C121F5GACTU"
+    },
+    {
+     "ref": "R216",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      140.97,
+      231.14
+     ],
+     "rect": [
+      138.68,
+      226.06,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "R201",
+     "value": "100",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      26.67,
+      215.9
+     ],
+     "rect": [
+      21.59,
+      213.61,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW0603100RBEEA"
+    },
+    {
+     "ref": "R222",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      209.55,
+      160.02
+     ],
+     "rect": [
+      204.47,
+      157.73,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "TPH204",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      241.3,
+      117.35
+     ],
+     "rect": [
+      239.27,
+      115.32,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "R208",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      62.23
+     ],
+     "rect": [
+      83.82,
+      59.94,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C219",
+     "value": "75p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      149.86,
+      172.72
+     ],
+     "rect": [
+      146.56,
+      167.64,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C750F5GACTU"
+    },
+    {
+     "ref": "C211",
+     "value": "47n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      93.98,
+      132.08
+     ],
+     "rect": [
+      90.68,
+      127.0,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C473K5RACTU"
+    },
+    {
+     "ref": "C205",
+     "value": "180p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      55.88,
+      248.92
+     ],
+     "rect": [
+      50.8,
+      245.62,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C181F5GACTU"
+    },
+    {
+     "ref": "C202",
+     "value": "560p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      35.56,
+      248.92
+     ],
+     "rect": [
+      30.48,
+      245.62,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C561F5GACTU"
+    },
+    {
+     "ref": "R204",
+     "value": "0",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      218.44
+     ],
+     "rect": [
+      82.55,
+      216.15,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06030000Z0EA"
+    },
+    {
+     "ref": "C221",
+     "value": "2.2u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      160.02,
+      40.64
+     ],
+     "rect": [
+      156.72,
+      35.56,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K4RACTU"
+    },
+    {
+     "ref": "C207",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      60.96,
+      25.4
+     ],
+     "rect": [
+      55.88,
+      22.1,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "K202",
+     "value": "G6KU-2F-Y",
+     "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
+     "dot": [
+      176.53,
+      160.02
+     ],
+     "rect": [
+      167.64,
+      143.51,
+      17.78,
+      33.02
+     ],
+     "mfr": "G6KU-2F-Y DC5"
+    },
+    {
+     "ref": "C216",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      129.54,
+      40.64
+     ],
+     "rect": [
+      126.24,
+      35.56,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "C210",
+     "value": "220p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      76.2,
+      261.62
+     ],
+     "rect": [
+      71.12,
+      258.32,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C221F5GACTU"
+    },
+    {
+     "ref": "C236",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      346.71,
+      151.13
+     ],
+     "rect": [
+      343.41,
+      146.05,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R209",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      77.47
+     ],
+     "rect": [
+      83.82,
+      75.18,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "D201",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      194.95,
+      160.02
+     ],
+     "rect": [
+      189.23,
+      151.13,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "E201",
+     "value": "SparkGap",
+     "footprint": "MyLibrary:SparkGap_0.2mm",
+     "dot": [
+      41.91,
+      147.32
+     ],
+     "rect": [
+      40.0,
+      140.97,
+      3.81,
+      12.7
+     ]
+    },
+    {
+     "ref": "C203",
+     "value": "330p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      35.56,
+      261.62
+     ],
+     "rect": [
+      30.48,
+      258.32,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C331F5GACTU"
+    },
+    {
+     "ref": "C226",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      214.63,
+      246.38
+     ],
+     "rect": [
+      211.33,
+      241.3,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "U203",
+     "value": "DRV8833PWR",
+     "footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
+     "dot": [
+      144.78,
+      57.15
+     ],
+     "rect": [
+      130.81,
+      40.64,
+      27.94,
+      33.02
+     ],
+     "mfr": "DRV8833PWR"
+    },
+    {
+     "ref": "R214",
+     "value": "910k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+     "dot": [
+      138.43,
+      162.56
+     ],
+     "rect": [
+      136.14,
+      157.48,
+      4.57,
+      10.16
+     ],
+     "mfr": "TNPV1206910KBEEA"
+    },
+    {
+     "ref": "TPH205",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      256.03,
+      156.21
+     ],
+     "rect": [
+      251.46,
+      154.18,
+      6.6,
+      4.06
+     ]
+    },
+    {
+     "ref": "R221",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      208.28,
+      240.03
+     ],
+     "rect": [
+      203.2,
+      237.74,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C206",
+     "value": "51p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      55.88,
+      261.62
+     ],
+     "rect": [
+      50.8,
+      258.32,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C510F5GACTU"
+    },
+    {
+     "ref": "C223",
+     "value": "2.2u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      185.42,
+      115.57
+     ],
+     "rect": [
+      182.12,
+      110.49,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K4RACTU"
+    },
+    {
+     "ref": "U202",
+     "value": "OPA365AIDBVR",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      62.23,
+      218.44
+     ],
+     "rect": [
+      53.34,
+      209.55,
+      17.78,
+      17.78
+     ],
+     "mfr": "OPA365AIDBVR"
+    },
+    {
+     "ref": "C214",
+     "value": "47p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      110.49,
+      224.79
+     ],
+     "rect": [
+      107.19,
+      219.71,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C470F5GACTU"
+    },
+    {
+     "ref": "R210",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      93.98,
+      120.65
+     ],
+     "rect": [
+      91.69,
+      115.57,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "R213",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      129.54,
+      231.14
+     ],
+     "rect": [
+      127.25,
+      226.06,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "C238",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      132.08
+     ],
+     "rect": [
+      370.84,
+      128.78,
+      10.16,
+      6.6
+     ],
+     "dnp": true
+    },
+    {
+     "ref": "C239",
+     "value": "300p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      156.21
+     ],
+     "rect": [
+      370.84,
+      152.91,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C301F5GACTU"
+    },
+    {
+     "ref": "C225",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      201.93,
+      59.69
+     ],
+     "rect": [
+      198.63,
+      54.61,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "C231",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      234.95,
+      217.17
+     ],
+     "rect": [
+      231.65,
+      212.09,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "TPH207",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      346.71,
+      117.35
+     ],
+     "rect": [
+      344.68,
+      115.32,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "R226",
+     "value": "R",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      220.98,
+      217.17
+     ],
+     "rect": [
+      218.69,
+      212.09,
+      4.57,
+      10.16
+     ],
+     "dnp": true
+    },
+    {
+     "ref": "TPH202",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      215.9,
+      235.46
+     ],
+     "rect": [
+      213.87,
+      233.43,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "R232",
+     "value": "2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      269.24,
+      124.46
+     ],
+     "rect": [
+      264.16,
+      122.17,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW06032K00BEEA"
+    },
+    {
+     "ref": "C222",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      173.99,
+      215.9
+     ],
+     "rect": [
+      170.69,
+      210.82,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "K201",
+     "value": "G6KU-2F-Y",
+     "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
+     "dot": [
+      72.39,
+      142.24
+     ],
+     "rect": [
+      63.5,
+      125.73,
+      17.78,
+      33.02
+     ],
+     "mfr": "G6KU-2F-Y DC5"
+    },
+    {
+     "ref": "R203",
+     "value": "240",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      48.26,
+      215.9
+     ],
+     "rect": [
+      43.18,
+      213.61,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW0603240RBEEA"
+    },
+    {
+     "ref": "R225",
+     "value": "2.2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      213.36,
+      228.6
+     ],
+     "rect": [
+      208.28,
+      226.31,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06032K20FKEA"
+    },
+    {
+     "ref": "C218",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      149.86,
+      162.56
+     ],
+     "rect": [
+      146.56,
+      157.48,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C100JDGACTU"
+    },
+    {
+     "ref": "C209",
+     "value": "470p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      76.2,
+      248.92
+     ],
+     "rect": [
+      71.12,
+      245.62,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C471F5GACTU"
+    },
+    {
+     "ref": "C243",
+     "value": "820p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      156.21
+     ],
+     "rect": [
+      391.16,
+      152.91,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C821F5GACTU"
+    },
+    {
+     "ref": "R235",
+     "value": "6.2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      341.63,
+      127.0
+     ],
+     "rect": [
+      339.34,
+      121.92,
+      4.57,
+      10.16
+     ],
+     "mfr": "TNPW06036K20BEEA"
+    },
+    {
+     "ref": "R230",
+     "value": "100",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      248.92,
+      237.49
+     ],
+     "rect": [
+      243.84,
+      235.2,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603100RFKEA"
+    },
+    {
+     "ref": "R212",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      104.14,
+      218.44
+     ],
+     "rect": [
+      99.06,
+      216.15,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "TPH201",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      80.01,
+      213.87
+     ],
+     "rect": [
+      77.98,
+      211.84,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "TPH203",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      243.33,
+      59.69
+     ],
+     "rect": [
+      238.76,
+      57.66,
+      6.6,
+      4.06
+     ]
+    },
+    {
+     "ref": "C242",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      132.08
+     ],
+     "rect": [
+      391.16,
+      128.78,
+      10.16,
+      6.6
+     ],
+     "dnp": true
+    },
+    {
+     "ref": "U210",
+     "value": "TMUX1104",
+     "footprint": "Package_SO:TSSOP-10_3x3mm_P0.5mm",
+     "dot": [
+      332.74,
+      164.46
+     ],
+     "rect": [
+      320.04,
+      147.32,
+      25.4,
+      34.29
+     ],
+     "mfr": "TMUX1104DGSR"
+    },
+    {
+     "ref": "C234",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      335.28,
+      110.49
+     ],
+     "rect": [
+      330.2,
+      107.19,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R239",
+     "value": "330",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      151.13
+     ],
+     "rect": [
+      391.16,
+      148.84,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW0603330RBEEA"
+    },
+    {
+     "ref": "R227",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      223.52,
+      121.92
+     ],
+     "rect": [
+      218.44,
+      119.63,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R234",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      313.69,
+      166.37
+     ],
+     "rect": [
+      311.4,
+      161.29,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "C227",
+     "value": "47n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      229.87,
+      128.27
+     ],
+     "rect": [
+      226.57,
+      123.19,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C473K5RACTU"
+    },
+    {
+     "ref": "C201",
+     "value": "100p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      33.02,
+      222.25
+     ],
+     "rect": [
+      29.72,
+      217.17,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C101F5GACTU"
+    },
+    {
+     "ref": "R220",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      175.26,
+      48.26
+     ],
+     "rect": [
+      172.97,
+      43.18,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R228",
+     "value": "220",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      248.92,
+      156.21
+     ],
+     "rect": [
+      243.84,
+      153.92,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603220RFKEA"
+    },
+    {
+     "ref": "U201",
+     "value": "TCA9535PWR",
+     "footprint": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
+     "dot": [
+      52.07,
+      57.15
+     ],
+     "rect": [
+      33.02,
+      27.94,
+      38.1,
+      58.42
+     ],
+     "mfr": "TCA9535PWR"
+    },
+    {
+     "ref": "R205",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      39.37
+     ],
+     "rect": [
+      83.82,
+      37.08,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R237",
+     "value": "910",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      151.13
+     ],
+     "rect": [
+      370.84,
+      148.84,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW0603910RBEEA"
+    }
+   ],
+   "file": "analog_fe_chb.svg",
+   "file_dark": "analog_fe_chb.dark.svg"
+  },
+  {
+   "id": "mcu",
+   "title": "MCU",
+   "page_mm": [
+    420,
+    297
+   ],
+   "parent": "osc1000_rev_b",
+   "fit": [
+    4.97,
+    6.24,
+    285.51,
+    257.57
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "LEDs & CRYSTAL",
+     "rect": [
+      12.7,
+      27.94,
+      109.22,
+      59.69
+     ]
+    },
+    {
+     "title": "MCU",
+     "rect": [
+      123.19,
+      12.7,
+      161.29,
+      245.11
+     ]
+    },
+    {
+     "title": "SWD",
+     "rect": [
+      12.7,
+      88.9,
+      109.22,
+      68.58
+     ]
+    },
+    {
+     "title": "I/O",
+     "rect": [
+      12.7,
+      12.7,
+      109.22,
+      13.97
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "C1018",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      198.12,
+      41.91
+     ],
+     "rect": [
+      194.82,
+      36.83,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R1005",
+     "value": "47",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      133.35
+     ],
+     "rect": [
+      82.55,
+      131.06,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060347R0FKEA"
+    },
+    {
+     "ref": "C1019",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      209.55,
+      31.75
+     ],
+     "rect": [
+      206.25,
+      26.67,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C1025",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      148.59,
+      63.5
+     ],
+     "rect": [
+      145.29,
+      58.42,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "C1017",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      198.12,
+      31.75
+     ],
+     "rect": [
+      194.82,
+      26.67,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C1006",
+     "value": "4.7u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      152.4,
+      31.75
+     ],
+     "rect": [
+      149.1,
+      26.67,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C475K4RACTU"
+    },
+    {
+     "ref": "H1004",
+     "value": "MountingHole",
+     "footprint": "MountingHole:MountingHole_3.2mm_M3",
+     "dot": [
+      99.06,
+      184.15
+     ],
+     "rect": [
+      96.52,
+      181.61,
+      5.08,
+      5.08
+     ]
+    },
+    {
+     "ref": "C1015",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      186.69,
+      31.75
+     ],
+     "rect": [
+      183.39,
+      26.67,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "J1001",
+     "value": "Conn_02x05_Odd_Even",
+     "footprint": "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD",
+     "dot": [
+      40.64,
+      119.38
+     ],
+     "rect": [
+      33.02,
+      111.76,
+      15.24,
+      15.24
+     ]
+    },
+    {
+     "ref": "U1001",
+     "value": "STM32H743ZIT6",
+     "footprint": "Package_QFP:LQFP-144_20x20mm_P0.5mm",
+     "dot": [
+      212.09,
+      151.13
+     ],
+     "rect": [
+      177.8,
+      55.88,
+      68.58,
+      190.5
+     ],
+     "mfr": "STM32H743ZIT6"
+    },
+    {
+     "ref": "C1001",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      26.67,
+      119.38
+     ],
+     "rect": [
+      23.37,
+      114.3,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C1010",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      163.83,
+      41.91
+     ],
+     "rect": [
+      160.53,
+      36.83,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C1008",
+     "value": "1u",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      161.29,
+      63.5
+     ],
+     "rect": [
+      157.99,
+      58.42,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C105K4RACTU"
+    },
+    {
+     "ref": "R1006",
+     "value": "47",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      100.33
+     ],
+     "rect": [
+      82.55,
+      98.04,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060347R0FKEA"
+    },
+    {
+     "ref": "C1003",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      96.52,
+      58.42
+     ],
+     "rect": [
+      93.22,
+      53.34,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C100F5GACTU"
+    },
+    {
+     "ref": "C1023",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      232.41,
+      31.75
+     ],
+     "rect": [
+      229.11,
+      26.67,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R1007",
+     "value": "47",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      102.87,
+      113.03
+     ],
+     "rect": [
+      97.79,
+      110.74,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060347R0FKEA"
+    },
+    {
+     "ref": "C1024",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      232.41,
+      41.91
+     ],
+     "rect": [
+      229.11,
+      36.83,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R1004",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      38.1,
+      143.51
+     ],
+     "rect": [
+      35.81,
+      138.43,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C1007",
+     "value": "4.7u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      152.4,
+      41.91
+     ],
+     "rect": [
+      149.1,
+      36.83,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C475K4RACTU"
+    },
+    {
+     "ref": "C1002",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      76.2,
+      58.42
+     ],
+     "rect": [
+      72.9,
+      53.34,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C100F5GACTU"
+    },
+    {
+     "ref": "D1004",
+     "value": "ESDALC6V1W5",
+     "footprint": "MyLibrary:ST_SOT323-5L",
+     "dot": [
+      77.47,
+      118.11
+     ],
+     "rect": [
+      68.58,
+      109.22,
+      17.78,
+      17.78
+     ],
+     "mfr": "ESDALC6V1W5"
+    },
+    {
+     "ref": "D1002",
+     "value": "LED",
+     "footprint": "LED_SMD:LED_0805_2012Metric",
+     "dot": [
+      46.1,
+      59.18
+     ],
+     "rect": [
+      39.37,
+      56.13,
+      10.92,
+      6.1
+     ],
+     "mfr": "APT2012SGC"
+    },
+    {
+     "ref": "C1016",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      186.69,
+      41.91
+     ],
+     "rect": [
+      183.39,
+      36.83,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R1001",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      35.56,
+      45.72
+     ],
+     "rect": [
+      30.48,
+      43.43,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "R1003",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      35.56,
+      72.39
+     ],
+     "rect": [
+      30.48,
+      70.1,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "Y1001",
+     "value": "25 MHz",
+     "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+     "dot": [
+      86.36,
+      53.47
+     ],
+     "rect": [
+      81.28,
+      48.51,
+      10.16,
+      11.18
+     ],
+     "mfr": "NX3225GA-25.000M-STD-CRG-2"
+    },
+    {
+     "ref": "C1009",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      163.83,
+      31.75
+     ],
+     "rect": [
+      160.53,
+      26.67,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "H1003",
+     "value": "MountingHole",
+     "footprint": "MountingHole:MountingHole_3.2mm_M3",
+     "dot": [
+      99.06,
+      177.8
+     ],
+     "rect": [
+      96.52,
+      175.26,
+      5.08,
+      5.08
+     ]
+    },
+    {
+     "ref": "C1022",
+     "value": "1u",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      220.98,
+      41.91
+     ],
+     "rect": [
+      217.68,
+      36.83,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C105K4RACTU"
+    },
+    {
+     "ref": "H1001",
+     "value": "MountingHole",
+     "footprint": "MountingHole:MountingHole_3.2mm_M3",
+     "dot": [
+      99.06,
+      165.1
+     ],
+     "rect": [
+      96.52,
+      162.56,
+      5.08,
+      5.08
+     ]
+    },
+    {
+     "ref": "H1002",
+     "value": "MountingHole",
+     "footprint": "MountingHole:MountingHole_3.2mm_M3",
+     "dot": [
+      99.06,
+      171.45
+     ],
+     "rect": [
+      96.52,
+      168.91,
+      5.08,
+      5.08
+     ]
+    },
+    {
+     "ref": "C1011",
+     "value": "2.2u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      163.83,
+      232.41
+     ],
+     "rect": [
+      160.53,
+      227.33,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K4RACTU"
+    },
+    {
+     "ref": "D1003",
+     "value": "LED",
+     "footprint": "LED_SMD:LED_0805_2012Metric",
+     "dot": [
+      46.1,
+      71.88
+     ],
+     "rect": [
+      39.37,
+      68.83,
+      10.92,
+      6.1
+     ],
+     "mfr": "APT2012SURCK"
+    },
+    {
+     "ref": "C1020",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      209.55,
+      41.91
+     ],
+     "rect": [
+      206.25,
+      36.83,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C1005",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      251.46,
+      52.07
+     ],
+     "rect": [
+      248.16,
+      46.99,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C1021",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      220.98,
+      31.75
+     ],
+     "rect": [
+      217.68,
+      26.67,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R1002",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      35.56,
+      59.69
+     ],
+     "rect": [
+      30.48,
+      57.4,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "C1012",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      175.26,
+      31.75
+     ],
+     "rect": [
+      171.96,
+      26.67,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C1026",
+     "value": "1u",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      264.16,
+      52.07
+     ],
+     "rect": [
+      260.86,
+      46.99,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C105K4RACTU"
+    },
+    {
+     "ref": "D1001",
+     "value": "LED",
+     "footprint": "LED_SMD:LED_0805_2012Metric",
+     "dot": [
+      46.1,
+      45.21
+     ],
+     "rect": [
+      39.37,
+      42.16,
+      10.92,
+      6.1
+     ],
+     "mfr": "APT2012SGC"
+    },
+    {
+     "ref": "TPH1001",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      208.79,
+      246.38
+     ],
+     "rect": [
+      206.76,
+      244.35,
+      6.6,
+      4.06
+     ]
+    },
+    {
+     "ref": "C1013",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      175.26,
+      41.91
+     ],
+     "rect": [
+      171.96,
+      36.83,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "J1002",
+     "value": "Conn_01x02",
+     "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+     "dot": [
+      50.8,
+      137.16
+     ],
+     "rect": [
+      44.45,
+      133.35,
+      8.89,
+      7.62
+     ]
+    },
+    {
+     "ref": "R1009",
+     "value": "0",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      143.51,
+      58.42
+     ],
+     "rect": [
+      138.43,
+      56.13,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06030000Z0EA"
+    },
+    {
+     "ref": "C1004",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      107.95,
+      128.27
+     ],
+     "rect": [
+      104.65,
+      123.19,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R1008",
+     "value": "47",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      102.87,
+      123.19
+     ],
+     "rect": [
+      97.79,
+      120.9,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060347R0FKEA"
+    },
+    {
+     "ref": "R1010",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      162.56,
+      118.11
+     ],
+     "rect": [
+      157.48,
+      115.82,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "C1014",
+     "value": "2.2u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      176.53,
+      232.41
+     ],
+     "rect": [
+      173.23,
+      227.33,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K4RACTU"
+    }
+   ],
+   "file": "mcu.svg",
+   "file_dark": "mcu.dark.svg"
+  },
+  {
+   "id": "expansion",
+   "title": "Expansion",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "osc1000_rev_b",
+   "fit": [
+    4.97,
+    6.24,
+    208.16,
+    95.01
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "EXPANSION HEADER",
+     "rect": [
+      12.7,
+      12.7,
+      57.15,
+      82.55
+     ]
+    },
+    {
+     "title": "PULL-UPS",
+     "rect": [
+      129.54,
+      12.7,
+      74.93,
+      82.55
+     ]
+    },
+    {
+     "title": "SERIES RESISTORS",
+     "rect": [
+      71.12,
+      12.7,
+      57.15,
+      82.55
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "R301",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      100.33,
+      26.67
+     ],
+     "rect": [
+      95.25,
+      24.38,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "C301",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      30.48,
+      30.48
+     ],
+     "rect": [
+      25.4,
+      27.18,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R305",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      100.33,
+      67.31
+     ],
+     "rect": [
+      95.25,
+      65.02,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R302",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      100.33,
+      36.83
+     ],
+     "rect": [
+      95.25,
+      34.54,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R309",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      158.75,
+      40.64
+     ],
+     "rect": [
+      156.46,
+      35.56,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R314",
+     "value": "2.2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      196.85,
+      40.64
+     ],
+     "rect": [
+      194.56,
+      35.56,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW06032K20FKEA"
+    },
+    {
+     "ref": "J301",
+     "value": "Conn_02x13_Odd_Even",
+     "footprint": "Connector_IDC:IDC-Header_2x13_P2.54mm_Vertical",
+     "dot": [
+      46.99,
+      49.53
+     ],
+     "rect": [
+      39.37,
+      31.75,
+      15.24,
+      35.56
+     ],
+     "mfr": "61202621621"
+    },
+    {
+     "ref": "R307",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      100.33,
+      88.9
+     ],
+     "rect": [
+      95.25,
+      86.61,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R312",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      180.34,
+      66.04
+     ],
+     "rect": [
+      178.05,
+      60.96,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R306",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      100.33,
+      77.47
+     ],
+     "rect": [
+      95.25,
+      75.18,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R311",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      171.45,
+      40.64
+     ],
+     "rect": [
+      169.16,
+      35.56,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R303",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      100.33,
+      46.99
+     ],
+     "rect": [
+      95.25,
+      44.7,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R308",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      146.05,
+      40.64
+     ],
+     "rect": [
+      143.76,
+      35.56,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R313",
+     "value": "2.2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      184.15,
+      40.64
+     ],
+     "rect": [
+      181.86,
+      35.56,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW06032K20FKEA"
+    },
+    {
+     "ref": "R304",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      100.33,
+      57.15
+     ],
+     "rect": [
+      95.25,
+      54.86,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R310",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      162.56,
+      66.04
+     ],
+     "rect": [
+      160.27,
+      60.96,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    }
+   ],
+   "file": "expansion.svg",
+   "file_dark": "expansion.dark.svg"
+  },
+  {
+   "id": "digital_fe",
+   "title": "Digital FE",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "osc1000_rev_b",
+   "fit": [
+    4.97,
+    6.24,
+    235.98,
+    191.53
+   ],
+   "children": [
+    {
+     "id": "ch3",
+     "name": "CH3",
+     "rect": [
+      21.59,
+      147.32,
+      20.32,
+      10.16
+     ]
+    },
+    {
+     "id": "ch7",
+     "name": "CH7",
+     "rect": [
+      59.69,
+      147.32,
+      20.32,
+      10.16
+     ]
+    },
+    {
+     "id": "ch4",
+     "name": "CH4",
+     "rect": [
+      59.69,
+      93.98,
+      20.32,
+      10.16
+     ]
+    },
+    {
+     "id": "ch1",
+     "name": "CH1",
+     "rect": [
+      21.59,
+      111.76,
+      20.32,
+      10.16
+     ]
+    },
+    {
+     "id": "ch0",
+     "name": "CH0",
+     "rect": [
+      21.59,
+      93.98,
+      20.32,
+      10.16
+     ]
+    },
+    {
+     "id": "ch6",
+     "name": "CH6",
+     "rect": [
+      59.69,
+      129.54,
+      20.32,
+      10.16
+     ]
+    },
+    {
+     "id": "ch2",
+     "name": "CH2",
+     "rect": [
+      21.59,
+      129.54,
+      20.32,
+      10.16
+     ]
+    },
+    {
+     "id": "ch5",
+     "name": "CH5",
+     "rect": [
+      59.69,
+      111.76,
+      20.32,
+      10.16
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "title": "PIXCLK MULTIPLEXER",
+     "rect": [
+      91.44,
+      82.55,
+      68.58,
+      81.28
+     ]
+    },
+    {
+     "title": "INPUT & TEST HEADERS",
+     "rect": [
+      12.7,
+      12.7,
+      49.53,
+      68.58
+     ]
+    },
+    {
+     "title": "THH THRESHOLD DAC",
+     "rect": [
+      149.86,
+      12.7,
+      85.09,
+      68.58
+     ]
+    },
+    {
+     "title": "TARGET VOLTAGE SENSE",
+     "rect": [
+      161.29,
+      82.55,
+      73.66,
+      81.28
+     ]
+    },
+    {
+     "title": "THL THRESHOLD DAC",
+     "rect": [
+      63.5,
+      12.7,
+      85.09,
+      68.58
+     ]
+    },
+    {
+     "title": "DIGITAL CHANNELS",
+     "rect": [
+      12.7,
+      82.55,
+      77.47,
+      109.22
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "R1313",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      182.88,
+      121.92
+     ],
+     "rect": [
+      180.59,
+      116.84,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "U1302",
+     "value": "74LVC1G157",
+     "footprint": "Package_TO_SOT_SMD:SC-74-6_1.55x2.9mm_P0.95mm",
+     "dot": [
+      130.81,
+      111.76
+     ],
+     "rect": [
+      124.46,
+      105.41,
+      12.7,
+      13.97
+     ],
+     "mfr": "74LVC1G157GV,125"
+    },
+    {
+     "ref": "C1301",
+     "value": "2.2u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      26.67,
+      176.53
+     ],
+     "rect": [
+      23.37,
+      171.45,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K4RACTU"
+    },
+    {
+     "ref": "C1304",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      123.19,
+      38.1
+     ],
+     "rect": [
+      119.89,
+      33.02,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "E1301",
+     "value": "SparkGap",
+     "footprint": "MyLibrary:SparkGap_0.2mm",
+     "dot": [
+      176.53,
+      113.03
+     ],
+     "rect": [
+      174.62,
+      106.68,
+      3.81,
+      12.7
+     ]
+    },
+    {
+     "ref": "R1307",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      119.38,
+      97.79
+     ],
+     "rect": [
+      114.3,
+      95.5,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R1306",
+     "value": "100",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      109.22,
+      116.84
+     ],
+     "rect": [
+      104.14,
+      114.55,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603100RFKEA"
+    },
+    {
+     "ref": "R1309",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      132.08,
+      123.19
+     ],
+     "rect": [
+      129.79,
+      118.11,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "R1301",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      43.18,
+      59.69
+     ],
+     "rect": [
+      38.1,
+      57.4,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "U1301",
+     "value": "MCP4728-E/UN",
+     "footprint": "Package_SO:MSOP-10_3x3mm_P0.5mm",
+     "dot": [
+      105.41,
+      55.88
+     ],
+     "rect": [
+      88.9,
+      45.72,
+      33.02,
+      20.32
+     ],
+     "mfr": "MCP4728-E/UN"
+    },
+    {
+     "ref": "R1310",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      144.78,
+      111.76
+     ],
+     "rect": [
+      139.7,
+      109.47,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R1312",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric",
+     "dot": [
+      182.88,
+      111.76
+     ],
+     "rect": [
+      180.59,
+      106.68,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW1206100KFKEA"
+    },
+    {
+     "ref": "R1314",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      212.09,
+      116.84
+     ],
+     "rect": [
+      207.01,
+      114.55,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C1305",
+     "value": "10u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      135.89,
+      38.1
+     ],
+     "rect": [
+      132.59,
+      33.02,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "J1301",
+     "value": "Conn_02x10_Odd_Even",
+     "footprint": "Connector_IDC:IDC-Header_2x10_P2.54mm_Vertical",
+     "dot": [
+      27.94,
+      35.56
+     ],
+     "rect": [
+      20.32,
+      21.59,
+      15.24,
+      27.94
+     ],
+     "mfr": "61202021621"
+    },
+    {
+     "ref": "R1304",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      78.74,
+      50.8
+     ],
+     "rect": [
+      76.45,
+      45.72,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "C1306",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      209.55,
+      38.1
+     ],
+     "rect": [
+      206.25,
+      33.02,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C1308",
+     "value": "10u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      222.25,
+      38.1
+     ],
+     "rect": [
+      218.95,
+      33.02,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "C1303",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      119.38,
+      140.97
+     ],
+     "rect": [
+      116.08,
+      135.89,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C1307",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      218.44,
+      123.19
+     ],
+     "rect": [
+      215.14,
+      118.11,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "R1305",
+     "value": "100",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      109.22,
+      114.3
+     ],
+     "rect": [
+      104.14,
+      112.01,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603100RFKEA"
+    },
+    {
+     "ref": "J1302",
+     "value": "Conn_02x03_Odd_Even",
+     "footprint": "Connector_IDC:IDC-Header_2x03_P2.54mm_Vertical",
+     "dot": [
+      27.94,
+      66.04
+     ],
+     "rect": [
+      20.32,
+      60.96,
+      15.24,
+      10.16
+     ],
+     "mfr": "61200621621"
+    },
+    {
+     "ref": "R1303",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      43.18,
+      71.12
+     ],
+     "rect": [
+      38.1,
+      68.83,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "R1302",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      43.18,
+      62.23
+     ],
+     "rect": [
+      38.1,
+      59.94,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "R1311",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      165.1,
+      50.8
+     ],
+     "rect": [
+      162.81,
+      45.72,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "U1303",
+     "value": "MCP4728-E/UN",
+     "footprint": "Package_SO:MSOP-10_3x3mm_P0.5mm",
+     "dot": [
+      191.77,
+      55.88
+     ],
+     "rect": [
+      175.26,
+      45.72,
+      33.02,
+      20.32
+     ],
+     "mfr": "MCP4728-E/UN"
+    },
+    {
+     "ref": "C1302",
+     "value": "2.2u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      39.37,
+      176.53
+     ],
+     "rect": [
+      36.07,
+      171.45,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K4RACTU"
+    },
+    {
+     "ref": "U1302",
+     "value": "74LVC1G157",
+     "footprint": "Package_TO_SOT_SMD:SC-74-6_1.55x2.9mm_P0.95mm",
+     "dot": [
+      111.76,
+      140.97
+     ],
+     "rect": [
+      108.46,
+      132.08,
+      6.6,
+      17.78
+     ],
+     "mfr": "74LVC1G157GV,125"
+    },
+    {
+     "ref": "D1301",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      198.75,
+      116.84
+     ],
+     "rect": [
+      193.04,
+      107.95,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "R1308",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      129.54,
+      97.79
+     ],
+     "rect": [
+      124.46,
+      95.5,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    }
+   ],
+   "file": "digital_fe.svg",
+   "file_dark": "digital_fe.dark.svg"
+  },
+  {
+   "id": "ch3",
+   "title": "CH3",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "digital_fe",
+   "fit": [
+    4.97,
+    6.24,
+    143.27,
+    105.17
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "INPUT & COMPARATOR",
+     "rect": [
+      12.7,
+      12.7,
+      129.54,
+      46.99
+     ]
+    },
+    {
+     "title": "THRESHOLD & HYSTERESIS",
+     "rect": [
+      12.7,
+      60.96,
+      67.31,
+      44.45
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "C607",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      113.03,
+      26.67
+     ],
+     "rect": [
+      107.95,
+      23.37,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "E601",
+     "value": "SparkGap",
+     "footprint": "MyLibrary:SparkGap_0.2mm",
+     "dot": [
+      27.94,
+      36.83
+     ],
+     "rect": [
+      26.04,
+      30.48,
+      3.81,
+      12.7
+     ]
+    },
+    {
+     "ref": "C604",
+     "value": "750p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      50.8,
+      91.44
+     ],
+     "rect": [
+      47.5,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C751F5GACTU"
+    },
+    {
+     "ref": "C603",
+     "value": "7.5p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      49.53,
+      45.72
+     ],
+     "rect": [
+      46.23,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C759C5GACTU"
+    },
+    {
+     "ref": "C602",
+     "value": "18p",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      49.53,
+      35.56
+     ],
+     "rect": [
+      46.23,
+      30.48,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C180JDGACTU"
+    },
+    {
+     "ref": "C606",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      73.66
+     ],
+     "rect": [
+      58.42,
+      70.36,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C100F5GACTU"
+    },
+    {
+     "ref": "R603",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      38.1,
+      45.72
+     ],
+     "rect": [
+      35.81,
+      40.64,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603510KFKEA"
+    },
+    {
+     "ref": "U601",
+     "value": "TLV3501AIDBV",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "dot": [
+      106.68,
+      38.1
+     ],
+     "rect": [
+      97.79,
+      29.21,
+      17.78,
+      17.78
+     ],
+     "mfr": "TLV3501AIDBVR"
+    },
+    {
+     "ref": "D601",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      74.3,
+      40.64
+     ],
+     "rect": [
+      68.58,
+      31.75,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "R604",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      44.45,
+      85.09
+     ],
+     "rect": [
+      39.37,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C601",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      34.29,
+      91.44
+     ],
+     "rect": [
+      30.99,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103F3GACTU"
+    },
+    {
+     "ref": "R602",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric",
+     "dot": [
+      38.1,
+      35.56
+     ],
+     "rect": [
+      35.81,
+      30.48,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW1206510KFKEA"
+    },
+    {
+     "ref": "R601",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      27.94,
+      85.09
+     ],
+     "rect": [
+      22.86,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "R605",
+     "value": "750k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      85.09
+     ],
+     "rect": [
+      58.42,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603750KFKEA"
+    },
+    {
+     "ref": "R607",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      128.27,
+      38.1
+     ],
+     "rect": [
+      123.19,
+      35.81,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R606",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      40.64
+     ],
+     "rect": [
+      82.55,
+      38.35,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "C605",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      62.23,
+      45.72
+     ],
+     "rect": [
+      58.93,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "dnp": true
+    }
+   ],
+   "file": "ch3.svg",
+   "file_dark": "ch3.dark.svg"
+  },
+  {
+   "id": "ch7",
+   "title": "CH7",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "digital_fe",
+   "fit": [
+    4.97,
+    6.24,
+    143.27,
+    105.17
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "INPUT & COMPARATOR",
+     "rect": [
+      12.7,
+      12.7,
+      129.54,
+      46.99
+     ]
+    },
+    {
+     "title": "THRESHOLD & HYSTERESIS",
+     "rect": [
+      12.7,
+      60.96,
+      67.31,
+      44.45
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "C1807",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      113.03,
+      26.67
+     ],
+     "rect": [
+      107.95,
+      23.37,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "E1801",
+     "value": "SparkGap",
+     "footprint": "MyLibrary:SparkGap_0.2mm",
+     "dot": [
+      27.94,
+      36.83
+     ],
+     "rect": [
+      26.04,
+      30.48,
+      3.81,
+      12.7
+     ]
+    },
+    {
+     "ref": "C1804",
+     "value": "750p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      50.8,
+      91.44
+     ],
+     "rect": [
+      47.5,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C751F5GACTU"
+    },
+    {
+     "ref": "C1803",
+     "value": "7.5p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      49.53,
+      45.72
+     ],
+     "rect": [
+      46.23,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C759C5GACTU"
+    },
+    {
+     "ref": "C1802",
+     "value": "18p",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      49.53,
+      35.56
+     ],
+     "rect": [
+      46.23,
+      30.48,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C180JDGACTU"
+    },
+    {
+     "ref": "C1806",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      73.66
+     ],
+     "rect": [
+      58.42,
+      70.36,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C100F5GACTU"
+    },
+    {
+     "ref": "R1803",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      38.1,
+      45.72
+     ],
+     "rect": [
+      35.81,
+      40.64,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603510KFKEA"
+    },
+    {
+     "ref": "U1801",
+     "value": "TLV3501AIDBV",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "dot": [
+      106.68,
+      38.1
+     ],
+     "rect": [
+      97.79,
+      29.21,
+      17.78,
+      17.78
+     ],
+     "mfr": "TLV3501AIDBVR"
+    },
+    {
+     "ref": "D1801",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      74.3,
+      40.64
+     ],
+     "rect": [
+      68.58,
+      31.75,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "R1804",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      44.45,
+      85.09
+     ],
+     "rect": [
+      39.37,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C1801",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      34.29,
+      91.44
+     ],
+     "rect": [
+      30.99,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103F3GACTU"
+    },
+    {
+     "ref": "R1802",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric",
+     "dot": [
+      38.1,
+      35.56
+     ],
+     "rect": [
+      35.81,
+      30.48,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW1206510KFKEA"
+    },
+    {
+     "ref": "R1801",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      27.94,
+      85.09
+     ],
+     "rect": [
+      22.86,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "R1805",
+     "value": "750k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      85.09
+     ],
+     "rect": [
+      58.42,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603750KFKEA"
+    },
+    {
+     "ref": "R1807",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      128.27,
+      38.1
+     ],
+     "rect": [
+      123.19,
+      35.81,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R1806",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      40.64
+     ],
+     "rect": [
+      82.55,
+      38.35,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "C1805",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      62.23,
+      45.72
+     ],
+     "rect": [
+      58.93,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "dnp": true
+    }
+   ],
+   "file": "ch7.svg",
+   "file_dark": "ch7.dark.svg"
+  },
+  {
+   "id": "ch4",
+   "title": "CH4",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "digital_fe",
+   "fit": [
+    4.97,
+    6.24,
+    143.27,
+    105.17
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "INPUT & COMPARATOR",
+     "rect": [
+      12.7,
+      12.7,
+      129.54,
+      46.99
+     ]
+    },
+    {
+     "title": "THRESHOLD & HYSTERESIS",
+     "rect": [
+      12.7,
+      60.96,
+      67.31,
+      44.45
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "C1507",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      113.03,
+      26.67
+     ],
+     "rect": [
+      107.95,
+      23.37,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "E1501",
+     "value": "SparkGap",
+     "footprint": "MyLibrary:SparkGap_0.2mm",
+     "dot": [
+      27.94,
+      36.83
+     ],
+     "rect": [
+      26.04,
+      30.48,
+      3.81,
+      12.7
+     ]
+    },
+    {
+     "ref": "C1504",
+     "value": "750p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      50.8,
+      91.44
+     ],
+     "rect": [
+      47.5,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C751F5GACTU"
+    },
+    {
+     "ref": "C1503",
+     "value": "7.5p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      49.53,
+      45.72
+     ],
+     "rect": [
+      46.23,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C759C5GACTU"
+    },
+    {
+     "ref": "C1502",
+     "value": "18p",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      49.53,
+      35.56
+     ],
+     "rect": [
+      46.23,
+      30.48,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C180JDGACTU"
+    },
+    {
+     "ref": "C1506",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      73.66
+     ],
+     "rect": [
+      58.42,
+      70.36,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C100F5GACTU"
+    },
+    {
+     "ref": "R1503",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      38.1,
+      45.72
+     ],
+     "rect": [
+      35.81,
+      40.64,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603510KFKEA"
+    },
+    {
+     "ref": "U1501",
+     "value": "TLV3501AIDBV",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "dot": [
+      106.68,
+      38.1
+     ],
+     "rect": [
+      97.79,
+      29.21,
+      17.78,
+      17.78
+     ],
+     "mfr": "TLV3501AIDBVR"
+    },
+    {
+     "ref": "D1501",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      74.3,
+      40.64
+     ],
+     "rect": [
+      68.58,
+      31.75,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "R1504",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      44.45,
+      85.09
+     ],
+     "rect": [
+      39.37,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C1501",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      34.29,
+      91.44
+     ],
+     "rect": [
+      30.99,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103F3GACTU"
+    },
+    {
+     "ref": "R1502",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric",
+     "dot": [
+      38.1,
+      35.56
+     ],
+     "rect": [
+      35.81,
+      30.48,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW1206510KFKEA"
+    },
+    {
+     "ref": "R1501",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      27.94,
+      85.09
+     ],
+     "rect": [
+      22.86,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "R1505",
+     "value": "750k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      85.09
+     ],
+     "rect": [
+      58.42,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603750KFKEA"
+    },
+    {
+     "ref": "R1507",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      128.27,
+      38.1
+     ],
+     "rect": [
+      123.19,
+      35.81,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R1506",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      40.64
+     ],
+     "rect": [
+      82.55,
+      38.35,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "C1505",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      62.23,
+      45.72
+     ],
+     "rect": [
+      58.93,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "dnp": true
+    }
+   ],
+   "file": "ch4.svg",
+   "file_dark": "ch4.dark.svg"
+  },
+  {
+   "id": "ch1",
+   "title": "CH1",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "digital_fe",
+   "fit": [
+    4.97,
+    6.24,
+    143.27,
+    105.17
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "INPUT & COMPARATOR",
+     "rect": [
+      12.7,
+      12.7,
+      129.54,
+      46.99
+     ]
+    },
+    {
+     "title": "THRESHOLD & HYSTERESIS",
+     "rect": [
+      12.7,
+      60.96,
+      67.31,
+      44.45
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "C407",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      113.03,
+      26.67
+     ],
+     "rect": [
+      107.95,
+      23.37,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "E401",
+     "value": "SparkGap",
+     "footprint": "MyLibrary:SparkGap_0.2mm",
+     "dot": [
+      27.94,
+      36.83
+     ],
+     "rect": [
+      26.04,
+      30.48,
+      3.81,
+      12.7
+     ]
+    },
+    {
+     "ref": "C404",
+     "value": "750p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      50.8,
+      91.44
+     ],
+     "rect": [
+      47.5,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C751F5GACTU"
+    },
+    {
+     "ref": "C403",
+     "value": "7.5p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      49.53,
+      45.72
+     ],
+     "rect": [
+      46.23,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C759C5GACTU"
+    },
+    {
+     "ref": "C402",
+     "value": "18p",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      49.53,
+      35.56
+     ],
+     "rect": [
+      46.23,
+      30.48,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C180JDGACTU"
+    },
+    {
+     "ref": "C406",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      73.66
+     ],
+     "rect": [
+      58.42,
+      70.36,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C100F5GACTU"
+    },
+    {
+     "ref": "R403",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      38.1,
+      45.72
+     ],
+     "rect": [
+      35.81,
+      40.64,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603510KFKEA"
+    },
+    {
+     "ref": "U401",
+     "value": "TLV3501AIDBV",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "dot": [
+      106.68,
+      38.1
+     ],
+     "rect": [
+      97.79,
+      29.21,
+      17.78,
+      17.78
+     ],
+     "mfr": "TLV3501AIDBVR"
+    },
+    {
+     "ref": "D401",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      74.3,
+      40.64
+     ],
+     "rect": [
+      68.58,
+      31.75,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "R404",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      44.45,
+      85.09
+     ],
+     "rect": [
+      39.37,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C401",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      34.29,
+      91.44
+     ],
+     "rect": [
+      30.99,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103F3GACTU"
+    },
+    {
+     "ref": "R402",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric",
+     "dot": [
+      38.1,
+      35.56
+     ],
+     "rect": [
+      35.81,
+      30.48,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW1206510KFKEA"
+    },
+    {
+     "ref": "R401",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      27.94,
+      85.09
+     ],
+     "rect": [
+      22.86,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "R405",
+     "value": "750k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      85.09
+     ],
+     "rect": [
+      58.42,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603750KFKEA"
+    },
+    {
+     "ref": "R407",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      128.27,
+      38.1
+     ],
+     "rect": [
+      123.19,
+      35.81,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R406",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      40.64
+     ],
+     "rect": [
+      82.55,
+      38.35,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "C405",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      62.23,
+      45.72
+     ],
+     "rect": [
+      58.93,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "dnp": true
+    }
+   ],
+   "file": "ch1.svg",
+   "file_dark": "ch1.dark.svg"
+  },
+  {
+   "id": "ch0",
+   "title": "CH0",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "digital_fe",
+   "fit": [
+    4.97,
+    6.24,
+    143.27,
+    105.17
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "INPUT & COMPARATOR",
+     "rect": [
+      12.7,
+      12.7,
+      129.54,
+      46.99
+     ]
+    },
+    {
+     "title": "THRESHOLD & HYSTERESIS",
+     "rect": [
+      12.7,
+      60.96,
+      67.31,
+      44.45
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "C1207",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      113.03,
+      26.67
+     ],
+     "rect": [
+      107.95,
+      23.37,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "E1201",
+     "value": "SparkGap",
+     "footprint": "MyLibrary:SparkGap_0.2mm",
+     "dot": [
+      27.94,
+      36.83
+     ],
+     "rect": [
+      26.04,
+      30.48,
+      3.81,
+      12.7
+     ]
+    },
+    {
+     "ref": "C1204",
+     "value": "750p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      50.8,
+      91.44
+     ],
+     "rect": [
+      47.5,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C751F5GACTU"
+    },
+    {
+     "ref": "C1203",
+     "value": "7.5p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      49.53,
+      45.72
+     ],
+     "rect": [
+      46.23,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C759C5GACTU"
+    },
+    {
+     "ref": "C1202",
+     "value": "18p",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      49.53,
+      35.56
+     ],
+     "rect": [
+      46.23,
+      30.48,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C180JDGACTU"
+    },
+    {
+     "ref": "C1206",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      73.66
+     ],
+     "rect": [
+      58.42,
+      70.36,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C100F5GACTU"
+    },
+    {
+     "ref": "R1203",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      38.1,
+      45.72
+     ],
+     "rect": [
+      35.81,
+      40.64,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603510KFKEA"
+    },
+    {
+     "ref": "U1201",
+     "value": "TLV3501AIDBV",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "dot": [
+      106.68,
+      38.1
+     ],
+     "rect": [
+      97.79,
+      29.21,
+      17.78,
+      17.78
+     ],
+     "mfr": "TLV3501AIDBVR"
+    },
+    {
+     "ref": "D1201",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      74.3,
+      40.64
+     ],
+     "rect": [
+      68.58,
+      31.75,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "R1204",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      44.45,
+      85.09
+     ],
+     "rect": [
+      39.37,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C1201",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      34.29,
+      91.44
+     ],
+     "rect": [
+      30.99,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103F3GACTU"
+    },
+    {
+     "ref": "R1202",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric",
+     "dot": [
+      38.1,
+      35.56
+     ],
+     "rect": [
+      35.81,
+      30.48,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW1206510KFKEA"
+    },
+    {
+     "ref": "R1201",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      27.94,
+      85.09
+     ],
+     "rect": [
+      22.86,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "R1205",
+     "value": "750k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      85.09
+     ],
+     "rect": [
+      58.42,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603750KFKEA"
+    },
+    {
+     "ref": "R1207",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      128.27,
+      38.1
+     ],
+     "rect": [
+      123.19,
+      35.81,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R1206",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      40.64
+     ],
+     "rect": [
+      82.55,
+      38.35,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "C1205",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      62.23,
+      45.72
+     ],
+     "rect": [
+      58.93,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "dnp": true
+    }
+   ],
+   "file": "ch0.svg",
+   "file_dark": "ch0.dark.svg"
+  },
+  {
+   "id": "ch6",
+   "title": "CH6",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "digital_fe",
+   "fit": [
+    4.97,
+    6.24,
+    143.27,
+    105.17
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "INPUT & COMPARATOR",
+     "rect": [
+      12.7,
+      12.7,
+      129.54,
+      46.99
+     ]
+    },
+    {
+     "title": "THRESHOLD & HYSTERESIS",
+     "rect": [
+      12.7,
+      60.96,
+      67.31,
+      44.45
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "C1707",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      113.03,
+      26.67
+     ],
+     "rect": [
+      107.95,
+      23.37,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "E1701",
+     "value": "SparkGap",
+     "footprint": "MyLibrary:SparkGap_0.2mm",
+     "dot": [
+      27.94,
+      36.83
+     ],
+     "rect": [
+      26.04,
+      30.48,
+      3.81,
+      12.7
+     ]
+    },
+    {
+     "ref": "C1704",
+     "value": "750p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      50.8,
+      91.44
+     ],
+     "rect": [
+      47.5,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C751F5GACTU"
+    },
+    {
+     "ref": "C1703",
+     "value": "7.5p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      49.53,
+      45.72
+     ],
+     "rect": [
+      46.23,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C759C5GACTU"
+    },
+    {
+     "ref": "C1702",
+     "value": "18p",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      49.53,
+      35.56
+     ],
+     "rect": [
+      46.23,
+      30.48,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C180JDGACTU"
+    },
+    {
+     "ref": "C1706",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      73.66
+     ],
+     "rect": [
+      58.42,
+      70.36,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C100F5GACTU"
+    },
+    {
+     "ref": "R1703",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      38.1,
+      45.72
+     ],
+     "rect": [
+      35.81,
+      40.64,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603510KFKEA"
+    },
+    {
+     "ref": "U1701",
+     "value": "TLV3501AIDBV",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "dot": [
+      106.68,
+      38.1
+     ],
+     "rect": [
+      97.79,
+      29.21,
+      17.78,
+      17.78
+     ],
+     "mfr": "TLV3501AIDBVR"
+    },
+    {
+     "ref": "D1701",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      74.3,
+      40.64
+     ],
+     "rect": [
+      68.58,
+      31.75,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "R1704",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      44.45,
+      85.09
+     ],
+     "rect": [
+      39.37,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C1701",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      34.29,
+      91.44
+     ],
+     "rect": [
+      30.99,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103F3GACTU"
+    },
+    {
+     "ref": "R1702",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric",
+     "dot": [
+      38.1,
+      35.56
+     ],
+     "rect": [
+      35.81,
+      30.48,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW1206510KFKEA"
+    },
+    {
+     "ref": "R1701",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      27.94,
+      85.09
+     ],
+     "rect": [
+      22.86,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "R1705",
+     "value": "750k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      85.09
+     ],
+     "rect": [
+      58.42,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603750KFKEA"
+    },
+    {
+     "ref": "R1707",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      128.27,
+      38.1
+     ],
+     "rect": [
+      123.19,
+      35.81,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R1706",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      40.64
+     ],
+     "rect": [
+      82.55,
+      38.35,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "C1705",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      62.23,
+      45.72
+     ],
+     "rect": [
+      58.93,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "dnp": true
+    }
+   ],
+   "file": "ch6.svg",
+   "file_dark": "ch6.dark.svg"
+  },
+  {
+   "id": "ch2",
+   "title": "CH2",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "digital_fe",
+   "fit": [
+    4.97,
+    6.24,
+    143.27,
+    105.17
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "INPUT & COMPARATOR",
+     "rect": [
+      12.7,
+      12.7,
+      129.54,
+      46.99
+     ]
+    },
+    {
+     "title": "THRESHOLD & HYSTERESIS",
+     "rect": [
+      12.7,
+      60.96,
+      67.31,
+      44.45
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "C507",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      113.03,
+      26.67
+     ],
+     "rect": [
+      107.95,
+      23.37,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "E501",
+     "value": "SparkGap",
+     "footprint": "MyLibrary:SparkGap_0.2mm",
+     "dot": [
+      27.94,
+      36.83
+     ],
+     "rect": [
+      26.04,
+      30.48,
+      3.81,
+      12.7
+     ]
+    },
+    {
+     "ref": "C504",
+     "value": "750p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      50.8,
+      91.44
+     ],
+     "rect": [
+      47.5,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C751F5GACTU"
+    },
+    {
+     "ref": "C503",
+     "value": "7.5p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      49.53,
+      45.72
+     ],
+     "rect": [
+      46.23,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C759C5GACTU"
+    },
+    {
+     "ref": "C502",
+     "value": "18p",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      49.53,
+      35.56
+     ],
+     "rect": [
+      46.23,
+      30.48,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C180JDGACTU"
+    },
+    {
+     "ref": "C506",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      73.66
+     ],
+     "rect": [
+      58.42,
+      70.36,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C100F5GACTU"
+    },
+    {
+     "ref": "R503",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      38.1,
+      45.72
+     ],
+     "rect": [
+      35.81,
+      40.64,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603510KFKEA"
+    },
+    {
+     "ref": "U501",
+     "value": "TLV3501AIDBV",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "dot": [
+      106.68,
+      38.1
+     ],
+     "rect": [
+      97.79,
+      29.21,
+      17.78,
+      17.78
+     ],
+     "mfr": "TLV3501AIDBVR"
+    },
+    {
+     "ref": "D501",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      74.3,
+      40.64
+     ],
+     "rect": [
+      68.58,
+      31.75,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "R504",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      44.45,
+      85.09
+     ],
+     "rect": [
+      39.37,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C501",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      34.29,
+      91.44
+     ],
+     "rect": [
+      30.99,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103F3GACTU"
+    },
+    {
+     "ref": "R502",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric",
+     "dot": [
+      38.1,
+      35.56
+     ],
+     "rect": [
+      35.81,
+      30.48,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW1206510KFKEA"
+    },
+    {
+     "ref": "R501",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      27.94,
+      85.09
+     ],
+     "rect": [
+      22.86,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "R505",
+     "value": "750k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      85.09
+     ],
+     "rect": [
+      58.42,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603750KFKEA"
+    },
+    {
+     "ref": "R507",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      128.27,
+      38.1
+     ],
+     "rect": [
+      123.19,
+      35.81,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R506",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      40.64
+     ],
+     "rect": [
+      82.55,
+      38.35,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "C505",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      62.23,
+      45.72
+     ],
+     "rect": [
+      58.93,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "dnp": true
+    }
+   ],
+   "file": "ch2.svg",
+   "file_dark": "ch2.dark.svg"
+  },
+  {
+   "id": "ch5",
+   "title": "CH5",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "digital_fe",
+   "fit": [
+    4.97,
+    6.24,
+    143.27,
+    105.17
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "INPUT & COMPARATOR",
+     "rect": [
+      12.7,
+      12.7,
+      129.54,
+      46.99
+     ]
+    },
+    {
+     "title": "THRESHOLD & HYSTERESIS",
+     "rect": [
+      12.7,
+      60.96,
+      67.31,
+      44.45
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "C1607",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      113.03,
+      26.67
+     ],
+     "rect": [
+      107.95,
+      23.37,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "E1601",
+     "value": "SparkGap",
+     "footprint": "MyLibrary:SparkGap_0.2mm",
+     "dot": [
+      27.94,
+      36.83
+     ],
+     "rect": [
+      26.04,
+      30.48,
+      3.81,
+      12.7
+     ]
+    },
+    {
+     "ref": "C1604",
+     "value": "750p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      50.8,
+      91.44
+     ],
+     "rect": [
+      47.5,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C751F5GACTU"
+    },
+    {
+     "ref": "C1603",
+     "value": "7.5p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      49.53,
+      45.72
+     ],
+     "rect": [
+      46.23,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C759C5GACTU"
+    },
+    {
+     "ref": "C1602",
+     "value": "18p",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      49.53,
+      35.56
+     ],
+     "rect": [
+      46.23,
+      30.48,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C180JDGACTU"
+    },
+    {
+     "ref": "C1606",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      73.66
+     ],
+     "rect": [
+      58.42,
+      70.36,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C100F5GACTU"
+    },
+    {
+     "ref": "R1603",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      38.1,
+      45.72
+     ],
+     "rect": [
+      35.81,
+      40.64,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603510KFKEA"
+    },
+    {
+     "ref": "U1601",
+     "value": "TLV3501AIDBV",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "dot": [
+      106.68,
+      38.1
+     ],
+     "rect": [
+      97.79,
+      29.21,
+      17.78,
+      17.78
+     ],
+     "mfr": "TLV3501AIDBVR"
+    },
+    {
+     "ref": "D1601",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      74.3,
+      40.64
+     ],
+     "rect": [
+      68.58,
+      31.75,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "R1604",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      44.45,
+      85.09
+     ],
+     "rect": [
+      39.37,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C1601",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      34.29,
+      91.44
+     ],
+     "rect": [
+      30.99,
+      86.36,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103F3GACTU"
+    },
+    {
+     "ref": "R1602",
+     "value": "510k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric",
+     "dot": [
+      38.1,
+      35.56
+     ],
+     "rect": [
+      35.81,
+      30.48,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW1206510KFKEA"
+    },
+    {
+     "ref": "R1601",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      27.94,
+      85.09
+     ],
+     "rect": [
+      22.86,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "R1605",
+     "value": "750k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      63.5,
+      85.09
+     ],
+     "rect": [
+      58.42,
+      82.8,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603750KFKEA"
+    },
+    {
+     "ref": "R1607",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      128.27,
+      38.1
+     ],
+     "rect": [
+      123.19,
+      35.81,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "R1606",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      40.64
+     ],
+     "rect": [
+      82.55,
+      38.35,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "C1605",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      62.23,
+      45.72
+     ],
+     "rect": [
+      58.93,
+      40.64,
+      6.6,
+      10.16
+     ],
+     "dnp": true
+    }
+   ],
+   "file": "ch5.svg",
+   "file_dark": "ch5.dark.svg"
+  },
+  {
+   "id": "power_rails",
+   "title": "Power Rails",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "osc1000_rev_b",
+   "fit": [
+    4.97,
+    6.24,
+    265.19,
+    196.61
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "-4V0_A",
+     "rect": [
+      12.7,
+      114.3,
+      134.62,
+      82.55
+     ]
+    },
+    {
+     "title": "3V3_A Hold-down Switch",
+     "rect": [
+      212.09,
+      12.7,
+      52.07,
+      46.99
+     ]
+    },
+    {
+     "title": "3V3_A",
+     "rect": [
+      139.7,
+      12.7,
+      71.12,
+      46.99
+     ]
+    },
+    {
+     "title": "3V3_D",
+     "rect": [
+      12.7,
+      12.7,
+      125.73,
+      46.99
+     ]
+    },
+    {
+     "title": "+4V0_A",
+     "rect": [
+      12.7,
+      60.96,
+      182.88,
+      52.07
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "R802",
+     "value": "0",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      132.08,
+      80.01
+     ],
+     "rect": [
+      129.79,
+      74.93,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW06030000Z0EA"
+    },
+    {
+     "ref": "C804",
+     "value": "6.8n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      54.61,
+      99.06
+     ],
+     "rect": [
+      51.31,
+      93.98,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C682K5RACTU"
+    },
+    {
+     "ref": "TPH806",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      89.66,
+      161.29
+     ],
+     "rect": [
+      85.09,
+      159.26,
+      6.6,
+      4.06
+     ]
+    },
+    {
+     "ref": "D804",
+     "value": "PMEG3010EJ",
+     "footprint": "Diode_SMD:D_SOD-323F",
+     "dot": [
+      42.23,
+      158.75
+     ],
+     "rect": [
+      36.83,
+      156.21,
+      10.16,
+      5.08
+     ],
+     "mfr": "PMEG3010EJ,115"
+    },
+    {
+     "ref": "TPH804",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      120.14,
+      22.86
+     ],
+     "rect": [
+      115.57,
+      20.83,
+      6.6,
+      4.06
+     ]
+    },
+    {
+     "ref": "D802",
+     "value": "PMEG3010EJ",
+     "footprint": "Diode_SMD:D_SOD-323F",
+     "dot": [
+      124.46,
+      88.58
+     ],
+     "rect": [
+      121.92,
+      83.82,
+      5.08,
+      10.16
+     ],
+     "mfr": "PMEG3010EJ,115"
+    },
+    {
+     "ref": "U807",
+     "value": "TPS60403",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      92.71,
+      130.81
+     ],
+     "rect": [
+      81.28,
+      121.92,
+      22.86,
+      20.32
+     ],
+     "mfr": "TPS60403DBVRG4"
+    },
+    {
+     "ref": "U806",
+     "value": "TPS7A2033",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      175.26,
+      38.1
+     ],
+     "rect": [
+      166.37,
+      31.75,
+      17.78,
+      15.24
+     ],
+     "mfr": "TPS7A2033PDBVR"
+    },
+    {
+     "ref": "U805",
+     "value": "TPS7A2050",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      45.72,
+      130.81
+     ],
+     "rect": [
+      36.83,
+      124.46,
+      17.78,
+      15.24
+     ],
+     "mfr": "TPS7A2050PDBVR"
+    },
+    {
+     "ref": "R801",
+     "value": "1",
+     "footprint": "Resistor_SMD:R_0805_2012Metric",
+     "dot": [
+      26.67,
+      83.82
+     ],
+     "rect": [
+      21.59,
+      81.53,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW08051R00FKEA"
+    },
+    {
+     "ref": "C820",
+     "value": "1u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      109.22,
+      135.89
+     ],
+     "rect": [
+      105.92,
+      130.81,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "R813",
+     "value": "240k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      58.42,
+      175.26
+     ],
+     "rect": [
+      56.13,
+      170.18,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603240KFKEA"
+    },
+    {
+     "ref": "C805",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      73.66,
+      35.56
+     ],
+     "rect": [
+      70.36,
+      30.48,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "U804",
+     "value": "TPS7A3001",
+     "footprint": "Package_SO:MSOP-8-1EP_3x3mm_P0.65mm_EP1.5x1.8mm",
+     "dot": [
+      41.91,
+      175.89
+     ],
+     "rect": [
+      30.48,
+      166.37,
+      22.86,
+      21.59
+     ],
+     "mfr": "TPS7A3001DGNR"
+    },
+    {
+     "ref": "R820",
+     "value": "18k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      133.35,
+      166.37
+     ],
+     "rect": [
+      131.06,
+      161.29,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060318K0FKEA"
+    },
+    {
+     "ref": "D805",
+     "value": "PMEG3010EJ",
+     "footprint": "Diode_SMD:D_SOD-323F",
+     "dot": [
+      96.52,
+      175.58
+     ],
+     "rect": [
+      93.98,
+      170.18,
+      5.08,
+      10.16
+     ],
+     "mfr": "PMEG3010EJ,115"
+    },
+    {
+     "ref": "Q801",
+     "value": "IRLML0030",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      227.01,
+      43.18
+     ],
+     "rect": [
+      219.71,
+      36.83,
+      12.07,
+      12.7
+     ],
+     "mfr": "IRLML0030TRPBF"
+    },
+    {
+     "ref": "TPH802",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      127.51,
+      74.93
+     ],
+     "rect": [
+      125.48,
+      72.9,
+      6.6,
+      4.06
+     ]
+    },
+    {
+     "ref": "L801",
+     "value": "6.8u",
+     "footprint": "Inductor_SMD:L_Coilcraft_XAL5050-XXX",
+     "dot": [
+      81.28,
+      31.43
+     ],
+     "rect": [
+      76.2,
+      29.85,
+      10.16,
+      3.17
+     ],
+     "mfr": "XAL5050-682MEC"
+    },
+    {
+     "ref": "C815",
+     "value": "1u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      57.15,
+      133.35
+     ],
+     "rect": [
+      53.85,
+      128.27,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "U808",
+     "value": "TL431DBZ",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      125.73,
+      171.45
+     ],
+     "rect": [
+      123.7,
+      167.64,
+      5.84,
+      7.62
+     ],
+     "mfr": "TL431BIDBZR"
+    },
+    {
+     "ref": "R819",
+     "value": "100",
+     "footprint": "Resistor_SMD:R_0805_2012Metric",
+     "dot": [
+      247.65,
+      26.67
+     ],
+     "rect": [
+      245.36,
+      21.59,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0805100RFKEA"
+    },
+    {
+     "ref": "C814",
+     "value": "1u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      35.56,
+      135.89
+     ],
+     "rect": [
+      32.26,
+      130.81,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "TPH801",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      35.56,
+      33.53
+     ],
+     "rect": [
+      33.53,
+      31.5,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "C810",
+     "value": "22u",
+     "footprint": "Capacitor_SMD:C_1210_3225Metric",
+     "dot": [
+      114.3,
+      36.83
+     ],
+     "rect": [
+      111.0,
+      31.75,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1210C226K4RACTU"
+    },
+    {
+     "ref": "C802",
+     "value": "10u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      33.02,
+      90.17
+     ],
+     "rect": [
+      29.72,
+      85.09,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "C812",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      26.67,
+      182.88
+     ],
+     "rect": [
+      23.37,
+      177.8,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "R814",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      58.42,
+      184.15
+     ],
+     "rect": [
+      56.13,
+      179.07,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "R816",
+     "value": "0",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      85.09,
+      166.37
+     ],
+     "rect": [
+      82.8,
+      161.29,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW06030000Z0EA"
+    },
+    {
+     "ref": "R806",
+     "value": "13k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      161.29,
+      78.74
+     ],
+     "rect": [
+      159.0,
+      73.66,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060313K0FKEA"
+    },
+    {
+     "ref": "U803",
+     "value": "TL431DBZ",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      168.91,
+      83.82
+     ],
+     "rect": [
+      165.1,
+      80.01,
+      5.84,
+      7.62
+     ],
+     "mfr": "TL431BIDBZR"
+    },
+    {
+     "ref": "R808",
+     "value": "160k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      36.83
+     ],
+     "rect": [
+      86.61,
+      31.75,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603160KFKEA"
+    },
+    {
+     "ref": "R815",
+     "value": "0",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      194.31,
+      29.21
+     ],
+     "rect": [
+      192.02,
+      24.13,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW06030000Z0EA"
+    },
+    {
+     "ref": "U802",
+     "value": "TPS7A4901",
+     "footprint": "Package_SO:MSOP-8-1EP_3x3mm_P0.65mm_EP1.5x1.8mm",
+     "dot": [
+      66.04,
+      89.53
+     ],
+     "rect": [
+      54.61,
+      80.01,
+      22.86,
+      21.59
+     ],
+     "mfr": "TPS7A4901DGNR"
+    },
+    {
+     "ref": "R805",
+     "value": "130k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      82.55,
+      99.06
+     ],
+     "rect": [
+      80.26,
+      93.98,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603130KFKEA"
+    },
+    {
+     "ref": "R812",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      166.37,
+      43.18
+     ],
+     "rect": [
+      164.08,
+      38.1,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "C803",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      40.64,
+      41.91
+     ],
+     "rect": [
+      37.34,
+      36.83,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "TPH805",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      191.01,
+      24.13
+     ],
+     "rect": [
+      188.98,
+      22.1,
+      6.6,
+      4.06
+     ]
+    },
+    {
+     "ref": "R804",
+     "value": "330k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      82.55,
+      88.9
+     ],
+     "rect": [
+      80.26,
+      83.82,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603330KFKEA"
+    },
+    {
+     "ref": "C817",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      71.12,
+      175.26
+     ],
+     "rect": [
+      67.82,
+      170.18,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "R803",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      50.8,
+      87.63
+     ],
+     "rect": [
+      45.72,
+      85.34,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C818",
+     "value": "10u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      83.82,
+      175.26
+     ],
+     "rect": [
+      80.52,
+      170.18,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "TPH803",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      96.52,
+      80.52
+     ],
+     "rect": [
+      94.49,
+      78.49,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "C806",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      93.98,
+      88.9
+     ],
+     "rect": [
+      90.68,
+      83.82,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "R818",
+     "value": "4.7",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      125.73,
+      179.07
+     ],
+     "rect": [
+      123.44,
+      173.99,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW06034R70FKEA"
+    },
+    {
+     "ref": "C821",
+     "value": "10u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      121.92,
+      132.08
+     ],
+     "rect": [
+      118.62,
+      127.0,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "C813",
+     "value": "1u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      151.13,
+      40.64
+     ],
+     "rect": [
+      147.83,
+      35.56,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "C816",
+     "value": "2.2u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      186.69,
+      40.64
+     ],
+     "rect": [
+      183.39,
+      35.56,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K4RACTU"
+    },
+    {
+     "ref": "C801",
+     "value": "10u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      27.94,
+      41.91
+     ],
+     "rect": [
+      24.64,
+      36.83,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "R807",
+     "value": "18k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      161.29,
+      88.9
+     ],
+     "rect": [
+      159.0,
+      83.82,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060318K0FKEA"
+    },
+    {
+     "ref": "R821",
+     "value": "13k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      133.35,
+      176.53
+     ],
+     "rect": [
+      131.06,
+      171.45,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060313K0FKEA"
+    },
+    {
+     "ref": "R809",
+     "value": "51k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      46.99
+     ],
+     "rect": [
+      86.61,
+      41.91,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060351K0FKEA"
+    },
+    {
+     "ref": "C808",
+     "value": "10u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      182.88,
+      78.74
+     ],
+     "rect": [
+      179.58,
+      73.66,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "C809",
+     "value": "10u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      106.68,
+      88.9
+     ],
+     "rect": [
+      103.38,
+      83.82,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "R811",
+     "value": "0",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      115.57,
+      27.94
+     ],
+     "rect": [
+      113.28,
+      22.86,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW06030000Z0EA"
+    },
+    {
+     "ref": "D803",
+     "value": "PMEG3010EJ",
+     "footprint": "Diode_SMD:D_SOD-323F",
+     "dot": [
+      65.72,
+      71.12
+     ],
+     "rect": [
+      60.96,
+      68.58,
+      10.16,
+      5.08
+     ],
+     "mfr": "PMEG3010EJ,115"
+    },
+    {
+     "ref": "U801",
+     "value": "AP63201WU-7",
+     "footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+     "dot": [
+      58.42,
+      39.37
+     ],
+     "rect": [
+      46.99,
+      33.02,
+      22.86,
+      15.24
+     ],
+     "mfr": "AP63201WU-7"
+    },
+    {
+     "ref": "C807",
+     "value": "100p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      101.6,
+      36.83
+     ],
+     "rect": [
+      98.3,
+      31.75,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C101F5GACTU"
+    },
+    {
+     "ref": "C819",
+     "value": "1u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      80.01,
+      132.08
+     ],
+     "rect": [
+      76.71,
+      127.0,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "Q802",
+     "value": "IRLML0030",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      246.06,
+      36.83
+     ],
+     "rect": [
+      238.76,
+      30.48,
+      12.07,
+      12.7
+     ],
+     "mfr": "IRLML0030TRPBF"
+    },
+    {
+     "ref": "R817",
+     "value": "1M",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      228.6,
+      30.48
+     ],
+     "rect": [
+      226.31,
+      25.4,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW06031M00FKEA"
+    },
+    {
+     "ref": "C811",
+     "value": "22u",
+     "footprint": "Capacitor_SMD:C_1210_3225Metric",
+     "dot": [
+      127.0,
+      36.83
+     ],
+     "rect": [
+      123.7,
+      31.75,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1210C226K4RACTU"
+    },
+    {
+     "ref": "D801",
+     "value": "PMEG3010EJ",
+     "footprint": "Diode_SMD:D_SOD-323F",
+     "dot": [
+      112.08,
+      83.82
+     ],
+     "rect": [
+      106.68,
+      81.28,
+      10.16,
+      5.08
+     ],
+     "mfr": "PMEG3010EJ,115"
+    },
+    {
+     "ref": "R810",
+     "value": "4.7",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      168.91,
+      76.2
+     ],
+     "rect": [
+      166.62,
+      71.12,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW06034R70FKEA"
+    }
+   ],
+   "file": "power_rails.svg",
+   "file_dark": "power_rails.dark.svg"
+  },
+  {
+   "id": "analog_fe_cha",
+   "title": "Analog FE CHA",
+   "page_mm": [
+    420,
+    297
+   ],
+   "parent": "osc1000_rev_b",
+   "fit": [
+    4.97,
+    6.24,
+    407.43,
+    280.43
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "GAIN STAGE ×2 / ×4 / ×8 / ×20",
+     "rect": [
+      279.4,
+      96.52,
+      127.0,
+      92.71
+     ]
+    },
+    {
+     "title": "TRIGGER COMPARATOR",
+     "rect": [
+      191.77,
+      190.5,
+      69.85,
+      90.17
+     ]
+    },
+    {
+     "title": "ATTENUATOR, BUFFER & POSITION SUMMER",
+     "rect": [
+      119.38,
+      96.52,
+      158.75,
+      92.71
+     ]
+    },
+    {
+     "title": "I2C I/O EXPANDER",
+     "rect": [
+      12.7,
+      12.7,
+      90.17,
+      82.55
+     ]
+    },
+    {
+     "title": "ANTI-ALIAS FILTER & ADC DRIVER",
+     "rect": [
+      12.7,
+      190.5,
+      177.8,
+      90.17
+     ]
+    },
+    {
+     "title": "1.65V REFERENCE",
+     "rect": [
+      187.96,
+      12.7,
+      69.85,
+      82.55
+     ]
+    },
+    {
+     "title": "RELAY DRIVER",
+     "rect": [
+      104.14,
+      12.7,
+      82.55,
+      82.55
+     ]
+    },
+    {
+     "title": "INPUT & AC/DC COUPLING",
+     "rect": [
+      12.7,
+      96.52,
+      105.41,
+      92.71
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "U1107",
+     "value": "TLV3501AIDBV",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "dot": [
+      231.14,
+      237.49
+     ],
+     "rect": [
+      222.25,
+      228.6,
+      17.78,
+      17.78
+     ],
+     "mfr": "TLV3501AIDBVR"
+    },
+    {
+     "ref": "C1118",
+     "value": "10p",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      149.86,
+      162.56
+     ],
+     "rect": [
+      146.56,
+      157.48,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C100JDGACTU"
+    },
+    {
+     "ref": "C1104",
+     "value": "47n",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      48.26,
+      135.89
+     ],
+     "rect": [
+      44.96,
+      130.81,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C473J1GACTU"
+    },
+    {
+     "ref": "C1136",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      346.71,
+      151.13
+     ],
+     "rect": [
+      343.41,
+      146.05,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "TPH1107",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      317.5,
+      114.81
+     ],
+     "rect": [
+      315.47,
+      112.78,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "C1112",
+     "value": "110p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      96.52,
+      248.92
+     ],
+     "rect": [
+      91.44,
+      245.62,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C111F5GACTU"
+    },
+    {
+     "ref": "U1104",
+     "value": "TMUX1109",
+     "footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
+     "dot": [
+      160.02,
+      235.59
+     ],
+     "rect": [
+      147.32,
+      212.09,
+      25.4,
+      46.99
+     ],
+     "mfr": "TMUX1109PWR"
+    },
+    {
+     "ref": "C1107",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      60.96,
+      25.4
+     ],
+     "rect": [
+      55.88,
+      22.1,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C1140",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      168.91
+     ],
+     "rect": [
+      370.84,
+      165.61,
+      10.16,
+      6.6
+     ],
+     "dnp": true
+    },
+    {
+     "ref": "U1105",
+     "value": "OPA810IDBVR",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      223.52,
+      162.56
+     ],
+     "rect": [
+      214.63,
+      153.67,
+      17.78,
+      17.78
+     ],
+     "mfr": "OPA810IDBVR"
+    },
+    {
+     "ref": "TPH1108",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      346.71,
+      117.35
+     ],
+     "rect": [
+      344.68,
+      115.32,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "C1108",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      68.58,
+      207.01
+     ],
+     "rect": [
+      63.5,
+      203.71,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R1122",
+     "value": "470",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      209.55,
+      160.02
+     ],
+     "rect": [
+      204.47,
+      157.73,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603470RFKEA"
+    },
+    {
+     "ref": "R1136",
+     "value": "6.2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      114.3
+     ],
+     "rect": [
+      370.84,
+      112.01,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW06036K20BEEA"
+    },
+    {
+     "ref": "U1103",
+     "value": "DRV8833PWR",
+     "footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
+     "dot": [
+      144.78,
+      57.15
+     ],
+     "rect": [
+      130.81,
+      40.64,
+      27.94,
+      33.02
+     ],
+     "mfr": "DRV8833PWR"
+    },
+    {
+     "ref": "C1109",
+     "value": "470p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      76.2,
+      248.92
+     ],
+     "rect": [
+      71.12,
+      245.62,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C471F5GACTU"
+    },
+    {
+     "ref": "C1135",
+     "value": "47p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      346.71,
+      127.0
+     ],
+     "rect": [
+      343.41,
+      121.92,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C470F5GACTU"
+    },
+    {
+     "ref": "C1124",
+     "value": "2.2u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      195.58,
+      115.57
+     ],
+     "rect": [
+      192.28,
+      110.49,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K4RACTU"
+    },
+    {
+     "ref": "TPH1106",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      256.03,
+      156.21
+     ],
+     "rect": [
+      251.46,
+      154.18,
+      6.6,
+      4.06
+     ]
+    },
+    {
+     "ref": "R1112",
+     "value": "33",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      104.14,
+      218.44
+     ],
+     "rect": [
+      99.06,
+      216.15,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060333R0FKEA"
+    },
+    {
+     "ref": "C1121",
+     "value": "2.2u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      160.02,
+      40.64
+     ],
+     "rect": [
+      156.72,
+      35.56,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K4RACTU"
+    },
+    {
+     "ref": "R1126",
+     "value": "R",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      220.98,
+      217.17
+     ],
+     "rect": [
+      218.69,
+      212.09,
+      4.57,
+      10.16
+     ],
+     "dnp": true
+    },
+    {
+     "ref": "R1118",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      156.21,
+      124.46
+     ],
+     "rect": [
+      153.92,
+      119.38,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "R1119",
+     "value": "2.2k",
+     "footprint": "Resistor_SMD:R_2512_6332Metric",
+     "dot": [
+      160.02,
+      157.48
+     ],
+     "rect": [
+      154.94,
+      155.19,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW25122K20FKEGHP"
+    },
+    {
+     "ref": "U1108",
+     "value": "OPA365AIDBVR",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      252.73,
+      124.46
+     ],
+     "rect": [
+      243.84,
+      115.57,
+      17.78,
+      17.78
+     ],
+     "mfr": "OPA365AIDBVR"
+    },
+    {
+     "ref": "TPH1103",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      215.9,
+      235.46
+     ],
+     "rect": [
+      213.87,
+      233.43,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "C1133",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      259.08,
+      113.03
+     ],
+     "rect": [
+      254.0,
+      109.73,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "U1101",
+     "value": "TCA9535PWR",
+     "footprint": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
+     "dot": [
+      52.07,
+      57.15
+     ],
+     "rect": [
+      33.02,
+      27.94,
+      38.1,
+      58.42
+     ],
+     "mfr": "TCA9535PWR"
+    },
+    {
+     "ref": "C1139",
+     "value": "300p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      156.21
+     ],
+     "rect": [
+      370.84,
+      152.91,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C301F5GACTU"
+    },
+    {
+     "ref": "TPH1104",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      243.33,
+      59.69
+     ],
+     "rect": [
+      238.76,
+      57.66,
+      6.6,
+      4.06
+     ]
+    },
+    {
+     "ref": "C1103",
+     "value": "430p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      35.56,
+      261.62
+     ],
+     "rect": [
+      30.48,
+      258.32,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C431F5GACTU"
+    },
+    {
+     "ref": "TPH1102",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      80.01,
+      213.87
+     ],
+     "rect": [
+      77.98,
+      211.84,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "C1130",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      236.22,
+      45.72
+     ],
+     "rect": [
+      231.14,
+      42.42,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C1122",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      173.99,
+      215.9
+     ],
+     "rect": [
+      170.69,
+      210.82,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R1132",
+     "value": "2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      269.24,
+      124.46
+     ],
+     "rect": [
+      264.16,
+      122.17,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW06032K00BEEA"
+    },
+    {
+     "ref": "C1127",
+     "value": "47n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      229.87,
+      128.27
+     ],
+     "rect": [
+      226.57,
+      123.19,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C473K5RACTU"
+    },
+    {
+     "ref": "R1125",
+     "value": "2.2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      213.36,
+      228.6
+     ],
+     "rect": [
+      208.28,
+      226.31,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06032K20FKEA"
+    },
+    {
+     "ref": "C1141",
+     "value": "120p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      119.38
+     ],
+     "rect": [
+      391.16,
+      116.08,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C121F5GACTU"
+    },
+    {
+     "ref": "R1137",
+     "value": "910",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      151.13
+     ],
+     "rect": [
+      370.84,
+      148.84,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW0603910RBEEA"
+    },
+    {
+     "ref": "C1120",
+     "value": "47n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      156.21,
+      135.89
+     ],
+     "rect": [
+      152.91,
+      130.81,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C473K5RACTU"
+    },
+    {
+     "ref": "R1130",
+     "value": "100",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      248.92,
+      237.49
+     ],
+     "rect": [
+      243.84,
+      235.2,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603100RFKEA"
+    },
+    {
+     "ref": "R1135",
+     "value": "6.2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      341.63,
+      127.0
+     ],
+     "rect": [
+      339.34,
+      121.92,
+      4.57,
+      10.16
+     ],
+     "mfr": "TNPW06036K20BEEA"
+    },
+    {
+     "ref": "C1110",
+     "value": "270p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      76.2,
+      261.62
+     ],
+     "rect": [
+      71.12,
+      258.32,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C271F5GACTU"
+    },
+    {
+     "ref": "C1116",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      129.54,
+      40.64
+     ],
+     "rect": [
+      126.24,
+      35.56,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "R1103",
+     "value": "240",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      48.26,
+      215.9
+     ],
+     "rect": [
+      43.18,
+      213.61,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW0603240RBEEA"
+    },
+    {
+     "ref": "R1106",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      46.99
+     ],
+     "rect": [
+      83.82,
+      44.7,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "D1101",
+     "value": "BAV199",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      194.95,
+      160.02
+     ],
+     "rect": [
+      189.23,
+      151.13,
+      8.89,
+      17.78
+     ],
+     "mfr": "BAV199,215"
+    },
+    {
+     "ref": "R1109",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      77.47
+     ],
+     "rect": [
+      83.82,
+      75.18,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R1110",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      93.98,
+      120.65
+     ],
+     "rect": [
+      91.69,
+      115.57,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "R1123",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      213.36,
+      49.53
+     ],
+     "rect": [
+      211.07,
+      44.45,
+      4.57,
+      10.16
+     ],
+     "mfr": "TNPW060310K0BEEA"
+    },
+    {
+     "ref": "C1119",
+     "value": "75p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      149.86,
+      172.72
+     ],
+     "rect": [
+      146.56,
+      167.64,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C750F5GACTU"
+    },
+    {
+     "ref": "R1101",
+     "value": "100",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      26.67,
+      215.9
+     ],
+     "rect": [
+      21.59,
+      213.61,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW0603100RBEEA"
+    },
+    {
+     "ref": "R1107",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      54.61
+     ],
+     "rect": [
+      83.82,
+      52.32,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "K1101",
+     "value": "G6KU-2F-Y",
+     "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
+     "dot": [
+      72.39,
+      142.24
+     ],
+     "rect": [
+      63.5,
+      125.73,
+      17.78,
+      33.02
+     ],
+     "mfr": "G6KU-2F-Y DC5"
+    },
+    {
+     "ref": "C1126",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      214.63,
+      246.38
+     ],
+     "rect": [
+      211.33,
+      241.3,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "C1113",
+     "value": "130p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      96.52,
+      261.62
+     ],
+     "rect": [
+      91.44,
+      258.32,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C131F5GACTU"
+    },
+    {
+     "ref": "C1111",
+     "value": "47n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      93.98,
+      132.08
+     ],
+     "rect": [
+      90.68,
+      127.0,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C473K5RACTU"
+    },
+    {
+     "ref": "U1106",
+     "value": "OPA365AIDBVR",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      229.87,
+      57.15
+     ],
+     "rect": [
+      220.98,
+      48.26,
+      17.78,
+      17.78
+     ],
+     "mfr": "OPA365AIDBVR"
+    },
+    {
+     "ref": "E1101",
+     "value": "SparkGap",
+     "footprint": "MyLibrary:SparkGap_0.2mm",
+     "dot": [
+      41.91,
+      147.32
+     ],
+     "rect": [
+      40.0,
+      140.97,
+      3.81,
+      12.7
+     ]
+    },
+    {
+     "ref": "C1114",
+     "value": "47p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      110.49,
+      224.79
+     ],
+     "rect": [
+      107.19,
+      219.71,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C470F5GACTU"
+    },
+    {
+     "ref": "C1106",
+     "value": "200p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      55.88,
+      261.62
+     ],
+     "rect": [
+      50.8,
+      258.32,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C201F5GACTU"
+    },
+    {
+     "ref": "R1124",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      213.36,
+      59.69
+     ],
+     "rect": [
+      211.07,
+      54.61,
+      4.57,
+      10.16
+     ],
+     "mfr": "TNPW060310K0BEEA"
+    },
+    {
+     "ref": "C1101",
+     "value": "100p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      33.02,
+      222.25
+     ],
+     "rect": [
+      29.72,
+      217.17,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C101F5GACTU"
+    },
+    {
+     "ref": "C1144",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      168.91
+     ],
+     "rect": [
+      391.16,
+      165.61,
+      10.16,
+      6.6
+     ],
+     "dnp": true
+    },
+    {
+     "ref": "C1131",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      234.95,
+      217.17
+     ],
+     "rect": [
+      231.65,
+      212.09,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R1111",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      100.33,
+      125.73
+     ],
+     "rect": [
+      95.25,
+      123.44,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C1129",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      229.87,
+      171.45
+     ],
+     "rect": [
+      224.79,
+      168.15,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "U1109",
+     "value": "OPA365AIDBVR",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      328.93,
+      121.92
+     ],
+     "rect": [
+      320.04,
+      113.03,
+      17.78,
+      17.78
+     ],
+     "mfr": "OPA365AIDBVR"
+    },
+    {
+     "ref": "C1123",
+     "value": "2.2u",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      185.42,
+      115.57
+     ],
+     "rect": [
+      182.12,
+      110.49,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K4RACTU"
+    },
+    {
+     "ref": "C1102",
+     "value": "560p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      35.56,
+      248.92
+     ],
+     "rect": [
+      30.48,
+      245.62,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C561F5GACTU"
+    },
+    {
+     "ref": "C1115",
+     "value": "10u",
+     "footprint": "Capacitor_SMD:C_1206_3216Metric",
+     "dot": [
+      116.84,
+      40.64
+     ],
+     "rect": [
+      113.54,
+      35.56,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "R1104",
+     "value": "0",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      218.44
+     ],
+     "rect": [
+      82.55,
+      216.15,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06030000Z0EA"
+    },
+    {
+     "ref": "R1116",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      140.97,
+      231.14
+     ],
+     "rect": [
+      138.68,
+      226.06,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "K1102",
+     "value": "G6KU-2F-Y",
+     "footprint": "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y",
+     "dot": [
+      176.53,
+      160.02
+     ],
+     "rect": [
+      167.64,
+      143.51,
+      17.78,
+      33.02
+     ],
+     "mfr": "G6KU-2F-Y DC5"
+    },
+    {
+     "ref": "R1121",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      208.28,
+      240.03
+     ],
+     "rect": [
+      203.2,
+      237.74,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R1115",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+     "dot": [
+      138.43,
+      172.72
+     ],
+     "rect": [
+      136.14,
+      167.64,
+      4.57,
+      10.16
+     ],
+     "mfr": "TNPW1206100KBEEA"
+    },
+    {
+     "ref": "R1113",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      129.54,
+      231.14
+     ],
+     "rect": [
+      127.25,
+      226.06,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "R1139",
+     "value": "330",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      151.13
+     ],
+     "rect": [
+      391.16,
+      148.84,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW0603330RBEEA"
+    },
+    {
+     "ref": "C1117",
+     "value": "JR200",
+     "footprint": "Capacitor_SMD:C_Trimmer_Voltronics_JR",
+     "dot": [
+      133.29,
+      172.47
+     ],
+     "rect": [
+      129.92,
+      167.64,
+      6.73,
+      10.16
+     ],
+     "mfr": "JR200"
+    },
+    {
+     "ref": "R1133",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      302.26,
+      166.37
+     ],
+     "rect": [
+      299.97,
+      161.29,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "R1128",
+     "value": "220",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      248.92,
+      156.21
+     ],
+     "rect": [
+      243.84,
+      153.92,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW0603220RFKEA"
+    },
+    {
+     "ref": "R1131",
+     "value": "3k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      266.7,
+      168.91
+     ],
+     "rect": [
+      261.62,
+      166.62,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW06033K00BEEA"
+    },
+    {
+     "ref": "U1102",
+     "value": "OPA365AIDBVR",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "dot": [
+      62.23,
+      218.44
+     ],
+     "rect": [
+      53.34,
+      209.55,
+      17.78,
+      17.78
+     ],
+     "mfr": "OPA365AIDBVR"
+    },
+    {
+     "ref": "R1127",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      223.52,
+      121.92
+     ],
+     "rect": [
+      218.44,
+      119.63,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R1120",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      175.26,
+      48.26
+     ],
+     "rect": [
+      172.97,
+      43.18,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R1108",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      62.23
+     ],
+     "rect": [
+      83.82,
+      59.94,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "TPH1105",
+     "value": "TestPoint",
+     "footprint": "TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+     "dot": [
+      241.3,
+      117.35
+     ],
+     "rect": [
+      239.27,
+      115.32,
+      4.06,
+      6.6
+     ]
+    },
+    {
+     "ref": "C1143",
+     "value": "820p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      156.21
+     ],
+     "rect": [
+      391.16,
+      152.91,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C821F5GACTU"
+    },
+    {
+     "ref": "C1137",
+     "value": "22p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      119.38
+     ],
+     "rect": [
+      370.84,
+      116.08,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C220F5GACTU"
+    },
+    {
+     "ref": "C1138",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      375.92,
+      132.08
+     ],
+     "rect": [
+      370.84,
+      128.78,
+      10.16,
+      6.6
+     ],
+     "dnp": true
+    },
+    {
+     "ref": "C1125",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      201.93,
+      59.69
+     ],
+     "rect": [
+      198.63,
+      54.61,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "C1134",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      335.28,
+      110.49
+     ],
+     "rect": [
+      330.2,
+      107.19,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "R1114",
+     "value": "910k",
+     "footprint": "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder",
+     "dot": [
+      138.43,
+      162.56
+     ],
+     "rect": [
+      136.14,
+      157.48,
+      4.57,
+      10.16
+     ],
+     "mfr": "TNPV1206910KBEEA"
+    },
+    {
+     "ref": "R1105",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      88.9,
+      39.37
+     ],
+     "rect": [
+      83.82,
+      37.08,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C1105",
+     "value": "180p",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      55.88,
+      248.92
+     ],
+     "rect": [
+      50.8,
+      245.62,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C181F5GACTU"
+    },
+    {
+     "ref": "R1134",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      313.69,
+      166.37
+     ],
+     "rect": [
+      311.4,
+      161.29,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "U1110",
+     "value": "TMUX1104",
+     "footprint": "Package_SO:TSSOP-10_3x3mm_P0.5mm",
+     "dot": [
+      332.74,
+      164.46
+     ],
+     "rect": [
+      320.04,
+      147.32,
+      25.4,
+      34.29
+     ],
+     "mfr": "TMUX1104DGSR"
+    },
+    {
+     "ref": "C1132",
+     "value": "1u",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      247.65,
+      217.17
+     ],
+     "rect": [
+      244.35,
+      212.09,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C105K4RACTU"
+    },
+    {
+     "ref": "C1128",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      229.87,
+      151.13
+     ],
+     "rect": [
+      224.79,
+      147.83,
+      10.16,
+      6.6
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "R1138",
+     "value": "2k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      114.3
+     ],
+     "rect": [
+      391.16,
+      112.01,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW06032K00BEEA"
+    },
+    {
+     "ref": "R1129",
+     "value": "0",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      248.92,
+      168.91
+     ],
+     "rect": [
+      243.84,
+      166.62,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06030000Z0EA"
+    },
+    {
+     "ref": "J1101",
+     "value": "Conn_Coaxial",
+     "footprint": "Connector_Coaxial:SMA_Molex_73251-1153_EdgeMount_Horizontal",
+     "dot": [
+      34.67,
+      142.61
+     ],
+     "rect": [
+      31.24,
+      139.16,
+      9.4,
+      9.43
+     ],
+     "mfr": "73251-1150"
+    },
+    {
+     "ref": "C1142",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      396.24,
+      132.08
+     ],
+     "rect": [
+      391.16,
+      128.78,
+      10.16,
+      6.6
+     ],
+     "dnp": true
+    },
+    {
+     "ref": "R1117",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      149.86,
+      129.54
+     ],
+     "rect": [
+      144.78,
+      127.25,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R1102",
+     "value": "240",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      38.1,
+      215.9
+     ],
+     "rect": [
+      33.02,
+      213.61,
+      10.16,
+      4.57
+     ],
+     "mfr": "TNPW0603240RBEEA"
+    }
+   ],
+   "file": "analog_fe_cha.svg",
+   "file_dark": "analog_fe_cha.dark.svg"
+  },
+  {
+   "id": "power_input",
+   "title": "Power Input",
+   "page_mm": [
+    297,
+    210
+   ],
+   "parent": "osc1000_rev_b",
+   "fit": [
+    4.97,
+    6.24,
+    284.24,
+    77.23
+   ],
+   "children": [],
+   "groups": [
+    {
+     "title": "Supply Rail Sense Dividers",
+     "rect": [
+      201.93,
+      12.7,
+      81.28,
+      64.77
+     ]
+    },
+    {
+     "title": "Supply Input Controller",
+     "rect": [
+      12.7,
+      12.7,
+      110.49,
+      64.77
+     ]
+    },
+    {
+     "title": "Alternative Power Input",
+     "rect": [
+      124.46,
+      12.7,
+      76.2,
+      64.77
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "ref": "R709",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      229.87,
+      48.26
+     ],
+     "rect": [
+      227.58,
+      43.18,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "C702",
+     "value": "C",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      45.72,
+      60.96
+     ],
+     "rect": [
+      42.42,
+      55.88,
+      6.6,
+      10.16
+     ],
+     "dnp": true
+    },
+    {
+     "ref": "U701",
+     "value": "LM74502",
+     "footprint": "Package_TO_SOT_SMD:SOT-23-8",
+     "dot": [
+      67.31,
+      49.53
+     ],
+     "rect": [
+      53.34,
+      36.83,
+      27.94,
+      25.4
+     ],
+     "mfr": "LM74502QDDFRQ1"
+    },
+    {
+     "ref": "C703",
+     "value": "220n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      52.07,
+      48.26
+     ],
+     "rect": [
+      48.77,
+      43.18,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C224K3RACTU"
+    },
+    {
+     "ref": "Q701",
+     "value": "IRLML0030",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      64.77,
+      29.53
+     ],
+     "rect": [
+      58.42,
+      24.77,
+      12.7,
+      12.07
+     ],
+     "mfr": "IRLML0030TRPBF"
+    },
+    {
+     "ref": "C704",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0805_2012Metric",
+     "dot": [
+      101.6,
+      43.18
+     ],
+     "rect": [
+      98.3,
+      38.1,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C104K5RACTU"
+    },
+    {
+     "ref": "R711",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      248.92,
+      48.26
+     ],
+     "rect": [
+      246.63,
+      43.18,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "R703",
+     "value": "22k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      46.99
+     ],
+     "rect": [
+      85.34,
+      41.91,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060322K0FKEA"
+    },
+    {
+     "ref": "R706",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      167.64,
+      40.64
+     ],
+     "rect": [
+      162.56,
+      38.35,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "R701",
+     "value": "120k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      26.67,
+      50.8
+     ],
+     "rect": [
+      24.38,
+      45.72,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603120KFKEA"
+    },
+    {
+     "ref": "F701",
+     "value": "0.75A",
+     "footprint": "Fuse:Fuse_0805_2012Metric_Pad1.15x1.40mm_HandSolder",
+     "dot": [
+      40.64,
+      27.94
+     ],
+     "rect": [
+      35.56,
+      25.15,
+      10.16,
+      5.59
+     ],
+     "mfr": "0ZLK0075FF2G"
+    },
+    {
+     "ref": "R705",
+     "value": "1k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      95.25,
+      36.83
+     ],
+     "rect": [
+      90.17,
+      34.54,
+      10.16,
+      4.57
+     ],
+     "mfr": "CRCW06031K00FKEA"
+    },
+    {
+     "ref": "C707",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      255.27,
+      48.26
+     ],
+     "rect": [
+      251.97,
+      43.18,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "R708",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      229.87,
+      38.1
+     ],
+     "rect": [
+      227.58,
+      33.02,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "Q702",
+     "value": "IRLML0030",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      80.01,
+      29.53
+     ],
+     "rect": [
+      73.66,
+      24.77,
+      12.7,
+      12.07
+     ],
+     "mfr": "IRLML0030TRPBF"
+    },
+    {
+     "ref": "Q703",
+     "value": "IRLML0030",
+     "footprint": "Package_TO_SOT_SMD:SOT-23",
+     "dot": [
+      180.02,
+      40.64
+     ],
+     "rect": [
+      172.72,
+      34.29,
+      12.07,
+      12.7
+     ],
+     "mfr": "IRLML0030TRPBF"
+    },
+    {
+     "ref": "C706",
+     "value": "10n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      223.52,
+      48.26
+     ],
+     "rect": [
+      220.22,
+      43.18,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C103K5RACTU"
+    },
+    {
+     "ref": "J701",
+     "value": "Conn_02x03_Odd_Even",
+     "footprint": "Connector_IDC:IDC-Header_2x03_P2.54mm_Vertical",
+     "dot": [
+      140.97,
+      38.1
+     ],
+     "rect": [
+      133.35,
+      33.02,
+      15.24,
+      10.16
+     ],
+     "mfr": "61200621621"
+    },
+    {
+     "ref": "R704",
+     "value": "10k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      87.63,
+      57.15
+     ],
+     "rect": [
+      85.34,
+      52.07,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R707",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      172.72,
+      46.99
+     ],
+     "rect": [
+      170.43,
+      41.91,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    },
+    {
+     "ref": "C701",
+     "value": "100n",
+     "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+     "dot": [
+      39.37,
+      50.8
+     ],
+     "rect": [
+      36.07,
+      45.72,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0603C104K5RACTU"
+    },
+    {
+     "ref": "C705",
+     "value": "100u",
+     "footprint": "Capacitor_SMD:CP_Elec_6.3x5.9",
+     "dot": [
+      107.06,
+      27.94
+     ],
+     "rect": [
+      102.87,
+      24.38,
+      10.16,
+      7.11
+     ],
+     "mfr": "16SVPC100M"
+    },
+    {
+     "ref": "R702",
+     "value": "33k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      26.67,
+      60.96
+     ],
+     "rect": [
+      24.38,
+      55.88,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW060333K0FKEA"
+    },
+    {
+     "ref": "R710",
+     "value": "100k",
+     "footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+     "dot": [
+      248.92,
+      38.1
+     ],
+     "rect": [
+      246.63,
+      33.02,
+      4.57,
+      10.16
+     ],
+     "mfr": "CRCW0603100KFKEA"
+    }
+   ],
+   "file": "power_input.svg",
+   "file_dark": "power_input.dark.svg"
+  }
+ ]
+}

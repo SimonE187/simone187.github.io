@@ -29,6 +29,8 @@ kind: PCB · Test equipment
 description: One or two short sentences shown on the home page
 status: in-progress
 order: 1
+page: true
+design: /design/oscilloscope/
 photos:
   - file: front.jpg
     alt: What the picture shows
@@ -44,7 +46,19 @@ photos:
 - `photos` is optional. Each one can also have `fill: true` (a real photo fills the whole panel, with its edges cropped) or `file_dark: name.webp` (a separate picture for dark mode). The files go in `images/<short-name>/`, the same name as the project file. The first is the main photo, and two or more become a slideshow with arrows. Photos that are listed but missing from the folder are skipped, and with none the row has no photo panel.
 - The "updated" date comes from the project's newest log entry. To show a date before there is one, add `updated: 2026-12-17`.
 - Add `published: false` to keep a project off the site while you work on it.
-- Text below the second `---` isn't shown yet. It will become the project's page.
+- Text below the second `---` is the write-up on the project's page, in Markdown, between the description and the design viewer.
+
+### The project's page
+
+Each project has a page at `/projects/<short-name>/`. With `page: true` the home page links to it (the title and the picture at the top), and "Write-ups are on the way." goes away once every project has one. Without it the page still exists for previewing, but nothing links to it and search engines are asked to skip it.
+
+The page shows, from the top: the label, title, status and description; your text; the design viewer; the photos; and the project's log entries, newest first.
+
+- `design` is the folder with the viewer's data, made by the tools in `tools/` (see `tools/README.md`). Leave it out for no viewer.
+- `design_intro` is an optional sentence above the viewer.
+- The chips under the viewer and their write-ups are in `design/<short-name>/blocks.json`; see `tools/README.md`.
+- A photo with `home_only: true` shows on the home page but not on the project's page (for a picture the viewer already shows, like the top-level schematic). `page_only: true` is the opposite.
+- Photos on the page can have a `caption`, a `tag` (`assembly`, `render`, `bring-up` …) and a `date` (`2026-12`), shown when the photo is opened.
 
 ## Change the picture at the top of the home page
 
@@ -76,7 +90,7 @@ Your text here, in Markdown.
 ```
 
 - `project` is the project's file name without `.md`.
-- It appears under Recent updates and gets its own page.
+- It appears under Recent updates and on the project's page, and gets its own page.
 - An entry dated in the future stays hidden, and waits for the first publish on or after that date.
 - For an unfinished entry, use `_drafts/<short-title>.md` with no date in the name. Move it to `_posts/` and add the date when it's ready.
 
@@ -105,5 +119,7 @@ mogrify -auto-orient -resize '2000x2000>' -strip -quality 85 *.jpg
 | Home page layout | `index.html` |
 | Contact page | `contact.html` |
 | Header and footer | `_includes/` |
-| Page frame, log entry page | `_layouts/` |
+| Page frame, log entry page, project page | `_layouts/` |
+| Design viewer and photo gallery | `assets/design-viewer/`, `assets/photo-gallery/` |
+| A project's schematic and board data | `design/<short-name>/` (made by `tools/`) |
 | Publishing | `.github/workflows/pages.yml` |
