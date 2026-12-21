@@ -72,6 +72,29 @@ def starter_blocks(out):
     return blocks
 
 
+def match_refs(out):
+    """KiCad's schematic wants every reference to end in a number, so a part named "CAN" or "AIR+" on the board is
+    "CAN1" or "AIR+1" in the sheets. Give the sheets the board's names, so the two are one part on the page."""
+    parts_file, sheets_file = out / "board" / "parts.json", out / "schematic" / "sheets.json"
+    if not (parts_file.exists() and sheets_file.exists()):
+        return
+    board = {p["ref"] for p in json.loads(parts_file.read_text(encoding="utf-8"))}
+    data = json.loads(sheets_file.read_text(encoding="utf-8"))
+    parts = [p for s in data["sheets"] for p in s.get("parts", [])]
+    drawn, renamed = {p["ref"] for p in parts}, []
+    for p in parts:
+        short = p["ref"][:-1]
+        if p["ref"] not in board and p["ref"].endswith("1") and short in board and short not in drawn:
+            renamed.append(p["ref"]); p["ref"] = short
+    if renamed:
+        sheets_file.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+        print(f"\n{len(renamed)} parts renamed to match the board: {', '.join(sorted(renamed))}")
+    now = {p["ref"] for p in parts}
+    for label, odd in (("the board", board - now), ("the schematic", now - board)):
+        if odd:
+            print(f"  only on {label}: {', '.join(sorted(odd))}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True, help="the project's design folder, e.g. design/tscu")
@@ -85,6 +108,9 @@ def main():
     ap.add_argument("--mask")
     ap.add_argument("--name")
     ap.add_argument("--mfr-field", action="append", default=[], help="schematic symbol field with the part number")
+    ap.add_argument("--value", action="append", default=[], metavar="PART=VALUE", help="value for every part with this part number")
+    ap.add_argument("--imported", action="store_true",
+                    help="the KiCad files were imported from another tool: outlines from pads and silkscreen, part numbers instead of library names")
     ap.add_argument("--svg-light", help="folder of SVGs from KiCad's Plot dialog (Portfolio light theme), used instead of kicad-cli")
     a = ap.parse_args()
 
@@ -115,16 +141,21 @@ def main():
         print(run(cmd).strip().splitlines()[-1])
     if pos:
         print("\nParts")
-        print(run([py, HERE / "make_parts.py", pos, out / "board" / "parts.json"]).strip())
+        print(run([py, HERE / "make_parts.py", pos, out / "board" / "parts.json"] + (["--imported"] if a.imported else [])).strip())
     if sch:
         print("\nSchematic")
         cmd = [py, HERE / "make_schematic.py", sch, out / "schematic", "--kicad-cli", a.kicad_cli]
         for f in a.mfr_field:
             cmd += ["--mfr-field", f]
+        for v in a.value:
+            cmd += ["--value", v]
+        if a.imported:
+            cmd.append("--imported")
         if a.svg_light:
             cmd += ["--svg-light", Path(a.svg_light).expanduser()]
         out_s = run(cmd)
         print("\n".join(l for l in out_s.splitlines() if not l.startswith("Running")))
+    match_refs(out)
     if not (gerbers or sch):
         sys.exit("Nothing to build: give --kicad, --gerbers or --schematic.")
 

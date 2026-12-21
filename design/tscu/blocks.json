@@ -1,0 +1,92 @@
+[
+  {
+    "id": "power-supply",
+    "title": "Power Supply",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "power_supply"
+      }
+    ]
+  },
+  {
+    "id": "can",
+    "title": "CAN",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "can"
+      }
+    ]
+  },
+  {
+    "id": "vehicle-io",
+    "title": "Vehicle I/O",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "vehicle_io"
+      }
+    ]
+  },
+  {
+    "id": "mcu",
+    "title": "MCU",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "mcu"
+      }
+    ]
+  },
+  {
+    "id": "vehicle-voltage",
+    "title": "Vehicle Voltage",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "ts_voltage_veh"
+      }
+    ]
+  },
+  {
+    "id": "accumulator-voltage",
+    "title": "Accumulator Voltage",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "ts_voltage_acc"
+      }
+    ]
+  },
+  {
+    "id": "accumulator-isolation-relay-control",
+    "title": "Accumulator Isolation Relay Control",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "air_control"
+      }
+    ]
+  },
+  {
+    "id": "precharge",
+    "title": "Precharge",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "precharge"
+      }
+    ]
+  },
+  {
+    "id": "shutdown-circuit",
+    "title": "Shutdown Circuit",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "shutdown_circuit"
+      }
+    ]
+  }
+]
