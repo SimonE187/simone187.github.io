@@ -1,19 +1,23 @@
 ---
-title: Neuron chip test board
+title: Spiking neuron chip test board
 kind: PCB · Master’s thesis
-description: A board for testing the spiking neuron chip, which fits in a socket. An STM32 sends stimulus signals to the neurons through a DAC and measures the chip’s power consumption.
-status: in-progress
+description: An STM32-based board for testing the spiking neuron chip from my thesis, stimulating its neurons through a DAC and reading their output spikes.
+status: fabrication
 order: 4
 page: true
 design: /design/neuron-test-board/
+design_facts:
+  - "Designed in **Altium Designer**"
 photos:
-  - file: render-angle-light.webp
-    file_dark: render-angle-dark.webp
+  - file: render-angle.webp
+    caption: Angled view, rendered in KiCad from the Altium design
     tag: render
-    alt: 3D render of the neuron chip test board at an angle, with the USB-C connector on the left and the chip socket footprint on the right
-  - file: render-top-light.webp
-    file_dark: render-top-dark.webp
+    date: 2026-12
+    alt: 3D render of the neuron chip test board at an angle, with the USB-C connector on the left and the chip socket on the right
+  - file: render-top.webp
+    caption: Top view
     tag: render
+    date: 2026-12
     page_only: true
     alt: 3D render of the neuron chip test board from above
   - file: board-top.webp

@@ -41,6 +41,39 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kicad_sexpr import parse, kids, kid, prop  # noqa: E402
 
 
+NOT_VALUES = {"reference", "footprint", "datasheet", "description"}
+
+
+def hidden(p):
+    """KiCad 9+ writes (hide yes) on the property; older files put hide inside its (effects ...)."""
+    for c in p[3:]:
+        if isinstance(c, list) and c and c[0] == "hide" and (len(c) == 1 or c[1] == "yes"):
+            return True
+        if isinstance(c, list) and c and c[0] == "effects":
+            if "hide" in c or any(isinstance(e, list) and e[:2] == ["hide", "yes"] for e in c):
+                return True
+    return False
+
+
+PASSIVE = re.compile(r"^(R|C|L|FB)\d")
+
+
+def shown_value(sym):
+    """A part's value. Parts brought in from Altium keep the part number in Value and the value in
+    ALTIUM_VALUE; for passives that's the value as Altium wrote it, consistently spaced ("1 µF"), so it wins
+    for R, C and L. For other parts it can hold a spec instead (a TVS diode's capacitance), so those take the
+    first field drawn next to the symbol other than its reference: Value on a normal KiCad symbol, or
+    whichever field the sheet shows instead."""
+    alt = (prop(sym, "ALTIUM_VALUE") or "").strip()
+    if alt and alt not in ("*", "~") and PASSIVE.match(prop(sym, "Reference") or ""):
+        return alt
+    for p in kids(sym, "property"):
+        if len(p) > 2 and isinstance(p[1], str) and p[1].casefold() not in NOT_VALUES \
+                and str(p[2]).strip() not in ("", "~", "*") and not hidden(p):
+            return p[2].strip()
+    return prop(sym, "Value") or ""
+
+
 # symbol fields that may hold the manufacturer's part number, first match wins (--mfr-field adds to the front)
 MFR_FIELDS = ["Mfr. No.", "MPN", "Manufacturer Part Number", "Mfr_No", "MFR#", "Part Number", "LCSC"]
 
@@ -135,11 +168,6 @@ class Sheet:
             w, h = h, w
         return [w, h]
 
-    def title(self):
-        tb = kid(self.root, "title_block")
-        t = kid(tb, "title") if tb else None
-        return t[1] if t else None
-
     def children(self):
         out = []
         for s in kids(self.root, "sheet"):
@@ -202,10 +230,7 @@ class Sheet:
             core = place(body or pins, at, m)          # the drawn symbol (pins only if it has no drawing)
             c = bbox(core)
             a = bbox(core + place(pins, at, m), self.pad)  # hover area: symbol and pins, plus a margin
-            # KiCad's Altium import puts Altium's Comment (often the part number) in Value and keeps the real
-            # value in ALTIUM_VALUE ("270 R"), so that one wins when it's filled in
-            alt = (prop(s, "ALTIUM_VALUE") or "").strip()
-            value = alt if alt and alt not in ("*", "~") else (prop(s, "Value") or "")
+            value = shown_value(s)
             p = {"ref": ref, "value": value, "footprint": prop(s, "Footprint") or "",
                  "dot": [r2((c[0] + c[2]) / 2), r2((c[1] + c[3]) / 2)],
                  "rect": [r2(a[0]), r2(a[1]), r2(a[2] - a[0]), r2(a[3] - a[1])]}
@@ -403,7 +428,7 @@ def main():
         print(f"  {sid:24s} {len(parts):3d} parts, {len(entry['children'])} sheet symbols, {len(groups)} groups")
         return sid
 
-    root_id = walk(root, "/" + root_uuid, [], load(root).title() or "Top level", None)
+    root_id = walk(root, "/" + root_uuid, [], "Top level", None)  # every project's top sheet is called "Top level", whatever its title block says
     # root instance path is "/<root uuid>" in KiCad 7+; children are "/<root uuid>/<sheet uuid>/..."
     for s in sheets:
         if s["parent"] is None:

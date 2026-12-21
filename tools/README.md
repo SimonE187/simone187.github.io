@@ -57,7 +57,7 @@ Notes:
 - **The SVGs are slimmed:** KiCad writes every stroke of every letter as its own path; the tool merges them. It looks the same and is about a third smaller.
 - **Altium pick-and-place:** Center-X/Y is the middle of the outermost pads. Rename the drill files from `.TXT` to `.drl` and the outline from `.GM*` to `.GKO` before zipping the Gerbers (check which `.GM*` file holds the outline: for the test board it was `.GM`, and `.GKO` was empty).
 - **Altium boards, better part areas:** importing the Altium project into KiCad (File → Import Non-KiCad Project → Altium Project) also gives a `.kicad_pcb` with each footprint's courtyard. Pass that as `--pos` instead of the pick-and-place file, and every part gets its real outline instead of a guess from the package name. Its coordinates match Altium's Gerbers when they're exported with the relative origin.
-- **Altium schematics via KiCad:** the import keeps Altium's sheet template (border, title block, logo) as ordinary drawing items, so delete them before plotting. It also moves the Comment (often the part number) into Value and the real value into `ALTIUM_VALUE`, which the tool uses as the value.
+- **Altium schematics via KiCad:** the import keeps Altium's sheet template (border, title block, logo) as ordinary drawing items, so delete them before plotting. It also moves the Comment (often the part number) into Value and the real value into `ALTIUM_VALUE` or a field like `RESISTANCE`. For resistors, capacitors and inductors the tool uses `ALTIUM_VALUE`; for other parts (where `ALTIUM_VALUE` can be a spec, like a TVS diode's capacitance) it uses whichever field is shown next to the symbol on the sheet, other than the reference. The viewer writes resistor, capacitor and inductor values one way, with a space before the prefix and the unit added ("10 kΩ", "47 Ω", "100 nF", "6.8 µH"); the number and prefix stay as written.
 - **Parts must match:** a reference that's on the board and in the schematic can jump between the two; one that's only in one of them still works there.
 
 ## 4. Tidy the schematic for the web (optional, in KiCad)
@@ -66,7 +66,7 @@ The viewer reads these straight from the schematic:
 
 - **Hierarchical sheets.** Each sheet symbol can be hovered and opened. Clear names help (`Power_Input` reads better than `Sheet3`).
 - **Dashed rectangles with a title** around functional areas. Each becomes a group: hover shows its name, and a part's card names the group it's in ("Schematic, MCU · Clock").
-- **The title block.** The top sheet's title is its name in the breadcrumb.
+- **The top sheet** is always called "Top level" in the breadcrumb, whatever its title block says, so every project reads the same.
 
 ## 5. blocks.json: the chips and their write-ups
 

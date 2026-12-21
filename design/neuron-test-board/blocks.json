@@ -1,41 +1,41 @@
 [
   {
-    "id": "u-powersupply",
-    "title": "U PowerSupply",
+    "id": "power-supply",
+    "title": "Power Supply",
     "text": "",
     "schematic": [
       {
-        "sheet": "u_powersupply"
+        "sheet": "power_supply"
       }
     ]
   },
   {
-    "id": "u-usb",
-    "title": "U USB",
+    "id": "usb",
+    "title": "USB",
     "text": "",
     "schematic": [
       {
-        "sheet": "u_usb"
+        "sheet": "usb"
       }
     ]
   },
   {
-    "id": "u-mcu",
-    "title": "U MCU",
+    "id": "mcu",
+    "title": "MCU",
     "text": "",
     "schematic": [
       {
-        "sheet": "u_mcu"
+        "sheet": "mcu"
       }
     ]
   },
   {
-    "id": "u-dut",
-    "title": "U DUT",
+    "id": "device-under-test",
+    "title": "Device Under Test",
     "text": "",
     "schematic": [
       {
-        "sheet": "u_dut"
+        "sheet": "device_under_test"
       }
     ]
   }

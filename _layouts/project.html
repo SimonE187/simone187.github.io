@@ -65,7 +65,7 @@ layout: default
     {%- if page.design_intro %}
     <p>{{ page.design_intro | escape }}</p>
     {%- endif %}
-    <div class="design-viewer" data-src="{{ page.design | relative_url }}"{% if page.design_views %} data-views="{{ page.design_views | escape }}"{% endif %}></div>
+    <div class="design-viewer" data-src="{{ page.design | relative_url }}"{% if page.design_views %} data-views="{{ page.design_views | escape }}"{% endif %}{% if page.design_facts %} data-facts="{{ page.design_facts | jsonify | escape }}"{% endif %}></div>
   </section>
   {%- endif %}
 
