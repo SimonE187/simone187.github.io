@@ -1,0 +1,96 @@
+{
+  "name": "TSCU",
+  "corner_radius_mm": 5.0,
+  "finish": "gold",
+  "finish_stated": false,
+  "mask_color": "#1d5a2c",
+  "holes": 398,
+  "min_track_mm": 0.254,
+  "min_drill_mm": 0.31,
+  "layers": [
+    {
+      "file": "top-copper.svg",
+      "type": "copper",
+      "side": "top",
+      "label": "Top copper",
+      "source": "Gerber_TopLayer.GTL"
+    },
+    {
+      "file": "top-silkscreen.svg",
+      "type": "silkscreen",
+      "side": "top",
+      "label": "Top silkscreen",
+      "source": "Gerber_TopSilkscreenLayer.GTO"
+    },
+    {
+      "file": "top-soldermask.svg",
+      "type": "soldermask",
+      "side": "top",
+      "label": "Top mask",
+      "source": "Gerber_TopSolderMaskLayer.GTS"
+    },
+    {
+      "file": "inner1-copper.svg",
+      "type": "copper",
+      "side": "inner",
+      "label": "Inner 1",
+      "source": "Gerber_InnerLayer1.G1"
+    },
+    {
+      "file": "inner2-copper.svg",
+      "type": "copper",
+      "side": "inner",
+      "label": "Inner 2",
+      "source": "Gerber_InnerLayer2.G2"
+    },
+    {
+      "file": "bottom-copper.svg",
+      "type": "copper",
+      "side": "bottom",
+      "label": "Bottom copper",
+      "source": "Gerber_BottomLayer.GBL"
+    },
+    {
+      "file": "bottom-silkscreen.svg",
+      "type": "silkscreen",
+      "side": "bottom",
+      "label": "Bottom silkscreen",
+      "source": "Gerber_BottomSilkscreenLayer.GBO"
+    },
+    {
+      "file": "bottom-soldermask.svg",
+      "type": "soldermask",
+      "side": "bottom",
+      "label": "Bottom mask",
+      "source": "Gerber_BottomSolderMaskLayer.GBS"
+    },
+    {
+      "file": "drill-1.svg",
+      "type": "drill",
+      "side": "all",
+      "label": "Drills",
+      "source": "Drill_NPTH_Through.DRL"
+    },
+    {
+      "file": "drill-2.svg",
+      "type": "drill",
+      "side": "all",
+      "label": "Drills",
+      "source": "Drill_PTH_Through.DRL"
+    },
+    {
+      "file": "drill-3.svg",
+      "type": "drill",
+      "side": "all",
+      "label": "Drills",
+      "source": "Drill_PTH_Through_Via.DRL"
+    },
+    {
+      "file": "outline.svg",
+      "type": "outline",
+      "side": "all",
+      "label": "Outline",
+      "source": "Gerber_BoardOutlineLayer.GKO"
+    }
+  ]
+}

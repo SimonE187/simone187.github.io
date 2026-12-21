@@ -133,9 +133,12 @@
   // A value that already has its unit (or ends in R for ohms) is tidied on any part; a bare one only on R, C or L
   // parts, and on a capacitor or inductor only with a prefix, since a bare "47" there could mean pF.
   var NICE = /^(\d+(?:[.,]\d+)?)\s*(meg|MEG|[pnu\u00b5\u03bcmkKMG])?\s*(R|\u03a9|[Oo]hms?|F|H)?$/;
+  // A prefix standing in for the decimal point is written out on R, C and L: "1k3" -> "1.3 kΩ", "4R7" -> "4.7 Ω".
   var UNIT_OF = { R: '\u03a9', C: 'F', L: 'H' };
   function niceValue(v, ref) {
-    var s = String(v || '').trim(), m = NICE.exec(s);
+    var s = String(v || '').trim(), mid = /^[RCL]\d/.test(ref || '') && /^(\d+)([pnu\u00b5\u03bcmkKMRr])(\d+)$/.exec(s);
+    if (mid) s = mid[1] + '.' + mid[3] + mid[2].replace('r', 'R');
+    var m = NICE.exec(s);
     if (!m) return v || '';
     var kind = (/^([RCL])\d/.exec(ref || '') || [])[1], pre = m[2] || '', unit;
     if (m[3]) unit = /^[FH]$/.test(m[3]) ? m[3] : '\u03a9';
@@ -325,7 +328,8 @@
         q._g = { area: a, dot: centroid(a), manual: true };
       } else {
         var b = q.box || [q.x - 1.25, q.y - 1.25, q.x + 1.25, q.y + 1.25];
-        q._g = { area: [[X(b[0]), Y(b[3])], [X(b[2]), Y(b[3])], [X(b[2]), Y(b[1])], [X(b[0]), Y(b[1])]],
+        q._g = { area: q.poly ? q.poly.map(function (p) { return [X(p[0]), Y(p[1])]; }) // a part placed at an angle
+          : [[X(b[0]), Y(b[3])], [X(b[2]), Y(b[3])], [X(b[2]), Y(b[1])], [X(b[0]), Y(b[1])]],
           dot: q.dot ? [X(q.dot[0]), Y(q.dot[1])] : [X(q.x), Y(q.y)], manual: false };
       }
     }
@@ -407,7 +411,7 @@
           it.sch.push({ sheet: s.sheet || self.rootSheet, pts: s.poly || rectPts(s.rect), kind: 'shape' });
         } else if (s.sheet) {
           var c = findChild(s.sheet);
-          if (c) { it.sch.push({ sheet: c.parent.id, pts: rectPts(c.child.rect), kind: 'sheet' }); used['c:' + s.sheet] = 1; }
+          if (c) { it.sch.push({ sheet: c.parent.id, pts: rectPts(c.child.rect), kind: 'sheet', name: c.child.name }); used['c:' + s.sheet] = 1; }
           if (self.sheetById(s.sheet)) { it.opens = s.sheet; addParts(it, self.refsUnder(s.sheet)); }
         }
       });
@@ -436,7 +440,7 @@
     var self = this, tab = opts.tab || this.tab, out = [];
     if (tab === 'schematic') {
       var sid = (opts.sheet || this.sheet || {}).id;
-      it.sch.forEach(function (s) { if (s.sheet === sid) out.push({ pts: s.pts, kind: s.kind }); });
+      it.sch.forEach(function (s) { if (s.sheet === sid) out.push({ pts: s.pts, kind: s.kind, name: s.name }); });
       return out;
     }
     if (!this.board) return out;
@@ -451,6 +455,19 @@
     });
     return out;
   };
+  // For a sheet that's in the data but has no drawing on this page (a top-level schematic with only its blocks shown):
+  // the drawn sheet above it, and the block or sheet symbol there that stands for it. null when the sheet has its own drawing.
+  Viewer.prototype.symbolOf = function (id) {
+    var s = this.sheetById(id), last = null;
+    if (!s || s.file) return null;
+    for (var guard = 0; s && !s.file && guard < 20; guard++) { last = s.id; s = this.parentOf(s.id); }
+    var item = s && this.items.filter(function (x) { return x.opens === last; })[0];
+    return item ? { sheet: s, item: item } : null;
+  };
+  Viewer.prototype.sheetName = function (id) { // what to call a sheet: its block's title when only the block is shown
+    var up = this.symbolOf(id), s = this.sheetById(id);
+    return up ? up.item.title : (s && s.title) || id;
+  };
   Viewer.prototype.where = function (it) {
     var w = [], self = this, onSide = { top: 0, bottom: 0 };
     it.board.forEach(function (b) { if (b.side === 'both') { onSide.top++; onSide.bottom++; } else onSide[b.side]++; });
@@ -462,6 +479,8 @@
     if (it.kind === 'part') { // a part: its sheet, and the dashed area it sits in, which the link zooms to (no area: the whole sheet)
       it.part.sch.forEach(function (s) {
         if (seen[s.sheet] || !self.sch) return; seen[s.sheet] = 1;
+        var up = self.symbolOf(s.sheet);
+        if (up) { w.push({ tab: 'schematic', sheet: up.sheet, block: up.item, label: 'Schematic, ' + self.sheetName(s.sheet) }); return; }
         var sh = self.sheetById(s.sheet), g = ((sh && sh.groups) || []).filter(function (g) {
           var R = g.rect; return s.dot[0] >= R[0] && s.dot[0] <= R[0] + R[2] && s.dot[1] >= R[1] && s.dot[1] <= R[1] + R[3];
         })[0];
@@ -477,7 +496,7 @@
     return w;
   };
   Viewer.prototype.isHere = function (w) {
-    return w.tab === 'board' ? (this.tab !== 'schematic' && this.side === w.side) : (this.tab === 'schematic' && this.sheet === w.sheet);
+    return w.tab === 'board' ? (this.tab !== 'schematic' && this.side === w.side) : !w.block && (this.tab === 'schematic' && this.sheet === w.sheet);
   };
   // ---------------------------------------------------------------- board
   Viewer.prototype.buildBoard = function (texts) {
@@ -717,9 +736,8 @@
   };
   Viewer.prototype.buildFacts = function () {
     var c = this.cfg, W = this.board.W / 1000, H = this.board.H / 1000, facts = h('ul', 'dv-facts', this.root);
-    var bottom = this.boardParts.filter(function (p) { return p.side === 'bottom'; }).length;
     [[r1(W) + ' × ' + r1(H), ' mm'], [this.coppers().length + '', ' layers'],
-      this.boardParts.length ? [this.boardParts.length + '', ' parts' + (bottom ? ', ' + bottom + ' on the bottom' : '')] : null,
+      this.boardParts.length ? [this.boardParts.length + '', ' parts'] : null,
       c.finish_stated ? [(FINISH[c.finish] || FINISH.gold)[1], ' finish'] : null].forEach(function (f) { // only when the build was told it
       if (!f) return;
       var li = h('li', null, facts); h('b', null, li, f[0]); li.appendChild(document.createTextNode(f[1]));
@@ -730,7 +748,7 @@
   Viewer.prototype.whereLabel = function (r) {
     var self = this, bits = [];
     if (r.board && this.board) bits.push(r.board.side);
-    r.sch.forEach(function (s) { var sh = self.sheetById(s.sheet); var t = (sh && sh.title) || s.sheet; if (bits.indexOf(t) < 0) bits.push(t); });
+    r.sch.forEach(function (s) { var t = self.sheetName(s.sheet); if (bits.indexOf(t) < 0) bits.push(t); });
     return bits.join(' · ');
   };
   Viewer.prototype.buildSearch = function () {
@@ -782,13 +800,13 @@
     var it = this.partItem(ref), r = this.refs[ref]; if (!it) return;
     if (navigate) {
       var onBoard = r.board && this.board && (this.allows('board') || this.allows('layers'));
-      var inSch = r.sch.length && this.sch;
+      var drawn = r.sch.filter(function (s) { return (this.sheetById(s.sheet) || {}).file; }, this), inSch = drawn.length && this.sch;
       if (this.tab === 'schematic' ? (!inSch && onBoard) : (!onBoard && inSch)) this.tab = this.tab === 'schematic' ? (this.allows('board') ? 'board' : 'layers') : 'schematic';
       if (this.tab !== 'schematic' && onBoard) { this.side = r.board.side; this.render(); }
       else if (inSch) {
         var here = r.sch.filter(function (s) { return s.sheet === (this.sheet || {}).id; }, this)[0];
         this.syncUI();
-        if (!here) this.showSheet(this.sheetById(r.sch[0].sheet)); else this.showSheet(this.sheet, true);
+        if (!here) this.showSheet(this.sheetById(drawn[0].sheet)); else this.showSheet(this.sheet, true);
       }
     }
     if (this.searchInput) this.searchInput.value = ref;
@@ -844,8 +862,9 @@
       b.setAttribute('aria-pressed', String(self.selected === it));
       if (ctx === it && self.selected !== it) b.classList.add('is-context');
       b.addEventListener('click', function () { self.select(self.selected === it ? null : it, true); });
-      b.addEventListener('mouseenter', function () { self.setHover(it); });
-      b.addEventListener('mouseleave', function () { self.setHover(null); });
+      // mouse only: a tap also counts as "entering" the chip, but never as leaving it, so its parts would stay marked
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') self.setHover(it); });
+      b.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') self.setHover(null); });
     });
     this.renderInfo();
     this.renderCard();
@@ -895,6 +914,7 @@
   // To the board: flip to the side and bring the part or block into view, without zooming.
   Viewer.prototype.goTo = function (w, it) {
     if (w.open) return this.openSheet(it.opens);
+    if (w.block) { this.tab = 'schematic'; this.syncUI(); this.showSheet(w.sheet); this.select(w.block, true); return; }
     if (w.tab === 'board') { if (this.tab === 'schematic') this.tab = this.allows('board') ? 'board' : 'layers'; this.side = w.side; this.render(); }
     else { this.tab = 'schematic'; this.syncUI(); this.showSheet(w.sheet); this.renderBlocks(); }
     var p = this.pane();
@@ -1088,7 +1108,9 @@
       var on = it === block, hv = it === hovBlock;
       (sch ? self.shapesFor(it) : self.shapesFor(it, { manualOnly: true })).forEach(function (s) {
         var bb = bbox([s.pts]), cx = bb.x + badge * 1.3, cy = bb.y + badge * 1.3;
-        if (sch && s.kind === 'sheet') { cx = bb.x + bb.w - badge; cy = bb.y - badge * 1.5; } // above the symbol, clear of pins and name
+        if (sch && s.kind === 'sheet') { // above the symbol, clear of its pins and of its name (about 1.02 mm a letter in KiCad's text)
+          cx = Math.max(bb.x + bb.w - badge, bb.x + 1.02 * (s.name || '').length + badge * 1.25); cy = bb.y - badge * 1.5;
+        }
         el('circle', { cx: cx, cy: cy, r: badge, 'class': 'dv-badge' + (on ? ' is-on' : hv ? ' is-hover' : '') }, o);
         el('text', { x: cx, y: cy, 'font-size': badge * 1.15, 'text-anchor': 'middle', 'dominant-baseline': 'central',
           'class': 'dv-badge-text' + (on ? ' is-on' : hv ? ' is-hover' : '') }, o).textContent = String(it.n);
@@ -1243,13 +1265,25 @@
           self.lastTap = dbl ? null : { t: now, x: e.clientX, y: e.clientY };
           if (self.draft && self.draft.mode === 'poly' && !self.draft.done && self.draft.pane === pane) {
             if (dbl) self.closePoly(); else { self.draft.pts.push([start.b.x, start.b.y]); self.renderOverlay(); self.updateDraftHint(); }
-          } else if (!(start.hd && start.hd.kind !== 'move')) self.tap(start.b, pane, start.type !== 'mouse', dbl);
+          } else if (!(start.hd && start.hd.kind !== 'move')) {
+            self._tapped = start.type === 'touch';
+            self.tap(start.b, pane, start.type !== 'mouse', dbl);
+          }
         }
         start = null;
       }
     };
     svg.addEventListener('pointerup', end);
     svg.addEventListener('pointercancel', end);
+    // After a tap the browser sends a click to whatever is under the finger by then, which can be a link on the card the
+    // tap has just opened. The tap is already dealt with on pointerup, so that click is called off.
+    svg.addEventListener('touchend', function (e) {
+      if (!self._tapped) return;
+      self._tapped = false;
+      if (e.cancelable) e.preventDefault();
+      var f = document.activeElement; // calling off the click also keeps the focus where it was: close the search's keyboard here
+      if (f && f !== document.body && self.root.contains(f)) f.blur();
+    }, { passive: false });
     // On Linux the browser's menu opens as soon as the right button goes down, before a drag can be told from a click,
     // so it's switched off over the drawing. Middle-drag shouldn't start the browser's autoscroll either.
     svg.addEventListener('contextmenu', function (e) { e.preventDefault(); });
@@ -1266,6 +1300,7 @@
     }, { passive: false });
   };
   Viewer.prototype.tap = function (p, pane, touch, dbl) {
+    if (touch) this.hover = null; // a finger doesn't hover
     var it = this.hit(p, pane, touch);
     if (it && dbl && it.opens && this.tab === 'schematic') { this.openSheet(it.opens); return; }
     if (dbl && !(it && it.kind === 'part') && this.goUp()) return;
@@ -1356,8 +1391,12 @@
     var q = it.part.board; if (!q || q.side !== this.side) return null;
     var sh = shapeOf(this.areas[q.ref]);
     if (!sh) { // the estimate, as a rectangle to start from
-      this.partGeom(q); var b = bbox([q._g.area]);
-      sh = { kind: 'rect', cx: (b.x + b.w / 2) / 1000, cy: (b.y + b.h / 2) / 1000, w: b.w / 1000, h: b.h / 1000, rot: 0 };
+      this.partGeom(q); var b = bbox([q._g.area]), g = q._g.area;
+      if (q.poly) { // at an angle: the same rectangle, turned
+        var a = Math.atan2(g[1][1] - g[0][1], g[1][0] - g[0][0]) * 180 / Math.PI;
+        sh = { kind: 'rect', cx: (b.x + b.w / 2) / 1000, cy: (b.y + b.h / 2) / 1000, w: Math.hypot(g[1][0] - g[0][0], g[1][1] - g[0][1]) / 1000,
+          h: Math.hypot(g[2][0] - g[1][0], g[2][1] - g[1][1]) / 1000, rot: Math.round(a) };
+      } else sh = { kind: 'rect', cx: (b.x + b.w / 2) / 1000, cy: (b.y + b.h / 2) / 1000, w: b.w / 1000, h: b.h / 1000, rot: 0 };
     }
     return { ref: q.ref, q: q, shape: sh, manual: !!this.areas[q.ref] };
   };

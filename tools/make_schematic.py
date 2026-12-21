@@ -25,6 +25,8 @@ Options:
                                    (KiCad: File > Plot, SVG, theme "Portfolio light", drawing sheet off,
                                    Plot All Pages). --svg-light alone is enough: the dark set is derived.
     --mfr-field NAME               symbol field with the manufacturer part number (default "Mfr. No." and others)
+    --imported                     the parts come from another tool's library: see imported_value()
+    --value PART=VALUE             value for every part with this part number (repeat for more)
     --line-scale N                 make lines and text N times thicker than KiCad draws them (default 1)
 
 Tested with KiCad 7 files; KiCad 8-10 files use the same structure.
@@ -75,7 +77,28 @@ def shown_value(sym):
 
 
 # symbol fields that may hold the manufacturer's part number, first match wins (--mfr-field adds to the front)
-MFR_FIELDS = ["Mfr. No.", "MPN", "Manufacturer Part Number", "Mfr_No", "MFR#", "Part Number", "LCSC"]
+MFR_FIELDS = ["Mfr. No.", "MPN", "Manufacturer Part Number", "Manufacturer Part", "Mfr_No", "MFR#", "Part Number", "LCSC"]
+
+
+RATING = re.compile(r"^(?:FUSE\s+)?(\d+(?:\.\d+)?)\s*([kMGm]?)(Hz|A)$", re.I)
+HEADER = re.compile(r"^HDR-\w-[\d.]+_(\d+)x(\d+)$", re.I)
+
+
+def imported_value(ref, value, mfr):
+    """--imported: (value, part number) for a part from another tool's library, where Value is often the library's
+    own name for the part ("D_5A", "FERRIT").
+      - resistors and capacitors keep their value and get no part number (only a few of them have one)
+      - a rating stays the value, written like the others: "20MHz" -> "20 MHz", "FUSE 1A" -> "1 A"
+      - other parts show their part number; one without a part number keeps its value ("HDR-M-2.54_1x2" -> "1×2 pin header")"""
+    if re.match(r"^[RC]\d", ref):
+        return value, None
+    m = RATING.match(value)
+    if m:
+        return f"{m.group(1)} {m.group(2)}{m.group(3)}", mfr
+    if mfr:
+        return mfr, mfr
+    m = HEADER.match(value)
+    return (f"{m.group(1)}\u00d7{m.group(2)} pin header" if m else value), None
 
 
 def num(v):
@@ -150,6 +173,8 @@ def r2(v):
 class Sheet:
     pad = 1.27                      # hover margin around a symbol, mm (the area is never drawn)
     mfr_fields = MFR_FIELDS
+    imported = False
+    values = {}                     # part number -> value, for parts whose symbol doesn't have one (--value)
 
     def __init__(self, path_file):
         self.file = Path(path_file)
@@ -234,9 +259,13 @@ class Sheet:
             p = {"ref": ref, "value": value, "footprint": prop(s, "Footprint") or "",
                  "dot": [r2((c[0] + c[2]) / 2), r2((c[1] + c[3]) / 2)],
                  "rect": [r2(a[0]), r2(a[1]), r2(a[2] - a[0]), r2(a[3] - a[1])]}
-            mfr = next((prop(s, f) for f in self.mfr_fields if prop(s, f)), None)
-            if mfr and mfr.strip() not in ("", "~"):
-                p["mfr"] = mfr.strip()
+            mfr = (next((prop(s, f) for f in self.mfr_fields if prop(s, f)), None) or "").strip()
+            mfr = "" if mfr == "~" else mfr
+            if self.imported:
+                p["value"], mfr = imported_value(ref, value, mfr)
+            if mfr:
+                p["mfr"] = mfr
+                p["value"] = self.values.get(mfr, p["value"])
             dnp = kid(s, "dnp")
             if dnp and len(dnp) > 1 and dnp[1] == "yes":
                 p["dnp"] = True
@@ -365,12 +394,18 @@ def main():
     ap.add_argument("--kicad-cli", default="kicad-cli")
     ap.add_argument("--svg-light")
     ap.add_argument("--svg-dark")
+    ap.add_argument("--value", action="append", default=[], metavar="PART=VALUE",
+                    help='value for every part with this part number, e.g. "74479775233=3.3 \u00b5H"')
+    ap.add_argument("--imported", action="store_true",
+                    help="parts come from another tool's library: show part numbers instead of library names")
     ap.add_argument("--line-scale", type=float, default=1.0,
                     help="multiply line and text stroke widths in the SVGs (default 1: KiCad's widths)")
     ap.add_argument("--mfr-field", action="append", default=[],
                     help='symbol field holding the part number (default: tries "Mfr. No.", "MPN", ...)')
     a = ap.parse_args()
     Sheet.mfr_fields = a.mfr_field + MFR_FIELDS
+    Sheet.imported = a.imported
+    Sheet.values = dict(v.split("=", 1) for v in a.value)
 
     root = Path(a.root).resolve()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)

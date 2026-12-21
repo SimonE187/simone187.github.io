@@ -34,6 +34,10 @@ python3 tools/build_project.py --kicad path/to/board.kicad_pro --out design/<pro
 
 # Board from Altium or EasyEDA, schematic from KiCad
 python3 tools/build_project.py --gerbers gerbers.zip --pos pick-place.csv --schematic path/to/top.kicad_sch --out design/<project>
+
+# Finished board imported into KiCad, showing only its top-level sheet (the TSCU)
+python3 tools/build_project.py --gerbers gerbers.zip --pos board.kicad_pcb --schematic top.kicad_sch \
+    --svg-light folder-with-only-the-top-sheet --imported --value "74479775233=3.3 µH" --name TSCU --out design/tscu
 ```
 
 It prints what it found (sheets, groups, parts, layers) and writes:
@@ -58,6 +62,12 @@ Notes:
 - **Altium pick-and-place:** Center-X/Y is the middle of the outermost pads. Rename the drill files from `.TXT` to `.drl` and the outline from `.GM*` to `.GKO` before zipping the Gerbers (check which `.GM*` file holds the outline: for the test board it was `.GM`, and `.GKO` was empty).
 - **Altium boards, better part areas:** importing the Altium project into KiCad (File → Import Non-KiCad Project → Altium Project) also gives a `.kicad_pcb` with each footprint's courtyard. Pass that as `--pos` instead of the pick-and-place file, and every part gets its real outline instead of a guess from the package name. Its coordinates match Altium's Gerbers when they're exported with the relative origin.
 - **Altium schematics via KiCad:** the import keeps Altium's sheet template (border, title block, logo) as ordinary drawing items, so delete them before plotting. It also moves the Comment (often the part number) into Value and the real value into `ALTIUM_VALUE` or a field like `RESISTANCE`. For resistors, capacitors and inductors the tool uses `ALTIUM_VALUE`; for other parts (where `ALTIUM_VALUE` can be a spec, like a TVS diode's capacitance) it uses whichever field is shown next to the symbol on the sheet, other than the reference. The viewer writes resistor, capacitor and inductor values one way, with a space before the prefix and the unit added ("10 kΩ", "47 Ω", "100 nF", "6.8 µH"); the number and prefix stay as written.
+- **`--imported`**, for KiCad files imported from another tool whose footprints have no proper courtyards and whose Value often holds a library name:
+  - Part areas come from the pads and the silkscreen, turned with the part when it's placed at an angle. Loose pads and holes are left out.
+  - Resistors and capacitors show only their value. Other parts show their "Manufacturer Part" field, except a rating like 20 MHz or 1 A, which stays the value.
+- **`--value "part number=value"`** gives every part with that part number a value, when its symbol only has the part number.
+- **Only the top sheet:** put only its SVG in the `--svg-light` folder. The sheets below still tell the viewer which parts belong to which block, but they aren't drawn, and a part's "Schematic" link goes to its block on the top sheet.
+- **References without a number** ("CAN", "AIR+") become "CAN1" and "AIR+1" in KiCad's schematic. The build gives them the board's names again.
 - **Parts must match:** a reference that's on the board and in the schematic can jump between the two; one that's only in one of them still works there.
 
 ## 4. Tidy the schematic for the web (optional, in KiCad)

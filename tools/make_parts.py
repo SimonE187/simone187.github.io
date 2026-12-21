@@ -15,6 +15,10 @@ Input is either:
     from the package name (e.g. 0603, SOIC-8, L10.3-W7.5) and marked "est". The viewer only uses the outline
     as a hidden hover area; where it's wrong, draw the right one on the page with ?edit (part-areas.json).
 
+--imported is for a .kicad_pcb that KiCad imported from another tool, where the courtyards only surround the solder
+pads: the outline is then the pads plus what's drawn on the silkscreen (or the drawings layer), and loose pads and
+holes that the import turned into footprints are left out.
+
 The Gerbers and the parts must use the same origin, or the parts will sit in the wrong place.
 """
 import argparse, csv, io, json, math, re, sys
@@ -34,7 +38,7 @@ ALIASES = {
     "side": ["side", "layer", "tb"],
 }
 # footprint fields that may hold the part number (KiCad copies symbol fields onto footprints), also CSV columns
-MFR_FIELDS = ["Mfr. No.", "MPN", "Manufacturer Part Number", "Mfr_No", "MFR#", "Part Number", "LCSC"]
+MFR_FIELDS = ["Mfr. No.", "MPN", "Manufacturer Part Number", "Manufacturer Part", "Mfr_No", "MFR#", "Part Number", "LCSC"]
 ALIASES["mfr"] = [n.lower() for n in MFR_FIELDS]
 CHIP = {"01005": (0.4, 0.2), "0201": (0.6, 0.3), "0402": (1.0, 0.5), "0603": (1.6, 0.8), "0805": (2.0, 1.25),
         "1206": (3.2, 1.6), "1210": (3.2, 2.5), "1812": (4.5, 3.2), "2010": (5.0, 2.5), "2512": (6.4, 3.2)}
@@ -140,7 +144,57 @@ def from_csv(path):
     return parts
 
 
-def from_kicad_pcb(path, origin):
+LOOSE = re.compile(r"^(Pad|Hole)_gge\d")  # loose pads and holes, which KiCad imports as footprints of their own
+
+
+def arc_points(s, m, e):
+    """points along the arc from s through m to e, so its bulge counts and not just its ends"""
+    (x1, y1), (x2, y2), (x3, y3) = s, m, e
+    d = 2 * (x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2))
+    if abs(d) < 1e-9:
+        return [s, m, e]
+    q1, q2, q3 = x1 * x1 + y1 * y1, x2 * x2 + y2 * y2, x3 * x3 + y3 * y3
+    cx = (q1 * (y2 - y3) + q2 * (y3 - y1) + q3 * (y1 - y2)) / d
+    cy = (q1 * (x3 - x2) + q2 * (x1 - x3) + q3 * (x2 - x1)) / d
+    r, a0 = math.hypot(x1 - cx, y1 - cy), math.atan2(y1 - cy, x1 - cx)
+    turn = lambda y, x: (math.atan2(y - cy, x - cx) - a0) % (2 * math.pi)
+    am, ae = turn(y2, x2), turn(y3, x3)
+    sweep = ae if am <= ae else ae - 2 * math.pi
+    return [(cx + r * math.cos(a0 + sweep * i / 24), cy + r * math.sin(a0 + sweep * i / 24)) for i in range(25)]
+
+
+def drawn_outline(fp, angle):
+    """(x0, y0, x1, y1) around a footprint's pads and drawn body, in the footprint's own coordinates"""
+    pts = []
+    for g in fp[2:]:
+        if not isinstance(g, list):
+            continue
+        xy = lambda k: (float(kid(g, k)[1]), float(kid(g, k)[2]))
+        lay = kid(g, "layer")
+        if g[0] == "pad" and kid(g, "at") and kid(g, "size"):
+            at, sz = kid(g, "at"), kid(g, "size")
+            a = math.radians(float(at[3]) - angle) if len(at) > 3 else math.radians(-angle)
+            hw, hh = float(sz[1]) / 2, float(sz[2]) / 2
+            w, h = abs(hw * math.cos(a)) + abs(hh * math.sin(a)), abs(hw * math.sin(a)) + abs(hh * math.cos(a))
+            px, py = float(at[1]), float(at[2])
+            pts += [(px - w, py - h), (px + w, py + h)]
+        elif g[0].startswith("fp_") and lay and (lay[1].endswith((".SilkS", ".Silkscreen")) or lay[1] == "Dwgs.User"):
+            if g[0] == "fp_circle":
+                c, e = xy("center"), xy("end"); r = math.dist(c, e)
+                pts += [(c[0] - r, c[1] - r), (c[0] + r, c[1] + r)]
+            elif g[0] == "fp_arc" and kid(g, "mid"):
+                pts += arc_points(xy("start"), xy("mid"), xy("end"))
+            elif g[0] in ("fp_line", "fp_rect"):
+                pts += [xy("start"), xy("end")]
+            elif g[0] == "fp_poly":
+                pts += [(float(p[1]), float(p[2])) for p in kids(kid(g, "pts") or [], "xy")]
+    if not pts:
+        return None
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def from_kicad_pcb(path, origin, imported=False):
     root = parse(read_text(path))
     setup = kid(root, "setup")
     aux = kid(setup, "aux_axis_origin") if setup else None
@@ -156,7 +210,7 @@ def from_kicad_pcb(path, origin):
         for t in kids(fp, "fp_text"):  # KiCad 7 and older
             if t[1] == "reference": ref = t[2]
             if t[1] == "value": val = t[2]
-        if not ref or ref.startswith("#") or ref in ("REF**",):
+        if not ref or ref.startswith("#") or ref in ("REF**",) or (imported and LOOSE.match(ref)):
             continue
         ca, sa = math.cos(A), math.sin(A)
         def to_board(lx, ly):  # footprint-local -> board (KiCad rotates counter-clockwise on screen)
@@ -180,7 +234,11 @@ def from_kicad_pcb(path, origin):
                     for dx, dy in ((-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)):
                         rx, ry = dx * math.cos(pr) + dy * math.sin(pr), -dx * math.sin(pr) + dy * math.cos(pr)
                         pads.append(to_board(px + rx, py + ry))
-        pts = cy or pads or [(X - 1, Y - 1), (X + 1, Y + 1)]
+        pts, corners = cy or pads or [(X - 1, Y - 1), (X + 1, Y + 1)], None
+        if imported:
+            b = drawn_outline(fp, math.degrees(A))
+            if b:
+                pts = corners = [to_board(*q) for q in ((b[0], b[1]), (b[2], b[1]), (b[2], b[3]), (b[0], b[3]))]
         xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
         cad = lambda x, y: (round(x - ox, 3), round(-(y - oy), 3))  # board y points down; Gerber/CAD y points up
         x0, y1 = cad(min(xs), min(ys)); x1, y0 = cad(max(xs), max(ys))
@@ -189,6 +247,8 @@ def from_kicad_pcb(path, origin):
                 "x": cx, "y": cyy, "rot": round(math.degrees(A), 1), "side": side, "box": [x0, y0, x1, y1],
                 # the footprint's origin can be pin 1 (connectors, headers), so the dot goes in the middle of its outline
                 "dot": [round((x0 + x1) / 2, 3), round((y0 + y1) / 2, 3)]}
+        if corners and abs(math.degrees(A)) % 90 > 0.5:  # placed at an angle: the turned outline, not the upright box around it
+            part["poly"] = [list(cad(*q)) for q in corners]
         mfr = next((prop(fp, f) for f in MFR_FIELDS if prop(fp, f)), None)
         if mfr and mfr.strip() not in ("", "~"):
             part["mfr"] = mfr.strip()
@@ -202,8 +262,10 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--origin", choices=["aux", "page"], default="aux",
                     help=".kicad_pcb only: measure from the drill/place origin (default) or the page origin")
+    ap.add_argument("--imported", action="store_true",
+                    help=".kicad_pcb only: it was imported from another tool, so take outlines from the pads and silkscreen")
     a = ap.parse_args()
-    parts = from_kicad_pcb(a.input, a.origin) if a.input.endswith(".kicad_pcb") else from_csv(a.input)
+    parts = from_kicad_pcb(a.input, a.origin, a.imported) if a.input.endswith(".kicad_pcb") else from_csv(a.input)
     parts.sort(key=lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", p["ref"])])
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(parts, separators=(",", ":")).replace("},{", "},\n{"))
