@@ -1,0 +1,42 @@
+[
+  {
+    "id": "u-powersupply",
+    "title": "U PowerSupply",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "u_powersupply"
+      }
+    ]
+  },
+  {
+    "id": "u-usb",
+    "title": "U USB",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "u_usb"
+      }
+    ]
+  },
+  {
+    "id": "u-mcu",
+    "title": "U MCU",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "u_mcu"
+      }
+    ]
+  },
+  {
+    "id": "u-dut",
+    "title": "U DUT",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "u_dut"
+      }
+    ]
+  }
+]

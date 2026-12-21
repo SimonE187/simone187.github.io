@@ -25,15 +25,17 @@ from kicad_sexpr import parse, kids, kid, prop  # noqa: E402
 
 ALIASES = {
     "ref": ["ref", "designator", "reference", "refdes"],
-    "value": ["val", "value", "comment"],
+    "value": ["val", "value"],
+    "comment": ["comment"],  # Altium: the part name, used when Value is empty (ICs, connectors)
     "package": ["package", "footprint"],
     "x": ["posx", "mid x", "center-x(mm)", "center-x(mil)", "center-x", "x"],
     "y": ["posy", "mid y", "center-y(mm)", "center-y(mil)", "center-y", "y"],
     "rot": ["rot", "rotation"],
     "side": ["side", "layer", "tb"],
 }
-# footprint fields that may hold the part number (KiCad copies symbol fields onto footprints)
+# footprint fields that may hold the part number (KiCad copies symbol fields onto footprints), also CSV columns
 MFR_FIELDS = ["Mfr. No.", "MPN", "Manufacturer Part Number", "Mfr_No", "MFR#", "Part Number", "LCSC"]
+ALIASES["mfr"] = [n.lower() for n in MFR_FIELDS]
 CHIP = {"01005": (0.4, 0.2), "0201": (0.6, 0.3), "0402": (1.0, 0.5), "0603": (1.6, 0.8), "0805": (2.0, 1.25),
         "1206": (3.2, 1.6), "1210": (3.2, 2.5), "1812": (4.5, 3.2), "2010": (5.0, 2.5), "2512": (6.4, 3.2)}
 NAMED = [(r"SOT-?223", (6.5, 7.0)), (r"SOT-?23-?[56]", (2.9, 2.8)), (r"SOT-?23|SOT-?323", (2.9, 2.4)),
@@ -43,13 +45,17 @@ NAMED = [(r"SOT-?223", (6.5, 7.0)), (r"SOT-?23-?[56]", (2.9, 2.8)), (r"SOT-?23|S
 
 
 def read_text(path):
+    # UTF-16 only when the file starts with its byte-order mark: almost any file decodes as UTF-16 without an error.
+    # Altium on Windows writes its older Windows encoding (cp1252) when a description has ±, µ or °.
     raw = Path(path).read_bytes()
-    for enc in ("utf-8-sig", "utf-16", "latin-1"):
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16")
+    for enc in ("utf-8-sig", "cp1252"):
         try:
             return raw.decode(enc)
         except UnicodeDecodeError:
             continue
-    return raw.decode("utf-8", "ignore")
+    return raw.decode("latin-1")
 
 
 def num(v, default_unit="mm"):
@@ -120,8 +126,10 @@ def from_csv(path):
         side = "bottom" if g("side").lower().startswith("b") else "top"
         rot = num(g("rot")) or 0.0
         x, y = num(g("x"), unit), num(g("y"), unit)
-        p = {"ref": g("ref"), "value": g("value"), "package": g("package"),
+        p = {"ref": g("ref"), "value": g("value") or g("comment"), "package": g("package"),
              "x": round(x, 3), "y": round(y, 3), "rot": rot, "side": side}
+        if g("mfr"):
+            p["mfr"] = g("mfr")
         size = estimate(p["package"], p["value"])
         w, h = size if size else (2.5, 2.5)
         if round(rot) % 180 == 90:

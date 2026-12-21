@@ -202,7 +202,11 @@ class Sheet:
             core = place(body or pins, at, m)          # the drawn symbol (pins only if it has no drawing)
             c = bbox(core)
             a = bbox(core + place(pins, at, m), self.pad)  # hover area: symbol and pins, plus a margin
-            p = {"ref": ref, "value": prop(s, "Value") or "", "footprint": prop(s, "Footprint") or "",
+            # KiCad's Altium import puts Altium's Comment (often the part number) in Value and keeps the real
+            # value in ALTIUM_VALUE ("270 R"), so that one wins when it's filled in
+            alt = (prop(s, "ALTIUM_VALUE") or "").strip()
+            value = alt if alt and alt not in ("*", "~") else (prop(s, "Value") or "")
+            p = {"ref": ref, "value": value, "footprint": prop(s, "Footprint") or "",
                  "dot": [r2((c[0] + c[2]) / 2), r2((c[1] + c[3]) / 2)],
                  "rect": [r2(a[0]), r2(a[1]), r2(a[2] - a[0]), r2(a[3] - a[1])]}
             mfr = next((prop(s, f) for f in self.mfr_fields if prop(s, f)), None)

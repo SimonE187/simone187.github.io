@@ -1,0 +1,1429 @@
+{
+ "root": "test_pcb",
+ "sheets": [
+  {
+   "id": "test_pcb",
+   "title": "Top level",
+   "page_mm": [
+    431.8,
+    279.4
+   ],
+   "fit": [
+    -6.0,
+    -6.0,
+    459.4,
+    291.4
+   ],
+   "children": [
+    {
+     "id": "u_powersupply",
+     "name": "U_PowerSupply",
+     "rect": [
+      114.3,
+      59.69,
+      38.1,
+      7.62
+     ]
+    },
+    {
+     "id": "u_mcu",
+     "name": "U_MCU",
+     "rect": [
+      177.8,
+      50.8,
+      50.8,
+      63.5
+     ]
+    },
+    {
+     "id": "u_dut",
+     "name": "U_DUT",
+     "rect": [
+      254.0,
+      55.88,
+      38.1,
+      55.88
+     ]
+    },
+    {
+     "id": "u_usb",
+     "name": "U_USB",
+     "rect": [
+      114.3,
+      91.44,
+      38.1,
+      10.16
+     ]
+    }
+   ],
+   "groups": [],
+   "parts": [],
+   "file": "test_pcb.svg",
+   "file_dark": "test_pcb.dark.svg"
+  },
+  {
+   "id": "u_powersupply",
+   "title": "U PowerSupply",
+   "page_mm": [
+    431.8,
+    279.4
+   ],
+   "parent": "test_pcb",
+   "fit": [
+    -6.0,
+    -6.0,
+    459.4,
+    291.4
+   ],
+   "children": [],
+   "groups": [],
+   "parts": [
+    {
+     "ref": "R3",
+     "value": "330 R",
+     "footprint": "Test_PCB-import-fps:FP-CRCW0603-e3-IPC_A",
+     "dot": [
+      127.0,
+      72.39
+     ],
+     "rect": [
+      124.46,
+      62.23,
+      5.08,
+      20.32
+     ],
+     "mfr": "CRCW0603300RFKEA"
+    },
+    {
+     "ref": "U4",
+     "value": "TPS7A2033PDBVR",
+     "footprint": "Test_PCB-import-fps:FP-DBV0005A-MFG",
+     "dot": [
+      101.6,
+      167.64
+     ],
+     "rect": [
+      82.55,
+      158.75,
+      38.1,
+      17.78
+     ],
+     "mfr": "TPS7A2033PDBVR"
+    },
+    {
+     "ref": "C5",
+     "value": "100 pF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      73.66,
+      73.53
+     ],
+     "rect": [
+      69.85,
+      69.85,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C101K3RACTU"
+    },
+    {
+     "ref": "C9",
+     "value": "2.2 µF",
+     "footprint": "Test_PCB-import-fps:CAPC2113X140X50LL30T25",
+     "dot": [
+      124.46,
+      168.91
+     ],
+     "rect": [
+      121.16,
+      163.83,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K8RACTU"
+    },
+    {
+     "ref": "D2",
+     "value": "SMAJ6.0A",
+     "footprint": "Test_PCB-import-fps:FP-SMAJ-MFG",
+     "dot": [
+      38.1,
+      73.41
+     ],
+     "rect": [
+      34.29,
+      64.77,
+      7.62,
+      17.78
+     ],
+     "mfr": "SMAJ6.0A"
+    },
+    {
+     "ref": "U3",
+     "value": "STEF05SGR",
+     "footprint": "Test_PCB-import-fps:SOT65P280X100-8N",
+     "dot": [
+      101.88,
+      71.0
+     ],
+     "rect": [
+      83.11,
+      57.23,
+      37.54,
+      27.54
+     ],
+     "mfr": "STEF05SGR"
+    },
+    {
+     "ref": "C8",
+     "value": "1 µF",
+     "footprint": "Test_PCB-import-fps:CAPC2013X140X50LL20T25",
+     "dot": [
+      48.26,
+      166.37
+     ],
+     "rect": [
+      44.96,
+      161.29,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "C4",
+     "value": "10 µF",
+     "footprint": "Test_PCB-import-fps:CAPC3216X180X50ML20T25",
+     "dot": [
+      139.7,
+      72.39
+     ],
+     "rect": [
+      136.4,
+      67.31,
+      6.6,
+      10.16
+     ],
+     "mfr": "C1206C106K4RACTU"
+    },
+    {
+     "ref": "U5",
+     "value": "TPS7A2433DBVR",
+     "footprint": "Test_PCB-import-fps:FP-DBV0005A-MFG",
+     "dot": [
+      99.06,
+      116.84
+     ],
+     "rect": [
+      82.55,
+      107.95,
+      33.02,
+      17.78
+     ],
+     "mfr": "TPS7A2433DBVR"
+    },
+    {
+     "ref": "D1",
+     "value": "SS34-E3/9AT",
+     "footprint": "Test_PCB-import-fps:FP-SMC-MFG",
+     "dot": [
+      154.94,
+      71.12
+     ],
+     "rect": [
+      151.13,
+      62.23,
+      7.62,
+      17.78
+     ],
+     "mfr": "SS34-E3/9AT"
+    },
+    {
+     "ref": "R13",
+     "value": "100 kR",
+     "footprint": "Test_PCB-import-fps:FP-CRCW0603-HPe3-IPC_C",
+     "dot": [
+      74.93,
+      176.53
+     ],
+     "rect": [
+      72.39,
+      166.37,
+      5.08,
+      20.32
+     ],
+     "mfr": "CRCW0603100KFKEAHP"
+    },
+    {
+     "ref": "C3",
+     "value": "1 µF",
+     "footprint": "Test_PCB-import-fps:CAPC2013X140X50LL20T25",
+     "dot": [
+      58.42,
+      72.39
+     ],
+     "rect": [
+      55.12,
+      67.31,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "C6",
+     "value": "1 µF",
+     "footprint": "Test_PCB-import-fps:CAPC2013X140X50LL20T25",
+     "dot": [
+      73.66,
+      115.57
+     ],
+     "rect": [
+      70.36,
+      110.49,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "C7",
+     "value": "2.2 µF",
+     "footprint": "Test_PCB-import-fps:CAPC2113X140X50LL30T25",
+     "dot": [
+      119.38,
+      118.11
+     ],
+     "rect": [
+      116.08,
+      113.03,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C225K8RACTU"
+    }
+   ],
+   "file": "u_powersupply.svg",
+   "file_dark": "u_powersupply.dark.svg"
+  },
+  {
+   "id": "u_mcu",
+   "title": "U MCU",
+   "page_mm": [
+    431.8,
+    279.4
+   ],
+   "parent": "test_pcb",
+   "fit": [
+    -6.0,
+    -6.0,
+    459.4,
+    291.4
+   ],
+   "children": [],
+   "groups": [],
+   "parts": [
+    {
+     "ref": "C22",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      101.6,
+      72.26
+     ],
+     "rect": [
+      97.79,
+      68.58,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "R12",
+     "value": "47 R",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30LL10T20",
+     "dot": [
+      111.76,
+      245.11
+     ],
+     "rect": [
+      105.41,
+      243.33,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060347R0FKEA"
+    },
+    {
+     "ref": "C27",
+     "value": "6.8 pF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      80.01,
+      119.25
+     ],
+     "rect": [
+      76.2,
+      115.57,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C689D5GACTU"
+    },
+    {
+     "ref": "R8",
+     "value": "47 R",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30LL10T20",
+     "dot": [
+      111.76,
+      201.93
+     ],
+     "rect": [
+      105.41,
+      200.15,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060347R0FKEA"
+    },
+    {
+     "ref": "R26",
+     "value": "270 R",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30ML10T20",
+     "dot": [
+      262.89,
+      133.35
+     ],
+     "rect": [
+      256.54,
+      131.57,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW0603270RFKEA"
+    },
+    {
+     "ref": "R6",
+     "value": "100 kR",
+     "footprint": "Test_PCB-import-fps:FP-CRCW0603-HPe3-IPC_C",
+     "dot": [
+      147.32,
+      87.63
+     ],
+     "rect": [
+      144.78,
+      77.47,
+      5.08,
+      20.32
+     ],
+     "mfr": "CRCW0603100KFKEAHP"
+    },
+    {
+     "ref": "C19",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      132.08,
+      59.56
+     ],
+     "rect": [
+      128.27,
+      55.88,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "R7",
+     "value": "10 kR",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30NL8T20",
+     "dot": [
+      133.35,
+      135.89
+     ],
+     "rect": [
+      131.57,
+      129.54,
+      3.56,
+      12.7
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C21",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      86.36,
+      72.26
+     ],
+     "rect": [
+      82.55,
+      68.58,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "D4",
+     "value": "APT1608LZGCK",
+     "footprint": "Test_PCB-import-fps:FP-APT1608LZGCK-MFG",
+     "dot": [
+      275.59,
+      131.83
+     ],
+     "rect": [
+      266.7,
+      126.49,
+      17.78,
+      10.67
+     ],
+     "mfr": "APT1608LZGCK"
+    },
+    {
+     "ref": "R9",
+     "value": "47 R",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30LL10T20",
+     "dot": [
+      149.86,
+      215.9
+     ],
+     "rect": [
+      143.51,
+      214.12,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060347R0FKEA"
+    },
+    {
+     "ref": "R27",
+     "value": "270 R",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30ML10T20",
+     "dot": [
+      262.89,
+      158.75
+     ],
+     "rect": [
+      256.54,
+      156.97,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW0603270RFKEA"
+    },
+    {
+     "ref": "R11",
+     "value": "47 R",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30LL10T20",
+     "dot": [
+      149.86,
+      231.14
+     ],
+     "rect": [
+      143.51,
+      229.36,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060347R0FKEA"
+    },
+    {
+     "ref": "C29",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      33.02,
+      224.66
+     ],
+     "rect": [
+      29.21,
+      220.98,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "P1",
+     "value": "FTSH-105-01-L-DV-K",
+     "footprint": "Test_PCB-import-fps:SMTC-FTSH-105-01-L-DV-K_V",
+     "dot": [
+      58.42,
+      224.79
+     ],
+     "rect": [
+      46.99,
+      215.9,
+      22.86,
+      17.78
+     ],
+     "mfr": "FTSH-105-01-L-DV-K"
+    },
+    {
+     "ref": "C16",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      86.36,
+      59.56
+     ],
+     "rect": [
+      82.55,
+      55.88,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "R10",
+     "value": "10 kR",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30NL8T20",
+     "dot": [
+      219.71,
+      231.14
+     ],
+     "rect": [
+      217.93,
+      224.79,
+      3.56,
+      12.7
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "P2",
+     "value": "61300211121",
+     "footprint": "Test_PCB-import-fps:61300211121",
+     "dot": [
+      231.14,
+      224.79
+     ],
+     "rect": [
+      222.25,
+      219.71,
+      12.7,
+      10.16
+     ],
+     "mfr": "61300211121"
+    },
+    {
+     "ref": "C26",
+     "value": "6.8 pF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      38.1,
+      119.25
+     ],
+     "rect": [
+      34.29,
+      115.57,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C689D5GACTU"
+    },
+    {
+     "ref": "R4",
+     "value": "4.7 kR",
+     "footprint": "Test_PCB-import-fps:FP-CRCW0603-e3-IPC_A",
+     "dot": [
+      256.54,
+      67.31
+     ],
+     "rect": [
+      254.0,
+      57.15,
+      5.08,
+      20.32
+     ],
+     "mfr": "CRCW06034K70FKEA"
+    },
+    {
+     "ref": "C30",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      156.21,
+      236.09
+     ],
+     "rect": [
+      152.4,
+      232.41,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "D3",
+     "value": "7.5 pF",
+     "footprint": "Test_PCB-import-fps:FP-SOT-666IP-MFG",
+     "dot": [
+      115.57,
+      223.52
+     ],
+     "rect": [
+      99.06,
+      209.55,
+      33.02,
+      27.94
+     ],
+     "mfr": "ESDALC6V1P6"
+    },
+    {
+     "ref": "R5",
+     "value": "4.7 kR",
+     "footprint": "Test_PCB-import-fps:FP-CRCW0603-e3-IPC_A",
+     "dot": [
+      267.97,
+      67.31
+     ],
+     "rect": [
+      265.43,
+      57.15,
+      5.08,
+      20.32
+     ],
+     "mfr": "CRCW06034K70FKEA"
+    },
+    {
+     "ref": "U1",
+     "value": "STM32G474RET6",
+     "footprint": "Test_PCB-import-fps:FP-LQFP64-5W-MFG",
+     "dot": [
+      193.04,
+      114.3
+     ],
+     "rect": [
+      163.83,
+      57.15,
+      58.42,
+      114.3
+     ],
+     "mfr": "STM32G474RET6"
+    },
+    {
+     "ref": "C25",
+     "value": "1 µF",
+     "footprint": "Test_PCB-import-fps:CAPC2013X140X50LL20T25",
+     "dot": [
+      147.32,
+      72.39
+     ],
+     "rect": [
+      144.02,
+      67.31,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "C24",
+     "value": "1 µF",
+     "footprint": "Test_PCB-import-fps:CAPC2013X140X50LL20T25",
+     "dot": [
+      132.08,
+      72.39
+     ],
+     "rect": [
+      128.78,
+      67.31,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "C20",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      147.32,
+      59.56
+     ],
+     "rect": [
+      143.51,
+      55.88,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "D5",
+     "value": "APT1608LZGCK",
+     "footprint": "Test_PCB-import-fps:FP-APT1608LZGCK-MFG",
+     "dot": [
+      275.59,
+      157.23
+     ],
+     "rect": [
+      266.7,
+      151.89,
+      17.78,
+      10.67
+     ],
+     "mfr": "APT1608LZGCK"
+    },
+    {
+     "ref": "Y1",
+     "value": "ABM8W-24.0000MHZ-6-D1X-T3",
+     "footprint": "Test_PCB-import-fps:FP-ABM8W-MFG",
+     "dot": [
+      59.69,
+      116.84
+     ],
+     "rect": [
+      49.53,
+      107.95,
+      20.32,
+      17.78
+     ],
+     "mfr": "ABM8W-24.0000MHZ-6-D1X-T3"
+    },
+    {
+     "ref": "C18",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      116.84,
+      59.56
+     ],
+     "rect": [
+      113.03,
+      55.88,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "C17",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      101.6,
+      59.56
+     ],
+     "rect": [
+      97.79,
+      55.88,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    }
+   ],
+   "file": "u_mcu.svg",
+   "file_dark": "u_mcu.dark.svg"
+  },
+  {
+   "id": "u_dut",
+   "title": "U DUT",
+   "page_mm": [
+    431.8,
+    279.4
+   ],
+   "parent": "test_pcb",
+   "fit": [
+    -6.0,
+    -6.0,
+    459.4,
+    291.4
+   ],
+   "children": [],
+   "groups": [],
+   "parts": [
+    {
+     "ref": "C1",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      50.8,
+      57.02
+     ],
+     "rect": [
+      46.99,
+      53.34,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "C31",
+     "value": "10 µF",
+     "footprint": "Test_PCB-import-fps:FP-C0805C-DG-MFG",
+     "dot": [
+      203.0,
+      87.65
+     ],
+     "rect": [
+      199.19,
+      83.97,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0805C106K8PACTU"
+    },
+    {
+     "ref": "C14",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      80.0,
+      118.81
+     ],
+     "rect": [
+      76.19,
+      115.13,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "R20",
+     "value": "10 kR",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30NL8T20",
+     "dot": [
+      154.92,
+      155.4
+     ],
+     "rect": [
+      148.57,
+      153.62,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C11",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      111.76,
+      57.02
+     ],
+     "rect": [
+      107.95,
+      53.34,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "C13",
+     "value": "1 µF",
+     "footprint": "Test_PCB-import-fps:CAPC2013X140X50LL20T25",
+     "dot": [
+      124.46,
+      57.15
+     ],
+     "rect": [
+      121.16,
+      52.07,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "C10",
+     "value": "1 µF",
+     "footprint": "Test_PCB-import-fps:CAPC2013X140X50LL20T25",
+     "dot": [
+      38.1,
+      57.15
+     ],
+     "rect": [
+      34.8,
+      52.07,
+      6.6,
+      10.16
+     ],
+     "mfr": "C0805C105K3RACTU"
+    },
+    {
+     "ref": "R17",
+     "value": "10 kR",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30NL8T20",
+     "dot": [
+      89.92,
+      142.4
+     ],
+     "rect": [
+      83.57,
+      140.62,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "U6",
+     "value": "REF3433IDBVR",
+     "footprint": "Test_PCB-import-fps:FP-DBV0006A-MFG",
+     "dot": [
+      83.82,
+      55.88
+     ],
+     "rect": [
+      62.23,
+      46.99,
+      43.18,
+      17.78
+     ],
+     "mfr": "REF3433IDBVR"
+    },
+    {
+     "ref": "U8",
+     "value": "INA228AIDGSR",
+     "footprint": "Test_PCB-import-fps:TSSOP50P490X110-10N",
+     "dot": [
+      99.05,
+      221.4
+     ],
+     "rect": [
+      78.73,
+      207.43,
+      40.64,
+      27.94
+     ],
+     "mfr": "INA228AIDGSR"
+    },
+    {
+     "ref": "C34",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      47.0,
+      222.73
+     ],
+     "rect": [
+      43.19,
+      219.05,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "C32",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      216.0,
+      87.73
+     ],
+     "rect": [
+      212.19,
+      84.05,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "R22",
+     "value": "10 kR",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30NL8T20",
+     "dot": [
+      155.08,
+      163.4
+     ],
+     "rect": [
+      148.73,
+      161.62,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R19",
+     "value": "10 kR",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30NL8T20",
+     "dot": [
+      90.08,
+      150.4
+     ],
+     "rect": [
+      83.73,
+      148.62,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R25",
+     "value": "470 R",
+     "footprint": "Test_PCB-import-fps:RESC1608X45N",
+     "dot": [
+      70.0,
+      227.75
+     ],
+     "rect": [
+      67.97,
+      220.13,
+      4.06,
+      15.24
+     ],
+     "mfr": "TNPW0603470RBEEA"
+    },
+    {
+     "ref": "R23",
+     "value": "10 kR",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30NL8T20",
+     "dot": [
+      90.24,
+      166.4
+     ],
+     "rect": [
+      83.89,
+      164.62,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "U7",
+     "value": "MCP48CVB28T-20E/ST",
+     "footprint": "Test_PCB-import-fps:TSOP65P640X120-20N",
+     "dot": [
+      122.5,
+      146.9
+     ],
+     "rect": [
+      103.73,
+      118.13,
+      37.54,
+      57.54
+     ],
+     "mfr": "MCP48CVB28T-20E/ST"
+    },
+    {
+     "ref": "C35",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      78.0,
+      242.81
+     ],
+     "rect": [
+      74.19,
+      239.13,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "J2",
+     "value": "8484-11B1-RK-TP",
+     "footprint": "Test_PCB-import-fps:3M_8484-11B1-RK-TP",
+     "dot": [
+      264.3,
+      105.41
+     ],
+     "rect": [
+      250.33,
+      49.53,
+      27.94,
+      111.76
+     ],
+     "mfr": "8484-11B1-RK-TP"
+    },
+    {
+     "ref": "R14",
+     "value": "47 R",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30LL10T20",
+     "dot": [
+      237.08,
+      105.4
+     ],
+     "rect": [
+      230.73,
+      103.62,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060347R0FKEA"
+    },
+    {
+     "ref": "R24",
+     "value": "10 kR",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30NL8T20",
+     "dot": [
+      154.92,
+      171.4
+     ],
+     "rect": [
+      148.57,
+      169.62,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C15",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      60.0,
+      200.81
+     ],
+     "rect": [
+      56.19,
+      197.13,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "R18",
+     "value": "10 kR",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30NL8T20",
+     "dot": [
+      154.92,
+      147.4
+     ],
+     "rect": [
+      148.57,
+      145.62,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "R16",
+     "value": "47 R",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30LL10T20",
+     "dot": [
+      237.08,
+      113.4
+     ],
+     "rect": [
+      230.73,
+      111.62,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060347R0FKEA"
+    },
+    {
+     "ref": "C12",
+     "value": "10 µF",
+     "footprint": "Test_PCB-import-fps:FP-C0805C-DG-MFG",
+     "dot": [
+      67.0,
+      118.73
+     ],
+     "rect": [
+      63.19,
+      115.05,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0805C106K8PACTU"
+    },
+    {
+     "ref": "R15",
+     "value": "47 R",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30LL10T20",
+     "dot": [
+      237.08,
+      121.4
+     ],
+     "rect": [
+      230.73,
+      119.62,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060347R0FKEA"
+    },
+    {
+     "ref": "R21",
+     "value": "10 kR",
+     "footprint": "Test_PCB-import-fps:RESC1609X50X30NL8T20",
+     "dot": [
+      90.08,
+      158.4
+     ],
+     "rect": [
+      83.73,
+      156.62,
+      12.7,
+      3.56
+     ],
+     "mfr": "CRCW060310K0FKEA"
+    },
+    {
+     "ref": "C33",
+     "value": "10 µF",
+     "footprint": "Test_PCB-import-fps:FP-C0805C-DG-MFG",
+     "dot": [
+      34.0,
+      222.73
+     ],
+     "rect": [
+      30.19,
+      219.05,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0805C106K8PACTU"
+    }
+   ],
+   "file": "u_dut.svg",
+   "file_dark": "u_dut.dark.svg"
+  },
+  {
+   "id": "u_usb",
+   "title": "U USB",
+   "page_mm": [
+    431.8,
+    279.4
+   ],
+   "parent": "test_pcb",
+   "fit": [
+    -6.0,
+    -6.0,
+    459.4,
+    291.4
+   ],
+   "children": [],
+   "groups": [],
+   "parts": [
+    {
+     "ref": "J1",
+     "value": "217179-0003",
+     "footprint": "Test_PCB-import-fps:FP-2171790001-MFG",
+     "dot": [
+      81.28,
+      113.03
+     ],
+     "rect": [
+      74.93,
+      72.39,
+      17.78,
+      81.28
+     ],
+     "mfr": "217179-0003"
+    },
+    {
+     "ref": "C2",
+     "value": "4.7 µF",
+     "footprint": "Test_PCB-import-fps:CAPC1608X70N",
+     "dot": [
+      105.41,
+      78.74
+     ],
+     "rect": [
+      100.33,
+      75.44,
+      10.16,
+      6.6
+     ],
+     "mfr": "C1206C475K3RACTU"
+    },
+    {
+     "ref": "C28",
+     "value": "0.10 μF",
+     "footprint": "Test_PCB-import-fps:FP-C0603C-CF-MFG",
+     "dot": [
+      195.45,
+      152.4
+     ],
+     "rect": [
+      191.77,
+      148.59,
+      7.62,
+      7.62
+     ],
+     "mfr": "C0603C104K4RACTU"
+    },
+    {
+     "ref": "R1",
+     "value": "5.1 kR",
+     "footprint": "Test_PCB-import-fps:FP-CRCW0603-e3-IPC_C",
+     "dot": [
+      110.49,
+      96.52
+     ],
+     "rect": [
+      100.33,
+      93.98,
+      20.32,
+      5.08
+     ],
+     "mfr": "CRCW06035K10FKEA"
+    },
+    {
+     "ref": "R2",
+     "value": "5.1 kR",
+     "footprint": "Test_PCB-import-fps:FP-CRCW0603-e3-IPC_C",
+     "dot": [
+      110.49,
+      121.92
+     ],
+     "rect": [
+      100.33,
+      119.38,
+      20.32,
+      5.08
+     ],
+     "mfr": "CRCW06035K10FKEA"
+    },
+    {
+     "ref": "U2",
+     "value": "USBLC6-2SC6",
+     "footprint": "Test_PCB-import-fps:SOT95P280X145-6N",
+     "dot": [
+      162.56,
+      152.4
+     ],
+     "rect": [
+      140.97,
+      135.89,
+      43.18,
+      33.02
+     ],
+     "mfr": "USBLC6-2SC6"
+    },
+    {
+     "ref": "J1",
+     "value": "217179-0003",
+     "footprint": "Test_PCB-import-fps:FP-2171790001-MFG",
+     "dot": [
+      82.55,
+      175.26
+     ],
+     "rect": [
+      74.93,
+      161.29,
+      20.32,
+      27.94
+     ],
+     "mfr": "217179-0003"
+    }
+   ],
+   "file": "u_usb.svg",
+   "file_dark": "u_usb.dark.svg"
+  }
+ ]
+}

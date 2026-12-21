@@ -120,13 +120,19 @@
   // component values as numbers, so a search for 100n also finds 0.1u, 100nF and 0.1µF, and 4k7 finds 4.7k.
   // Understands SI prefixes (p n u µ m k M G, and R for ohms), the 4k7 / 2R2 / 1n5 style, and an optional unit.
   var PREFIX = { p: 1e-12, n: 1e-9, u: 1e-6, '\u00b5': 1e-6, '\u03bc': 1e-6, m: 1e-3, k: 1e3, K: 1e3, M: 1e6, meg: 1e6, MEG: 1e6, G: 1e9, R: 1, r: 1, '\u03a9': 1 };
-  var VALUE = /^(\d+)(?:[.,](\d+))?\s*(meg|MEG|[pnu\u00b5\u03bcmkKMGRr\u03a9])?(\d*)\s*(F|H|V|A|Hz|\u03a9|[Oo]hms?)?$/;
+  var VALUE = /^(\d+)(?:[.,](\d+))?\s*(meg|MEG|[pnu\u00b5\u03bcmkKMGRr\u03a9])?(\d*)\s*(F|H|V|A|Hz|\u03a9|[Oo]hms?|[Rr])?$/; // a trailing R is ohms, as Altium writes them (10 kR)
   function parseValue(text) {
     var s = String(text || '').trim(), m = VALUE.exec(s) || VALUE.exec(s.split(/[\s\/]+/)[0]);
     if (!m || (m[2] && m[4])) return null;
     var num = parseFloat(m[1] + '.' + (m[2] || m[4] || '0')), pre = m[3] ? PREFIX[m[3]] : 1;
-    var unit = m[5] ? m[5].replace(/^[Oo]hms?$/, '\u03a9') : (m[3] === 'R' || m[3] === 'r' || m[3] === '\u03a9' ? '\u03a9' : '');
+    var unit = m[5] ? m[5].replace(/^([Oo]hms?|[Rr])$/, '\u03a9') : (m[3] === 'R' || m[3] === 'r' || m[3] === '\u03a9' ? '\u03a9' : '');
     return { v: num * pre, unit: unit };
+  }
+  // Resistances written with R for ohm ("270 R", "10 kR", "4.7kR") are shown with Ω ("270 Ω", "10 kΩ")
+  var OHM_R = /^(\d+(?:[.,]\d+)?)\s*(meg|MEG|[kKmMG])?\s*R$/;
+  function niceValue(v) {
+    var m = OHM_R.exec(String(v || '').trim());
+    return m ? m[1] + ' ' + (m[2] ? (m[2] === 'K' ? 'k' : /^meg$/i.test(m[2]) ? 'M' : m[2]) : '') + '\u03a9' : (v || '');
   }
   function sameValue(a, b) { return Math.abs(a.v - b.v) <= 1e-6 * Math.max(Math.abs(a.v), Math.abs(b.v)) && (!a.unit || !b.unit || a.unit === b.unit); }
   function pathD(pts) { return 'M' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join('L') + 'Z'; }
@@ -281,14 +287,14 @@
     var self = this, refs = this.refs = {};
     var get = function (ref) { return refs[ref] || (refs[ref] = { ref: ref, value: '', pkg: '', mfr: '', board: null, sch: [] }); };
     this.boardParts.forEach(function (p) {
-      var r = get(p.ref); r.board = p; r.value = p.value || ''; r.pkg = p.package || ''; r.mfr = p.mfr || '';
+      var r = get(p.ref); r.board = p; r.value = niceValue(p.value); r.pkg = p.package || ''; r.mfr = p.mfr || '';
     });
     this.sheets.forEach(function (s) {
       (s.parts || []).forEach(function (p) {
         var r = get(p.ref);
         p._dot = p.dot || [p.rect[0] + p.rect[2] / 2, p.rect[1] + p.rect[3] / 2];
         r.sch.push({ sheet: s.id, rect: p.rect, dot: p._dot });
-        if (p.value) r.value = p.value; // the schematic's Value field wins: position files often hold the footprint there
+        if (p.value) r.value = niceValue(p.value); // the schematic's Value field wins: position files often hold the footprint there
         r.pkg = r.pkg || p.footprint || '';
         if (p.mfr) r.mfr = p.mfr;
         if (p.dnp) r.dnp = true;
@@ -689,7 +695,7 @@
       this.boardParts.length ? [this.boardParts.length + '', ' parts' + (bottom ? ', ' + bottom + ' on the bottom' : '')] : null,
       c.min_track_mm ? [trim(c.min_track_mm) + ' mm', ' min track'] : null,
       c.min_drill_mm ? [trim(c.min_drill_mm) + ' mm', ' min drill'] : null,
-      [(FINISH[c.finish] || FINISH.gold)[1], ' finish']].forEach(function (f) {
+      c.finish_stated ? [(FINISH[c.finish] || FINISH.gold)[1], ' finish'] : null].forEach(function (f) { // only when the build was told it
       if (!f) return;
       var li = h('li', null, facts); h('b', null, li, f[0]); li.appendChild(document.createTextNode(f[1]));
     });

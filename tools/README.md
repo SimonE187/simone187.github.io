@@ -55,7 +55,9 @@ Notes:
 - **Part numbers** come from a symbol field called "Mfr. No." (MPN and a few other common names are tried too); `--mfr-field "Name"` adds another. Parts marked Do not populate show "DNP" on their card.
 - **Embedded datasheets** (KiCad 9 and later) are skipped when the file is read, so they don't slow the build.
 - **The SVGs are slimmed:** KiCad writes every stroke of every letter as its own path; the tool merges them. It looks the same and is about a third smaller.
-- **Altium pick-and-place:** Center-X/Y is the middle of the outermost pads. Rename the drill files from `.TXT` to `.drl` and the outline from `.GM*` to `.GKO` before zipping the Gerbers.
+- **Altium pick-and-place:** Center-X/Y is the middle of the outermost pads. Rename the drill files from `.TXT` to `.drl` and the outline from `.GM*` to `.GKO` before zipping the Gerbers (check which `.GM*` file holds the outline: for the test board it was `.GM`, and `.GKO` was empty).
+- **Altium boards, better part areas:** importing the Altium project into KiCad (File → Import Non-KiCad Project → Altium Project) also gives a `.kicad_pcb` with each footprint's courtyard. Pass that as `--pos` instead of the pick-and-place file, and every part gets its real outline instead of a guess from the package name. Its coordinates match Altium's Gerbers when they're exported with the relative origin.
+- **Altium schematics via KiCad:** the import keeps Altium's sheet template (border, title block, logo) as ordinary drawing items, so delete them before plotting. It also moves the Comment (often the part number) into Value and the real value into `ALTIUM_VALUE`, which the tool uses as the value.
 - **Parts must match:** a reference that's on the board and in the schematic can jump between the two; one that's only in one of them still works there.
 
 ## 4. Tidy the schematic for the web (optional, in KiCad)
