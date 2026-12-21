@@ -2,7 +2,7 @@
 title: Mixed-signal oscilloscope
 kind: PCB · Test equipment
 description: An STM32-based oscilloscope with two analogue and eight logic channels, streaming to a PC over USB.
-status: schematic-in-review
+status: schematic-review
 order: 1
 page: true
 design: /design/oscilloscope/

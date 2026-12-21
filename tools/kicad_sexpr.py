@@ -33,7 +33,14 @@ def kid(node, name):
 
 
 def prop(node, key):
-    for p in kids(node, "property"):
-        if len(p) > 2 and p[1] == key:
+    """A property's value by name: an exact match first, then ignoring case (Altium imports write
+    "MANUFACTURER PART NUMBER")."""
+    props = [p for p in kids(node, "property") if len(p) > 2]
+    for p in props:
+        if p[1] == key:
+            return p[2]
+    low = key.casefold()
+    for p in props:
+        if isinstance(p[1], str) and p[1].casefold() == low:
             return p[2]
     return None

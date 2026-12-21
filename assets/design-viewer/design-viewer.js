@@ -55,7 +55,6 @@
     return m ? parseFloat(m[1]) * ({ mm: 1000, cm: 10000, in: 25400, pt: 352.778 }[m[2] || 'mm']) : null;
   }
   function r1(v) { return Math.round(v * 10) / 10; }
-  function trim(v) { return String(+v.toFixed(2)); }
   function getJSON(url) { return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function getText(url) {
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(url.split('/').pop() + ' (' + r.status + ')'); return r.text(); });
@@ -120,13 +119,30 @@
   // component values as numbers, so a search for 100n also finds 0.1u, 100nF and 0.1µF, and 4k7 finds 4.7k.
   // Understands SI prefixes (p n u µ m k M G, and R for ohms), the 4k7 / 2R2 / 1n5 style, and an optional unit.
   var PREFIX = { p: 1e-12, n: 1e-9, u: 1e-6, '\u00b5': 1e-6, '\u03bc': 1e-6, m: 1e-3, k: 1e3, K: 1e3, M: 1e6, meg: 1e6, MEG: 1e6, G: 1e9, R: 1, r: 1, '\u03a9': 1 };
-  var VALUE = /^(\d+)(?:[.,](\d+))?\s*(meg|MEG|[pnu\u00b5\u03bcmkKMGRr\u03a9])?(\d*)\s*(F|H|V|A|Hz|\u03a9|[Oo]hms?)?$/;
+  var VALUE = /^(\d+)(?:[.,](\d+))?\s*(meg|MEG|[pnu\u00b5\u03bcmkKMGRr\u03a9])?(\d*)\s*(F|H|V|A|Hz|\u03a9|[Oo]hms?|[Rr])?$/; // a trailing R is ohms, as Altium writes them (10 kR)
   function parseValue(text) {
     var s = String(text || '').trim(), m = VALUE.exec(s) || VALUE.exec(s.split(/[\s\/]+/)[0]);
     if (!m || (m[2] && m[4])) return null;
     var num = parseFloat(m[1] + '.' + (m[2] || m[4] || '0')), pre = m[3] ? PREFIX[m[3]] : 1;
-    var unit = m[5] ? m[5].replace(/^[Oo]hms?$/, '\u03a9') : (m[3] === 'R' || m[3] === 'r' || m[3] === '\u03a9' ? '\u03a9' : '');
+    var unit = m[5] ? m[5].replace(/^([Oo]hms?|[Rr])$/, '\u03a9') : (m[3] === 'R' || m[3] === 'r' || m[3] === '\u03a9' ? '\u03a9' : '');
     return { v: num * pre, unit: unit };
+  }
+  // Values of resistors, capacitors and inductors are all written one way: number, space, prefix, unit.
+  // "270 R", "10k", "47" on a resistor -> "270 Ω", "10 kΩ", "47 Ω"; "100n", "2.2u", "1µF" on a capacitor -> "100 nF",
+  // "2.2 µF", "1 µF"; "6.8u" on an inductor -> "6.8 µH". The number and prefix stay as written (0.1 µF isn't made 100 nF).
+  // A value that already has its unit (or ends in R for ohms) is tidied on any part; a bare one only on R, C or L
+  // parts, and on a capacitor or inductor only with a prefix, since a bare "47" there could mean pF.
+  var NICE = /^(\d+(?:[.,]\d+)?)\s*(meg|MEG|[pnu\u00b5\u03bcmkKMG])?\s*(R|\u03a9|[Oo]hms?|F|H)?$/;
+  var UNIT_OF = { R: '\u03a9', C: 'F', L: 'H' };
+  function niceValue(v, ref) {
+    var s = String(v || '').trim(), m = NICE.exec(s);
+    if (!m) return v || '';
+    var kind = (/^([RCL])\d/.exec(ref || '') || [])[1], pre = m[2] || '', unit;
+    if (m[3]) unit = /^[FH]$/.test(m[3]) ? m[3] : '\u03a9';
+    else if (kind === 'R' || (kind && pre && /^[pnu\u00b5\u03bcm]$/.test(pre))) unit = UNIT_OF[kind];
+    else return v || '';
+    pre = pre === 'K' ? 'k' : /^meg$/i.test(pre) ? 'M' : (pre === 'u' || pre === '\u03bc') ? '\u00b5' : pre;
+    return m[1] + ' ' + pre + unit;
   }
   function sameValue(a, b) { return Math.abs(a.v - b.v) <= 1e-6 * Math.max(Math.abs(a.v), Math.abs(b.v)) && (!a.unit || !b.unit || a.unit === b.unit); }
   function pathD(pts) { return 'M' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join('L') + 'Z'; }
@@ -213,6 +229,7 @@
     this.base = (root.getAttribute('data-src') || '').replace(/\/?$/, '/');
     var views = root.getAttribute('data-views');
     this.views = views ? views.split(/[\s,]+/) : null;
+    try { this.extraFacts = JSON.parse(root.getAttribute('data-facts') || '[]'); } catch (e) { this.extraFacts = []; }
     this.uid = 'dv' + (++count);
     this.tab = 'board'; this.side = 'top'; this.sheet = null;
     this.selected = null; this.hover = null;
@@ -281,14 +298,14 @@
     var self = this, refs = this.refs = {};
     var get = function (ref) { return refs[ref] || (refs[ref] = { ref: ref, value: '', pkg: '', mfr: '', board: null, sch: [] }); };
     this.boardParts.forEach(function (p) {
-      var r = get(p.ref); r.board = p; r.value = p.value || ''; r.pkg = p.package || ''; r.mfr = p.mfr || '';
+      var r = get(p.ref); r.board = p; r.value = niceValue(p.value, p.ref); r.pkg = p.package || ''; r.mfr = p.mfr || '';
     });
     this.sheets.forEach(function (s) {
       (s.parts || []).forEach(function (p) {
         var r = get(p.ref);
         p._dot = p.dot || [p.rect[0] + p.rect[2] / 2, p.rect[1] + p.rect[3] / 2];
         r.sch.push({ sheet: s.id, rect: p.rect, dot: p._dot });
-        if (p.value) r.value = p.value; // the schematic's Value field wins: position files often hold the footprint there
+        if (p.value) r.value = niceValue(p.value, p.ref); // the schematic's Value field wins: position files often hold the footprint there
         r.pkg = r.pkg || p.footprint || '';
         if (p.mfr) r.mfr = p.mfr;
         if (p.dnp) r.dnp = true;
@@ -442,14 +459,13 @@
       if (onSide[s]) w.push({ tab: 'board', side: s, label: 'Board, ' + s });
     });
     var seen = {};
-    if (it.kind === 'part') { // a part: its sheet, and the dashed area it sits in, which the link zooms to
+    if (it.kind === 'part') { // a part: its sheet, and the dashed area it sits in, which the link zooms to (no area: the whole sheet)
       it.part.sch.forEach(function (s) {
         if (seen[s.sheet] || !self.sch) return; seen[s.sheet] = 1;
         var sh = self.sheetById(s.sheet), g = ((sh && sh.groups) || []).filter(function (g) {
           var R = g.rect; return s.dot[0] >= R[0] && s.dot[0] <= R[0] + R[2] && s.dot[1] >= R[1] && s.dot[1] <= R[1] + R[3];
         })[0];
-        var frame = g ? g.rect : [s.dot[0] - 30, s.dot[1] - 20, 60, 40];
-        w.push({ tab: 'schematic', sheet: sh, frame: frame, label: 'Schematic, ' + ((sh && sh.title) || s.sheet) + (g ? ' · ' + g.title : '') });
+        w.push({ tab: 'schematic', sheet: sh, frame: g ? g.rect : null, label: 'Schematic, ' + ((sh && sh.title) || s.sheet) + (g ? ' · ' + g.title : '') });
       });
     } else it.sch.forEach(function (s) {
       if (seen[s.sheet] || !self.sch) return; seen[s.sheet] = 1;
@@ -551,9 +567,15 @@
     var dark = isDark(), file = (dark && sheet.file_dark) || sheet.file, key = sheet.id + (dark ? ':d' : ':l');
     var page = sheet.page_mm || [297, 210], home = null;
     if (sheet.fit) { // the drawn area (plus room above sheet symbols for their number badges), widened to the page's proportions
-      var f = sheet.fit.slice();
-      if ((sheet.children || []).length) { f[1] -= 12; f[3] += 12; }
-      var w = Math.max(f[2], f[3] * page[0] / page[1]);
+      var f = sheet.fit.slice(), aspect = page[0] / page[1];
+      if ((sheet.children || []).length) {
+        // a badge reaches about 28 screen px above its sheet symbol and the fit has 6 mm of margin, so the room
+        // it needs in mm depends on the viewer's width; it goes above and below, so the drawing stays centred
+        var px = (this.stage || pane.svg).getBoundingClientRect().width || 600;
+        var room = Math.max(0, 40 * Math.max(f[2], f[3] * aspect) / px - 6);
+        f[1] -= room; f[3] += 2 * room;
+      }
+      var w = Math.max(f[2], f[3] * aspect);
       home = { x: f[0] + f[2] / 2 - w / 2, y: f[1] + f[3] / 2 - w * page[1] / page[0] / 2, w: w, h: w * page[1] / page[0] };
     }
     var gen = pane._gen = (pane._gen || 0) + 1;
@@ -672,6 +694,16 @@
     });
     if (window.ResizeObserver) new ResizeObserver(function () { self.renderOverlay(); }).observe(this.stage);
   };
+  // facts written in the project's front matter (design_facts), after the measured ones; **…** is shown bold
+  Viewer.prototype.addExtraFacts = function (facts) {
+    (this.extraFacts || []).forEach(function (text) {
+      var li = h('li', null, facts);
+      String(text).split('**').forEach(function (bit, i) {
+        if (!bit) return;
+        if (i % 2) h('b', null, li, bit); else li.appendChild(document.createTextNode(bit));
+      });
+    });
+  };
   // facts for a project with only a schematic so far
   Viewer.prototype.buildSchFacts = function () {
     var facts = h('ul', 'dv-facts', this.root);
@@ -681,18 +713,18 @@
       if (!f) return;
       var li = h('li', null, facts); h('b', null, li, f[0]); li.appendChild(document.createTextNode(f[1]));
     });
+    this.addExtraFacts(facts);
   };
   Viewer.prototype.buildFacts = function () {
     var c = this.cfg, W = this.board.W / 1000, H = this.board.H / 1000, facts = h('ul', 'dv-facts', this.root);
     var bottom = this.boardParts.filter(function (p) { return p.side === 'bottom'; }).length;
     [[r1(W) + ' × ' + r1(H), ' mm'], [this.coppers().length + '', ' layers'],
       this.boardParts.length ? [this.boardParts.length + '', ' parts' + (bottom ? ', ' + bottom + ' on the bottom' : '')] : null,
-      c.min_track_mm ? [trim(c.min_track_mm) + ' mm', ' min track'] : null,
-      c.min_drill_mm ? [trim(c.min_drill_mm) + ' mm', ' min drill'] : null,
-      [(FINISH[c.finish] || FINISH.gold)[1], ' finish']].forEach(function (f) {
+      c.finish_stated ? [(FINISH[c.finish] || FINISH.gold)[1], ' finish'] : null].forEach(function (f) { // only when the build was told it
       if (!f) return;
       var li = h('li', null, facts); h('b', null, li, f[0]); li.appendChild(document.createTextNode(f[1]));
     });
+    this.addExtraFacts(facts);
   };
 
   Viewer.prototype.whereLabel = function (r) {
@@ -977,8 +1009,9 @@
     return r.board && this.board && r.board.side === this.side ? this.partGeom(r.board).area : null;
   };
   // Parts have no visible mark until hovered (a ringed dot) or selected (orange). A selected block shows on the board
-  // as its parts' orange dots and any hand-drawn areas, with nothing dimmed; on the schematic as an orange outline
-  // around its sheet symbol or dashed area, clear inside, with the rest of the sheet dimmed.
+  // as orange outlines of its parts' areas and any hand-drawn areas, clear inside, with the rest of the board dimmed;
+  // on the schematic as an orange outline around its sheet symbol or dashed area, clear inside, with the rest of the
+  // sheet dimmed. A single selected part dims nothing.
   Viewer.prototype.renderOverlay = function () {
     var self = this, p = this.pane(); if (!p || !p.W) return;
     var o = p.overlay, m = p.dimMask, W = p.W, H = p.H, sel = this.selected, hov = this.hover, sch = this.tab === 'schematic';
@@ -1001,6 +1034,13 @@
         el('rect', { x: 0, y: 0, width: W, height: H, fill: '#fff' }, m);
         ss.forEach(function (s) { el('path', { d: pathD(s.pts), fill: '#000' }, m); });
         el('rect', { x: 0, y: 0, width: W, height: H, 'class': 'dv-dim is-sch', mask: 'url(#' + m.id + ')' }, o);
+      }
+      var litAreas = sch ? [] : dots.filter(function (d) { return inBlock[d.ref]; }).map(function (d) { return d.area; });
+      if (!sch && (ss.length || litAreas.length)) { // dim the board outside the block's parts and drawn areas
+        el('rect', { x: 0, y: 0, width: W, height: H, fill: '#fff' }, m);
+        ss.map(function (s) { return s.pts; }).concat(litAreas).forEach(function (pts) { el('path', { d: pathD(pts), fill: '#000' }, m); });
+        el('rect', { x: 0, y: 0, width: W, height: H, 'class': 'dv-dim', mask: 'url(#' + m.id + ')' }, o);
+        litAreas.forEach(function (pts) { shapeEl({ pts: pts }, 'dv-part-lit'); });
       }
       ss.forEach(function (s) { shapeEl(s, 'dv-shape is-on k-' + s.kind); });
       if (!sch) { // the block's parts and areas on the other side
@@ -1026,10 +1066,10 @@
       if (!inBlock[d.ref] && !lit[d.ref]) dot(d.dot, 2.4, ' is-edit');
     });
 
-    // dots: a selected block's parts (board), a hovered block's parts (board), the hovered part, the selected part
+    // dots: a hovered block's parts (board), the hovered part, the selected part (a selected block's parts are outlined above)
     dots.forEach(function (d) {
-      if (inBlock[d.ref]) { circle(d.dot, 7, 'dv-ring-halo'); circle(d.dot, 7, 'dv-ring is-on'); dot(d.dot, 3, ' is-on'); }
-      else if (lit[d.ref]) { circle(d.dot, 7, 'dv-ring-halo'); circle(d.dot, 7, 'dv-ring is-hover'); dot(d.dot, 3, ' is-hover'); }
+      if (inBlock[d.ref]) return;
+      if (lit[d.ref]) { circle(d.dot, 7, 'dv-ring-halo'); circle(d.dot, 7, 'dv-ring is-hover'); dot(d.dot, 3, ' is-hover'); }
     });
     if (hovPart && hovPart !== selPart) dots.forEach(function (d) {
       if (d.ref !== hovPart.ref) return;

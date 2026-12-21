@@ -1,0 +1,42 @@
+[
+  {
+    "id": "power-supply",
+    "title": "Power Supply",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "power_supply"
+      }
+    ]
+  },
+  {
+    "id": "usb",
+    "title": "USB",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "usb"
+      }
+    ]
+  },
+  {
+    "id": "mcu",
+    "title": "MCU",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "mcu"
+      }
+    ]
+  },
+  {
+    "id": "device-under-test",
+    "title": "Device Under Test",
+    "text": "",
+    "schematic": [
+      {
+        "sheet": "device_under_test"
+      }
+    ]
+  }
+]

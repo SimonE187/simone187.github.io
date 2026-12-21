@@ -27,7 +27,7 @@ Create `_projects/<short-name>.md`:
 title: Oscilloscope
 kind: PCB · Test equipment
 description: One or two short sentences shown on the home page
-status: in-progress
+status: schematic
 order: 1
 page: true
 design: /design/oscilloscope/
@@ -41,7 +41,7 @@ photos:
 
 - It appears on the home page by itself. Delete the file to remove it.
 - `kind` is the small label above the title. Leave it out for no label.
-- `status` is any short text, with hyphens for spaces. The plan is `in-progress` or `complete`.
+- `status` is the stage the project is at, from this list, in the order a board goes through them: `schematic`, `simulation`, `schematic-review`, `layout`, `layout-review`, `fabrication`, `assembly`, `bring-up`, `firmware`, `complete`. Hyphens show as spaces. Change it when the project moves on, usually alongside a log entry.
 - `order` sets the position in the list, 1 at the top.
 - `photos` is optional. Each one can also have `fill: true` (a real photo fills the whole panel, with its edges cropped) or `file_dark: name.webp` (a separate picture for dark mode). The files go in `images/<short-name>/`, the same name as the project file. The first is the main photo, and two or more become a slideshow with arrows. Photos that are listed but missing from the folder are skipped, and with none the row has no photo panel.
 - The "updated" date comes from the project's newest log entry. To show a date before there is one, add `updated: 2026-12-17`.
@@ -56,6 +56,7 @@ The page shows, from the top: the label, title, status and description; your tex
 
 - `design` is the folder with the viewer's data, made by the tools in `tools/` (see `tools/README.md`). Leave it out for no viewer.
 - `design_intro` is an optional sentence above the viewer.
+- `design_facts` adds your own facts to the row above the viewer, after the measured ones (size, layers, parts). Put the part to show bold between `**`, for example `- "**Solid ground plane** on the bottom"`.
 - The chips under the viewer and their write-ups are in `design/<short-name>/blocks.json`; see `tools/README.md`.
 - A photo with `home_only: true` shows on the home page but not on the project's page (for a picture the viewer already shows, like the top-level schematic). `page_only: true` is the opposite.
 - Photos on the page can have a `caption`, a `tag` (`assembly`, `render`, `bring-up` …) and a `date` (`2026-12`), shown when the photo is opened.

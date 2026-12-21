@@ -91,6 +91,7 @@
 .dv-sch .dv-shape.is-on { fill: none; } /* keep the inside of a selected sheet or area readable */
 .dv-dim { fill: var(--dv-surface); fill-opacity: 0.6; pointer-events: none; }
 .dv-dim.is-sch { fill-opacity: 0.45; }
+.dv-part-lit { fill: none; stroke: var(--dv-hl); stroke-width: 1.5; pointer-events: none; }
 .dv-ghost { fill: var(--dv-hl); fill-opacity: 0.06; stroke: var(--dv-hl); stroke-width: 1.75; stroke-dasharray: 3 4; }
 .dv-ghost-label { fill: var(--dv-hl); font-family: var(--dv-mono); font-weight: 600; paint-order: stroke; stroke: var(--dv-surface); stroke-width: 500; stroke-linejoin: round; }
 .dv-badge { fill: rgba(255, 255, 255, 0.85); stroke: rgba(0, 0, 0, 0.2); stroke-width: 0.5; vector-effect: non-scaling-stroke; }

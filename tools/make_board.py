@@ -14,7 +14,8 @@ never touched, so you can re-run this after a board revision.
 Options:
     --radius MM     corner radius of the board outline in mm (default: read from the outline Gerber)
     --name NAME     board name shown in the viewer (default: output folder's parent name)
-    --finish gold|silver   colour of exposed pads (ENIG = gold, HASL = silver)
+    --finish gold|silver   colour of exposed pads (ENIG = gold, HASL = silver); the page names the finish only
+                           when it's given here, otherwise pads are drawn gold and no finish is claimed
     --mask COLOR    solder mask colour, e.g. "#1d5a2c" (green), "#1a2f6b" (blue)
 
 Set TRACESPACE=/path/to/tracespace to use a locally installed CLI instead of npx.
@@ -40,7 +41,7 @@ def main():
     ap.add_argument("--radius", type=float, default=None,
                     help="corner radius in mm; worked out from the outline Gerber if left out")
     ap.add_argument("--name")
-    ap.add_argument("--finish", choices=["gold", "silver"], default="gold")
+    ap.add_argument("--finish", choices=["gold", "silver"], default=None)
     ap.add_argument("--mask", default="#1d5a2c")
     a = ap.parse_args()
 
@@ -186,7 +187,8 @@ def main():
     cfg = {
         "name": a.name or out.resolve().parent.parent.name,
         "corner_radius_mm": radius,
-        "finish": a.finish,
+        "finish": a.finish or "gold",
+        "finish_stated": bool(a.finish),
         "mask_color": a.mask,
         "holes": holes,
         "min_track_mm": round(min(tracks), 3) if tracks else None,

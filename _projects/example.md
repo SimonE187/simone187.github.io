@@ -2,7 +2,7 @@
 title: Example project
 kind: PCB · Short label
 description: One or two short sentences about the project, shown on the home page
-status: in-progress
+status: schematic
 order: 9
 published: false
 # Photos go in images/example/ (the folder has the same name as this file).
